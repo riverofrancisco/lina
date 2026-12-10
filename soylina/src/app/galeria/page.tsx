@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getGalleryItems, getSiteProfile } from "@/lib/data/queries";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "Galería",
+  description:
+    "Fotografías de Lina Rivero en vivo, televisión, eventos privados, Avenida Corrientes y Que Nos Queda.",
+};
+
+export default async function GaleriaPage() {
+  const [profile, galleryItems] = await Promise.all([
+    getSiteProfile(),
+    getGalleryItems(),
+  ]);
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
+                Fotografía
+              </p>
+              <h1 className="font-display text-4xl font-medium text-accent sm:text-5xl">
+                Galería
+              </h1>
+            </div>
+            <Link href="/contratar" className="btn btn-primary btn-sm w-fit px-5">
+              Contratar Show
+            </Link>
+          </div>
+
+          <GalleryGrid items={galleryItems} showFilters />
+        </div>
+      </main>
+      <Footer profile={profile} />
+    </div>
+  );
+}

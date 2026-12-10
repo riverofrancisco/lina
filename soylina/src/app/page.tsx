@@ -1,51 +1,77 @@
-import React from 'react';
-import VideoBackground from '@/components/ui/VideoBackground/videoback.component';
+import Link from "next/link";
+import { IconArrowRight } from "@tabler/icons-react";
 import {
-  IconMailFilled,
-  IconMicrophone2,
-  IconShare,
-  IconSquareRoundedPlusFilled,
-  IconBrandWhatsapp
-} from '@tabler/icons-react';
-import { ContactInfo, Home } from '@/utils/keys/es.json';
-import LinaCard from '@/components/ui/Cards/LinaCard';
-import './page.css';
-import { myPalette } from '@/config/theme';
+  getEvents,
+  getGalleryItems,
+  getMediaEmbeds,
+  getServices,
+  getSiteProfile,
+  getTestimonials,
+} from "@/lib/data/queries";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { HeroSection } from "@/components/home/HeroSection";
+import { CredentialsStrip } from "@/components/home/CredentialsStrip";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { MusicShowcaseSection } from "@/components/home/MusicShowcaseSection";
+import { AboutSection } from "@/components/home/AboutSection";
+import { SmartEventsSection } from "@/components/home/SmartEventsSection";
+import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { BookingSection } from "@/components/booking/BookingSection";
 
-export default function Index() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const [profile, services, mediaEmbeds, eventsData, galleryItems, testimonials] =
+    await Promise.all([
+      getSiteProfile(),
+      getServices(),
+      getMediaEmbeds(),
+      getEvents(),
+      getGalleryItems({ onlyHome: true }),
+      getTestimonials(),
+    ]);
+
   return (
-    <>
-      <VideoBackground />
-      <div className="capa"></div>
-      <div className="welcome">
-      <div className='welcome-title'>
-          <img src='/pictures/logolight.png' alt=""/>
-          <h1>Lina Rivero</h1>
-        </div>
-        <ul role="list" className="link-card-grid">
-          <LinaCard
-            link="/socialmedia"
-            title={Home.Media}
-            logo={<IconShare stroke={1.25} size={40} />}
-          />
-          <LinaCard
-            link={ContactInfo.spotifyLink}
-            title={Home.Spotify}
-            logo={<IconMicrophone2 stroke={1.25} size={40} />}
-          />
-          <LinaCard
-            link={ContactInfo.whatsappLink}
-            title={Home.Contact}
-            logo={<IconBrandWhatsapp stroke={1.25} size={40} />}
-          />
-          <LinaCard
-            link="/home"
-            title={Home.Home}
-            logo={<IconSquareRoundedPlusFilled stroke={1.25} size={40} />}
-            color={myPalette.cream}
-          />
-        </ul>
-      </div>
-    </>
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <HeroSection profile={profile} />
+        <CredentialsStrip spotifyUrl={profile.socialLinks.spotifySolo} />
+        <ServicesSection services={services} />
+        <MusicShowcaseSection profile={profile} mediaEmbeds={mediaEmbeds} />
+        <AboutSection profile={profile} />
+        <SmartEventsSection upcoming={eventsData.upcoming} />
+
+        <section id="galeria" className="scroll-mt-20 py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between gap-4">
+              <div className="space-y-2">
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
+                  Galería
+                </p>
+                <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
+                  En escena
+                </h2>
+              </div>
+              <Link
+                href="/galeria"
+                className="inline-flex items-center gap-1 text-sm text-base-content/70 hover:text-accent"
+              >
+                Ver todas
+                <IconArrowRight size={15} />
+              </Link>
+            </div>
+
+            <GalleryGrid items={galleryItems.slice(0, 6)} showFilters={false} />
+          </div>
+        </section>
+
+        <TestimonialsSection testimonials={testimonials} />
+        <BookingSection profile={profile} showFaq={false} />
+      </main>
+      <Footer profile={profile} />
+    </div>
   );
 }

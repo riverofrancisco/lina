@@ -1,28 +1,119 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* Tema principal: Lina Editorial Oscuro (Carbón, Crema, Bordó y acento Naranja Cálido) */
+@plugin "daisyui/theme" {
+  name: "lina";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #151312;
+  --color-base-200: #1D1A18;
+  --color-base-300: #282320;
+  --color-base-content: #F3E6DA;
+
+  /* Bordó sobrio para acciones principales */
+  --color-primary: #932637;
+  --color-primary-content: #FFF7F2;
+
+  /* Naranja cálido reservado para micro-acentos editoriales */
+  --color-secondary: #DF6E2C;
+  --color-secondary-content: #19120E;
+
+  /* Crema cálido de la identidad original */
+  --color-accent: #EAC5A8;
+  --color-accent-content: #1B1512;
+
+  --color-neutral: #26201D;
+  --color-neutral-content: #EBD8C8;
+
+  --color-info: #6B9AC4;
+  --color-info-content: #0E161E;
+  --color-success: #2F6B3D;
+  --color-success-content: #EFFAF1;
+  --color-warning: #E59838;
+  --color-warning-content: #1D1408;
+  --color-error: #C93B3B;
+  --color-error-content: #FFF5F5;
+
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Variante clara editorial opcional */
+@plugin "daisyui/theme" {
+  name: "lina-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #FAF3EC;
+  --color-base-200: #F2E4D6;
+  --color-base-300: #E6D0BC;
+  --color-base-content: #1E1916;
+
+  --color-primary: #8C2332;
+  --color-primary-content: #FFF8F2;
+
+  --color-secondary: #D45D1E;
+  --color-secondary-content: #FFF8F2;
+
+  --color-accent: #223A24;
+  --color-accent-content: #F6EFE8;
+
+  --color-neutral: #2B2320;
+  --color-neutral-content: #F6E8DC;
+
+  --color-info: #2F6690;
+  --color-info-content: #FFFFFF;
+  --color-success: #22542D;
+  --color-success-content: #FFFFFF;
+  --color-warning: #C97A16;
+  --color-warning-content: #FFFFFF;
+  --color-error: #A62626;
+  --color-error-content: #FFFFFF;
+
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", ui-serif, Georgia, serif;
+}
+
 @layer base {
-  :root {
-    --background: #eac5a8; /* Cream */
-    --foreground: #232323; /* Black */
-    --primary: #8c2f1b; /* Red */
-    --secondary: #223a24; /* Green */
-    --text-primary: #232323;
-    --text-secondary: #eac5a8;
-    --font-lexend: 'Lexend', Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    color: var(--text-primary);
-    background: var(--background);
-    font-family: var(--font-lexend); 
+    font-family: var(--font-sans);
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  [data-theme='dark'] {
-    --background: #232323; /* Black */
-    --foreground: #eac5a8; /* Cream */
-    --primary: #8c2f1b; /* Red */
-    --secondary: #223a24; /* Green */
-    --text-primary: #eac5a8;
-    --text-secondary: #232323;
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
   }
 }

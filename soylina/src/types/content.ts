@@ -1,0 +1,87 @@
+export interface SocialLinks {
+  instagram: string;
+  instagramDm: string;
+  youtube: string;
+  tiktok: string;
+  spotifySolo: string;
+  spotifyBand?: string;
+  mercadopago?: string;
+}
+
+export interface SiteProfile {
+  artistName: string;
+  tagline: string;
+  bioShort: string;
+  bioFull: string[];
+  email: string;
+  whatsappNumber: string;
+  whatsappDisplay: string;
+  epkPdfUrl?: string | null;
+  socialLinks: SocialLinks;
+  showTipLink: boolean;
+}
+
+export interface EventItem {
+  id: number;
+  title: string;
+  date: string;
+  picture?: string | null;
+  locationName: string;
+  locationLink?: string | null;
+  country: string;
+  tickets?: string | null;
+  eventType: string;
+  isFeatured: boolean;
+}
+
+export type GalleryCategory = "eventos" | "tv" | "en-vivo" | "calle" | "banda";
+
+export interface GalleryItem {
+  id: number;
+  src: string;
+  altText: string;
+  category: GalleryCategory;
+  displayOrder: number;
+  onHome: boolean;
+}
+
+export interface MediaEmbedItem {
+  id: number;
+  title: string;
+  subtitle?: string | null;
+  platform: "youtube" | "spotify";
+  url: string;
+  category: "tv" | "en-vivo" | "solista" | "banda";
+  displayOrder: number;
+  isFeatured: boolean;
+}
+
+export interface ShowService {
+  id: number;
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  idealFor: string;
+  highlights: string[];
+  imageUrl?: string | null;
+}
+
+export interface TestimonialItem {
+  id: number;
+  authorName: string;
+  eventContext: string;
+  quote: string;
+}
+
+export interface BookingInquiryInput {
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string;
+  eventType: string;
+  eventDate?: string;
+  location: string;
+  showFormat: string;
+  message: string;
+  website?: string; // honeypot
+}

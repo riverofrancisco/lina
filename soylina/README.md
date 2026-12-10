@@ -1,115 +1,49 @@
-# SoyLina — Web App (soylina)
+# SoyLina v4 — Plataforma Web & Booking de Lina Rivero
 
-> Third (current) release — production Next.js site for the singer's professional portfolio
->
-> Live: https://linarivero.com.ar
+> Sitio oficial de **Lina Rivero** (`linarivero.com.ar`), orientado a posicionamiento artístico y captación de contrataciones (casamientos, eventos privados, restaurantes, corporativos y shows en vivo).
 
----
+## Stack Técnico
 
-## Table of contents
+- **Next.js 15** (App Router, Server Components, Server Actions, ISR) + **React 19** + **TypeScript strict**
+- **Tailwind CSS v4** + **DaisyUI v5** (tema personalizado `lina` en carbón, bordó, naranja cálido y crema)
+- **Supabase** (PostgreSQL + RLS + Storage `media` — preparado para Etapa 2 con Supabase Auth)
+- **Resend** (notificaciones de consultas de contratación por email) + **Zod** (validación de formularios)
+- **@tabler/icons-react** y `next/image` (conversión automática a AVIF/WebP)
 
-- [About](#about)
-- [Key features](#key-features)
-- [Project structure (high level)](#project-structure-high-level)
-- [Tech stack](#tech-stack)
-- [Quick start](#quick-start)
-- [Environment & configuration](#environment--configuration)
-- [Deployment](#deployment)
-- [Contributing & notes](#contributing--notes)
+## Rutas Principales
 
----
+- `/` — Landing principal orientada a conversión (Hero, credenciales TV/banda, formatos de show, música/Spotify/YouTube/Que Nos Queda, bio, agenda inteligente, galería, testimonios y booking).
+- `/links` — Hub liviano mobile-first para QR en Calle Corrientes / tren y bio de redes (incluye acceso exclusivo a gorra virtual por Mercado Pago).
+- `/fechas` — Próximas fechas y recorrido destacado.
+- `/galeria` — Galería filtrable por categoría con lightbox accesible.
+- `/contratar` — Formulario guiado de presupuesto + FAQ de contratación.
+- Redirects permanentes `301`: `/home` → `/`, `/socialmedia` → `/links`, `/home/events` → `/fechas`, `/home/gallery` → `/galeria`, `/home/contact` → `/contratar`.
 
-## About
+## Configuración Local
 
-`soylina` is the third and production release of the singer's portfolio website. It is built with Next.js and designed to showcase the artist's bio, media, upcoming events, galleries, and contact options while keeping performance and accessibility in mind.
+1. Instalar dependencias:
+   ```powershell
+   cd soylina
+   pnpm install
+   ```
+2. Copiar `.env.example` a `.env.local` y completar credenciales (si aún no configurás Supabase/Resend, la web funciona igualmente con contenido de respaldo y envío directo a WhatsApp):
+   ```env
+   NEXT_PUBLIC_SITE_URL=https://linarivero.com.ar
+   NEXT_PUBLIC_SUPABASE_URL=
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=
+   RESEND_API_KEY=
+   BOOKING_FROM_EMAIL=Web Lina Rivero <contrataciones@linarivero.com.ar>
+   BOOKING_TO_EMAIL=info@linarivero.com.ar
+   ```
+3. En tu nuevo proyecto de **Supabase**, ejecutar `supabase/migrations/001_schema_and_rls.sql` en el SQL Editor para crear las tablas, el bucket público `media` (límite 3 MB) y las políticas RLS.
+4. Ejecutar en desarrollo:
+   ```powershell
+   pnpm dev
+   ```
 
-The app combines server and client components and integrates with services such as Supabase and Firebase for data and media.
+## Scripts
 
----
-
-## Key features
-
-- Modern Next.js app (App Router) with server/client components
-- Fast development with Turbopack (configurable)
-- Dark / light theme support (via `next-themes`)
-- Material UI and Emotion for consistent styling and components
-- Events management and dynamic galleries
-- Integrations with Supabase and Firebase for data and media
-- Ready to deploy to Vercel (zero-config) or other Node-compatible hosts
-
----
-
-## Project structure (high level)
-
-- `app/` — App routes, layouts and pages (App Router)
-- `components/` — Reusable UI components (hero, header, gallery, events, forms)
-- `public/` — Static assets (images, videos, icons)
-- `config/` — Firebase, Supabase and theme configuration files
-- `lib/`, `utils/` — Shared helpers and utilities
-
----
-
-## Tech stack
-
-- Next.js 15
-- React 19
-- Material UI (MUI) + Emotion
-- Supabase & Firebase clients
-- TypeScript
-
----
-
-## Quick start
-
-Clone the repository and run locally:
-
-```powershell
-# clone repo
-git clone <repo-url>
-cd soylina
-
-# install dependencies
-npm install
-
-# run dev server (uses Turbopack by default)
-
-```
-Open http://localhost:3000 to see the app. If Turbopack causes issues, change the `dev` script in `package.json` from `next dev --turbopack` to `next dev`.
-
-Build & run production locally:
-
-```powershell
-npm run build
-npm start
-```
-
-Linting:
-
-```powershell
-npm run lint
-```
-
----
-
-## Environment & configuration
-
-This project expects runtime configuration via environment variables. Check `config/supabaseconfig.ts` for the exact variables used.
-
-Suggested placeholders for `.env.local` (do NOT commit real keys):
-
-```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-```
-
-Create a `.env.local` for development and keep it out of version control.
-
----
-
-## Contributing & notes
-
-- Keep secrets out of the repo — use `.env.local` and your host's secret manager.
-- Document new env variables inside `config/` when you add new integrations.
-- Consider adding `CONTRIBUTING.md` if you expect external contributors.
-
----
+- `pnpm dev` — Servidor local con Turbopack
+- `pnpm lint` — ESLint (Next.js Core Web Vitals)
+- `pnpm build` — Build de producción
+- `pnpm start` — Servidor de producción local
