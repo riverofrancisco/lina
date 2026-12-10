@@ -117,3 +117,38 @@
     font-family: var(--font-serif);
   }
 }
+
+/* Foco suave y editorial en campos y botones (anula el outline/ring default de DaisyUI) */
+.input,
+.select,
+.textarea {
+  transition: border-color 180ms ease;
+}
+
+.input:focus,
+.input:focus-within,
+.select:focus,
+.select:focus-within,
+.textarea:focus,
+.textarea:focus-within {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  --input-color: rgba(234, 197, 168, 0.5);
+  border-color: rgba(234, 197, 168, 0.5) !important;
+}
+
+.select:open {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  --input-color: rgba(234, 197, 168, 0.5);
+  border-color: rgba(234, 197, 168, 0.5) !important;
+}
+
+.btn:focus,
+.btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Dictionary } from "@/dictionaries";
 
 interface CountdownBannerProps {
   targetDate: string;
   eventTitle: string;
+  label: string;
+  units: Dictionary["events"]["countdownUnits"];
 }
 
 interface TimeParts {
@@ -29,6 +32,8 @@ function getTimeRemaining(targetDate: string): TimeParts | null {
 export function CountdownBanner({
   targetDate,
   eventTitle,
+  label,
+  units,
 }: CountdownBannerProps) {
   const [remaining, setRemaining] = useState<TimeParts | null>(null);
 
@@ -43,17 +48,17 @@ export function CountdownBanner({
   if (!remaining) return null;
 
   const segments = [
-    { value: remaining.days, label: "Días" },
-    { value: remaining.hours, label: "Hs" },
-    { value: remaining.minutes, label: "Min" },
-    { value: remaining.seconds, label: "Seg" },
+    { value: remaining.days, label: units.days },
+    { value: remaining.hours, label: units.hours },
+    { value: remaining.minutes, label: units.minutes },
+    { value: remaining.seconds, label: units.seconds },
   ];
 
   return (
     <div className="flex flex-col items-start justify-between gap-4 border-y border-base-content/10 py-6 sm:flex-row sm:items-center">
       <div>
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
-          Próxima fecha
+          {label}
         </p>
         <p className="font-display text-xl font-medium text-accent">
           {eventTitle}

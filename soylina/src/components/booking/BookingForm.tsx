@@ -6,38 +6,27 @@ import {
   IconCheck,
   IconAlertCircle,
 } from "@tabler/icons-react";
+import type { Dictionary, Locale } from "@/dictionaries";
 import {
   submitBookingInquiry,
   type BookingActionState,
 } from "@/app/actions/booking";
 
 interface BookingFormProps {
+  dict: Dictionary["booking"]["form"];
+  locale: Locale;
   defaultFormat?: string;
 }
-
-const EVENT_TYPES = [
-  "Casamiento",
-  "Evento Social / Privado",
-  "Restaurante / Hotel / Cena Show",
-  "Corporativo / Marca",
-  "Festival / Escenario",
-  "Otro",
-];
-
-const SHOW_FORMATS = [
-  "Casamientos y Sociales",
-  "Restaurantes y Corporativos",
-  "Show en Vivo o Banda",
-  "Piano y Voz (Acústico)",
-  "Banda completa (Que Nos Queda)",
-  "A definir",
-];
 
 const initialState: BookingActionState = {
   status: "idle",
 };
 
-export function BookingForm({ defaultFormat }: BookingFormProps) {
+export function BookingForm({
+  dict,
+  locale,
+  defaultFormat,
+}: BookingFormProps) {
   const [state, formAction, isPending] = useActionState(
     submitBookingInquiry,
     initialState
@@ -46,7 +35,7 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
   const matchedDefaultFormat =
     defaultFormat && defaultFormat.trim().length > 0
       ? defaultFormat
-      : SHOW_FORMATS[0];
+      : dict.showFormats[0];
 
   if (state.status === "success") {
     return (
@@ -55,7 +44,7 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
           <IconCheck size={24} />
         </div>
         <h3 className="font-display text-2xl font-medium text-accent">
-          Consulta enviada
+          {dict.successTitle}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-base-content/75">
           {state.message}
@@ -70,7 +59,7 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
               className="btn btn-primary"
             >
               <IconBrandWhatsapp size={19} />
-              Enviar también por WhatsApp
+              {dict.successWhatsappCta}
             </a>
           </div>
         )}
@@ -84,6 +73,8 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
       className="space-y-4 rounded-2xl border border-base-content/10 bg-base-200/70 p-6 sm:p-8"
       noValidate
     >
+      <input type="hidden" name="locale" value={locale} />
+
       {state.status === "error" && state.message && (
         <div role="alert" className="alert alert-error text-sm">
           <IconAlertCircle size={18} />
@@ -103,13 +94,13 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            Nombre *
+            {dict.fields.nameLabel}
           </span>
           <input
             type="text"
             name="clientName"
             required
-            placeholder="Tu nombre"
+            placeholder={dict.fields.namePlaceholder}
             className="input input-bordered w-full bg-base-100"
           />
           {state.fieldErrors?.clientName && (
@@ -121,13 +112,13 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
 
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            WhatsApp / Teléfono *
+            {dict.fields.phoneLabel}
           </span>
           <input
             type="tel"
             name="clientPhone"
             required
-            placeholder="+54 9 11 ..."
+            placeholder={dict.fields.phonePlaceholder}
             className="input input-bordered w-full bg-base-100"
           />
           {state.fieldErrors?.clientPhone && (
@@ -141,13 +132,13 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            Email *
+            {dict.fields.emailLabel}
           </span>
           <input
             type="email"
             name="clientEmail"
             required
-            placeholder="tu@email.com"
+            placeholder={dict.fields.emailPlaceholder}
             className="input input-bordered w-full bg-base-100"
           />
           {state.fieldErrors?.clientEmail && (
@@ -159,7 +150,7 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
 
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            Fecha tentativa
+            {dict.fields.dateLabel}
           </span>
           <input
             type="date"
@@ -172,14 +163,14 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            Tipo de evento *
+            {dict.fields.eventTypeLabel}
           </span>
           <select
             name="eventType"
-            defaultValue={EVENT_TYPES[0]}
+            defaultValue={dict.eventTypes[0]}
             className="select select-bordered w-full bg-base-100"
           >
-            {EVENT_TYPES.map((type) => (
+            {dict.eventTypes.map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
@@ -189,19 +180,19 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
 
         <label className="form-control w-full">
           <span className="mb-1.5 block text-xs text-base-content/65">
-            Formato *
+            {dict.fields.showFormatLabel}
           </span>
           <select
             name="showFormat"
             defaultValue={matchedDefaultFormat}
             className="select select-bordered w-full bg-base-100"
           >
-            {!SHOW_FORMATS.includes(matchedDefaultFormat) && (
+            {!dict.showFormats.includes(matchedDefaultFormat) && (
               <option value={matchedDefaultFormat}>
                 {matchedDefaultFormat}
               </option>
             )}
-            {SHOW_FORMATS.map((fmt) => (
+            {dict.showFormats.map((fmt) => (
               <option key={fmt} value={fmt}>
                 {fmt}
               </option>
@@ -212,13 +203,13 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
 
       <label className="form-control w-full">
         <span className="mb-1.5 block text-xs text-base-content/65">
-          Zona / Lugar *
+          {dict.fields.locationLabel}
         </span>
         <input
           type="text"
           name="location"
           required
-          placeholder="Ej: Palermo, CABA"
+          placeholder={dict.fields.locationPlaceholder}
           className="input input-bordered w-full bg-base-100"
         />
         {state.fieldErrors?.location && (
@@ -230,13 +221,13 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
 
       <label className="form-control w-full">
         <span className="mb-1.5 block text-xs text-base-content/65">
-          Detalles del evento *
+          {dict.fields.messageLabel}
         </span>
         <textarea
           name="message"
           required
           rows={3}
-          placeholder="Contanos horario aproximado, invitados o canciones especiales..."
+          placeholder={dict.fields.messagePlaceholder}
           className="textarea textarea-bordered w-full bg-base-100"
         />
         {state.fieldErrors?.message && (
@@ -254,10 +245,10 @@ export function BookingForm({ defaultFormat }: BookingFormProps) {
         {isPending ? (
           <>
             <span className="loading loading-spinner loading-sm" />
-            Enviando...
+            {dict.submitting}
           </>
         ) : (
-          "Solicitar presupuesto"
+          dict.submit
         )}
       </button>
     </form>

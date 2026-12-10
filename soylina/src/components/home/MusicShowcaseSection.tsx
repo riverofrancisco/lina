@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-  IconArrowUpRight,
-  IconPlayerPlayFilled,
-} from "@tabler/icons-react";
+import { IconArrowUpRight, IconPlayerPlayFilled } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 import type { MediaEmbedItem, SiteProfile } from "@/types/content";
+import { SITE_CONFIG } from "@/lib/data/defaults";
 
 interface MusicShowcaseSectionProps {
   profile: SiteProfile;
   mediaEmbeds: MediaEmbedItem[];
+  dict: Dictionary["music"];
 }
 
 function extractYouTubeId(url: string): string | null {
@@ -20,7 +20,13 @@ function extractYouTubeId(url: string): string | null {
   return match ? match[1] : null;
 }
 
-function YouTubeFacade({ item }: { item: MediaEmbedItem }) {
+function YouTubeFacade({
+  item,
+  playPrefix,
+}: {
+  item: MediaEmbedItem;
+  playPrefix: string;
+}) {
   const [playing, setPlaying] = useState(false);
   const videoId = extractYouTubeId(item.url);
 
@@ -42,7 +48,7 @@ function YouTubeFacade({ item }: { item: MediaEmbedItem }) {
             type="button"
             onClick={() => setPlaying(true)}
             className="group relative flex h-full w-full items-center justify-center focus:outline-none"
-            aria-label={`Reproducir ${item.title}`}
+            aria-label={`${playPrefix} ${item.title}`}
           >
             <Image
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
@@ -73,6 +79,7 @@ function YouTubeFacade({ item }: { item: MediaEmbedItem }) {
 export function MusicShowcaseSection({
   profile,
   mediaEmbeds,
+  dict,
 }: MusicShowcaseSectionProps) {
   const [activeTab, setActiveTab] = useState<"videos" | "spotify" | "banda">(
     "videos"
@@ -80,9 +87,13 @@ export function MusicShowcaseSection({
 
   const youtubeEmbeds = mediaEmbeds.filter((m) => m.platform === "youtube");
   const spotifyEmbed = mediaEmbeds.find((m) => m.platform === "spotify");
-  const spotifyIframeUrl =
-    spotifyEmbed?.url ||
-    "https://open.spotify.com/embed/artist/3binED05LZgUfuz7ODLCMX?utm_source=generator&theme=0";
+  const spotifyIframeUrl = spotifyEmbed?.url || SITE_CONFIG.spotifyEmbedUrl;
+
+  const tabs = [
+    { id: "videos", label: dict.tabs.videos },
+    { id: "spotify", label: dict.tabs.spotify },
+    { id: "banda", label: dict.tabs.band },
+  ] as const;
 
   return (
     <section
@@ -93,25 +104,19 @@ export function MusicShowcaseSection({
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
-              En vivo y lanzamientos
+              {dict.eyebrow}
             </p>
             <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
-              Música y TV
+              {dict.title}
             </h2>
           </div>
 
           <div
             role="tablist"
-            aria-label="Secciones de música"
+            aria-label={dict.tablistAria}
             className="flex gap-6 border-b border-base-content/10 text-sm"
           >
-            {(
-              [
-                { id: "videos", label: "Videos y TV" },
-                { id: "spotify", label: "Spotify" },
-                { id: "banda", label: "Que Nos Queda" },
-              ] as const
-            ).map((tab) => (
+            {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -135,7 +140,11 @@ export function MusicShowcaseSection({
             <div className="space-y-6">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {youtubeEmbeds.map((video) => (
-                  <YouTubeFacade key={video.id} item={video} />
+                  <YouTubeFacade
+                    key={video.id}
+                    item={video}
+                    playPrefix={dict.playVideoPrefix}
+                  />
                 ))}
               </div>
               <a
@@ -144,7 +153,7 @@ export function MusicShowcaseSection({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-secondary"
               >
-                Ver canal completo en YouTube
+                {dict.youtubeChannelCta}
                 <IconArrowUpRight size={16} />
               </a>
             </div>
@@ -154,7 +163,7 @@ export function MusicShowcaseSection({
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="overflow-hidden rounded-xl lg:col-span-7">
                 <iframe
-                  title="Spotify de Lina Rivero"
+                  title={dict.spotifyIframeTitle}
                   src={spotifyIframeUrl}
                   width="100%"
                   height="352"
@@ -165,11 +174,10 @@ export function MusicShowcaseSection({
               </div>
               <div className="space-y-4 lg:col-span-5">
                 <h3 className="font-display text-2xl font-medium text-base-content">
-                  Canciones originales
+                  {dict.spotifyHeading}
                 </h3>
                 <p className="text-sm leading-relaxed text-base-content/75">
-                  Compositora y productora de su propio repertorio, disponible
-                  en Spotify junto a sus lanzamientos más recientes.
+                  {dict.spotifyDescription}
                 </p>
                 <a
                   href={profile.socialLinks.spotifySolo}
@@ -177,7 +185,7 @@ export function MusicShowcaseSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-secondary"
                 >
-                  Escuchar en Spotify
+                  {dict.spotifyCta}
                   <IconArrowUpRight size={16} />
                 </a>
               </div>
@@ -188,8 +196,8 @@ export function MusicShowcaseSection({
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-base-200 lg:col-span-6">
                 <Image
-                  src="/pictures/qnq.webp"
-                  alt="Banda Que Nos Queda"
+                  src={SITE_CONFIG.bandImage}
+                  alt={dict.bandImageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -197,12 +205,10 @@ export function MusicShowcaseSection({
               </div>
               <div className="space-y-4 lg:col-span-6">
                 <h3 className="font-display text-2xl font-medium text-base-content">
-                  Que Nos Queda
+                  {dict.bandHeading}
                 </h3>
                 <p className="text-sm leading-relaxed text-base-content/75">
-                  Pianista y vocalista de la banda, con canciones y videoclips
-                  publicados. Disponible también en formato banda completa para
-                  eventos y escenarios.
+                  {dict.bandDescription}
                 </p>
                 <div className="flex flex-wrap gap-5">
                   {profile.socialLinks.spotifyBand && (
@@ -212,7 +218,7 @@ export function MusicShowcaseSection({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-secondary"
                     >
-                      Escuchar en Spotify
+                      {dict.bandSpotifyCta}
                       <IconArrowUpRight size={16} />
                     </a>
                   )}
@@ -222,7 +228,7 @@ export function MusicShowcaseSection({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm font-medium text-base-content/70 transition-colors hover:text-secondary"
                   >
-                    Ver videoclips
+                    {dict.bandVideosCta}
                     <IconArrowUpRight size={16} />
                   </a>
                 </div>

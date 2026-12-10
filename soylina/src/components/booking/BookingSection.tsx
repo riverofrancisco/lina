@@ -1,24 +1,25 @@
-import {
-  IconBrandWhatsapp,
-  IconMail,
-} from "@tabler/icons-react";
-import { BOOKING_FAQS } from "@/lib/data/defaults";
+import { IconBrandWhatsapp, IconMail } from "@tabler/icons-react";
+import type { Dictionary, Locale } from "@/dictionaries";
 import type { SiteProfile } from "@/types/content";
 import { BookingForm } from "@/components/booking/BookingForm";
 
 interface BookingSectionProps {
   profile: SiteProfile;
+  dict: Dictionary["booking"];
+  locale: Locale;
   defaultFormat?: string;
   showFaq?: boolean;
 }
 
 export function BookingSection({
   profile,
+  dict,
+  locale,
   defaultFormat,
   showFaq = false,
 }: BookingSectionProps) {
   const directWa = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
-    "Hola Lina! Quiero consultar disponibilidad para un evento."
+    dict.whatsappPrefill
   )}`;
 
   return (
@@ -31,14 +32,13 @@ export function BookingSection({
           <div className="space-y-8 lg:col-span-5">
             <div className="space-y-3">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
-                Contrataciones
+                {dict.eyebrow}
               </p>
               <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
-                Consultá disponibilidad para tu fecha
+                {dict.title}
               </h2>
               <p className="text-sm leading-relaxed text-base-content/70 sm:text-base">
-                Escribinos con los datos de tu evento y te respondemos en menos
-                de 24 hs con una propuesta a medida.
+                {dict.subtitle}
               </p>
             </div>
 
@@ -64,12 +64,12 @@ export function BookingSection({
             {showFaq && (
               <div className="space-y-2 border-t border-base-content/10 pt-6">
                 <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-base-content/55">
-                  Preguntas frecuentes
+                  {dict.faqHeading}
                 </p>
-                {BOOKING_FAQS.map((faq) => (
+                {dict.faqs.map((faq) => (
                   <div
                     key={faq.question}
-                    className="collapse collapse-plus border-b border-base-content/10 rounded-none"
+                    className="collapse collapse-plus rounded-none border-b border-base-content/10"
                   >
                     <input type="radio" name="booking-faq" />
                     <div className="collapse-title px-0 text-sm font-medium text-accent">
@@ -85,7 +85,11 @@ export function BookingSection({
           </div>
 
           <div className="lg:col-span-7">
-            <BookingForm defaultFormat={defaultFormat} />
+            <BookingForm
+              dict={dict.form}
+              locale={locale}
+              defaultFormat={defaultFormat}
+            />
           </div>
         </div>
       </div>

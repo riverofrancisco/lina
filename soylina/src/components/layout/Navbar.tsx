@@ -4,16 +4,23 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { IconMenu2, IconX } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
+import { SITE_CONFIG } from "@/lib/data/defaults";
 
-const NAV_LINKS = [
-  { label: "Shows", href: "/#servicios" },
-  { label: "Música", href: "/#musica" },
-  { label: "Galería", href: "/galeria" },
-  { label: "Fechas", href: "/fechas" },
-];
+interface NavbarProps {
+  artistName: string;
+  dict: Dictionary["navbar"];
+}
 
-export function Navbar() {
+export function Navbar({ artistName, dict }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = [
+    { label: dict.links.shows, href: "/#servicios" },
+    { label: dict.links.music, href: "/#musica" },
+    { label: dict.links.gallery, href: "/galeria" },
+    { label: dict.links.events, href: "/fechas" },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-base-content/10 bg-base-100/90 backdrop-blur-md">
@@ -22,28 +29,28 @@ export function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-2.5 focus:outline-none"
-            aria-label="Lina Rivero - Inicio"
+            aria-label={dict.homeAriaLabel}
           >
             <Image
-              src="/pictures/logolight.png"
-              alt="Logo Lina Rivero"
+              src={SITE_CONFIG.logoLight}
+              alt={dict.logoAlt}
               width={28}
               height={28}
               className="h-7 w-7 object-contain"
               priority
             />
             <span className="font-display text-lg font-medium tracking-wide text-accent sm:text-xl">
-              Lina Rivero
+              {artistName}
             </span>
           </Link>
         </div>
 
         <nav
           className="navbar-center hidden md:flex"
-          aria-label="Navegación principal"
+          aria-label={dict.navAriaLabel}
         >
           <ul className="flex items-center gap-7 text-sm text-base-content/75">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -61,14 +68,14 @@ export function Navbar() {
             href="/#contratar"
             className="btn btn-primary btn-sm px-4 font-medium"
           >
-            Contratar
+            {dict.cta}
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="btn btn-ghost btn-square btn-sm md:hidden"
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={mobileOpen ? dict.closeMenuAria : dict.openMenuAria}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
@@ -79,7 +86,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-base-content/10 bg-base-100 px-4 py-4 md:hidden">
           <ul className="space-y-1">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -96,7 +103,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-lg px-3 py-2.5 text-sm text-base-content/65 hover:bg-base-200 hover:text-accent"
               >
-                Links & Redes
+                {dict.links.hub}
               </Link>
             </li>
           </ul>

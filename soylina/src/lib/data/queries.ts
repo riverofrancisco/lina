@@ -1,11 +1,12 @@
 import { createSupabasePublicClient } from "@/lib/supabase/server";
+import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/dictionaries";
 import {
-  DEFAULT_GALLERY,
-  DEFAULT_MEDIA_EMBEDS,
-  DEFAULT_PAST_HIGHLIGHTS,
-  DEFAULT_SERVICES,
-  DEFAULT_SITE_PROFILE,
-  DEFAULT_TESTIMONIALS,
+  getDefaultGallery,
+  getDefaultMediaEmbeds,
+  getDefaultPastHighlights,
+  getDefaultServices,
+  getDefaultSiteProfile,
+  getDefaultTestimonials,
 } from "@/lib/data/defaults";
 import type {
   EventItem,
@@ -17,9 +18,13 @@ import type {
   TestimonialItem,
 } from "@/types/content";
 
-export async function getSiteProfile(): Promise<SiteProfile> {
+export async function getSiteProfile(
+  locale: Locale = DEFAULT_LOCALE
+): Promise<SiteProfile> {
+  const dict = getDictionary(locale);
+  const fallback = getDefaultSiteProfile(dict);
   const supabase = createSupabasePublicClient();
-  if (!supabase) return DEFAULT_SITE_PROFILE;
+  if (!supabase) return fallback;
 
   try {
     const { data, error } = await supabase
@@ -28,50 +33,55 @@ export async function getSiteProfile(): Promise<SiteProfile> {
       .eq("id", 1)
       .maybeSingle();
 
-    if (error || !data) return DEFAULT_SITE_PROFILE;
+    if (error || !data) return fallback;
 
-    const social = (data.social_links ?? {}) as Partial<SiteProfile["socialLinks"]>;
+    const social = (data.social_links ?? {}) as Partial<
+      SiteProfile["socialLinks"]
+    >;
     const bioParagraphs =
       typeof data.bio_full === "string" && data.bio_full.trim().length > 0
         ? data.bio_full
             .split(/\n\n+/)
             .map((p: string) => p.trim())
             .filter(Boolean)
-        : DEFAULT_SITE_PROFILE.bioFull;
+        : fallback.bioFull;
 
     return {
-      artistName: data.artist_name || DEFAULT_SITE_PROFILE.artistName,
-      tagline: data.tagline || DEFAULT_SITE_PROFILE.tagline,
-      bioShort: data.bio_short || DEFAULT_SITE_PROFILE.bioShort,
+      artistName: data.artist_name || fallback.artistName,
+      tagline: data.tagline || fallback.tagline,
+      bioShort: data.bio_short || fallback.bioShort,
       bioFull: bioParagraphs,
-      email: data.email || DEFAULT_SITE_PROFILE.email,
-      whatsappNumber: data.whatsapp_number || DEFAULT_SITE_PROFILE.whatsappNumber,
-      whatsappDisplay: data.whatsapp_display || DEFAULT_SITE_PROFILE.whatsappDisplay,
+      email: data.email || fallback.email,
+      whatsappNumber: data.whatsapp_number || fallback.whatsappNumber,
+      whatsappDisplay: data.whatsapp_display || fallback.whatsappDisplay,
       epkPdfUrl: data.epk_pdf_url ?? null,
       showTipLink:
         typeof data.show_tip_link === "boolean"
           ? data.show_tip_link
-          : DEFAULT_SITE_PROFILE.showTipLink,
+          : fallback.showTipLink,
       socialLinks: {
-        ...DEFAULT_SITE_PROFILE.socialLinks,
+        ...fallback.socialLinks,
         ...social,
       },
     };
   } catch {
-    return DEFAULT_SITE_PROFILE;
+    return fallback;
   }
 }
 
-export async function getEvents(): Promise<{
+export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
   upcoming: EventItem[];
   past: EventItem[];
   fromDatabase: boolean;
 }> {
+  const dict = getDictionary(locale);
+  const defaultPast = getDefaultPastHighlights(dict);
   const supabase = createSupabasePublicClient();
+
   if (!supabase) {
     return {
       upcoming: [],
-      past: DEFAULT_PAST_HIGHLIGHTS,
+      past: defaultPast,
       fromDatabase: false,
     };
   }
@@ -86,7 +96,7 @@ export async function getEvents(): Promise<{
     if (error || !data || data.length === 0) {
       return {
         upcoming: [],
-        past: DEFAULT_PAST_HIGHLIGHTS,
+        past: defaultPast,
         fromDatabase: false,
       };
     }
@@ -101,7 +111,7 @@ export async function getEvents(): Promise<{
       locationLink: row.location_link ?? row.locationLink ?? null,
       country: String(row.country ?? "Argentina"),
       tickets: row.tickets ?? null,
-      eventType: String(row.event_type ?? "Show en vivo"),
+      eventType: String(row.event_type ?? dict.defaults.fallbackEventType),
       isFeatured: Boolean(row.is_featured),
     }));
 
@@ -115,13 +125,13 @@ export async function getEvents(): Promise<{
 
     return {
       upcoming,
-      past: past.length > 0 ? past : DEFAULT_PAST_HIGHLIGHTS,
+      past: past.length > 0 ? past : defaultPast,
       fromDatabase: true,
     };
   } catch {
     return {
       upcoming: [],
-      past: DEFAULT_PAST_HIGHLIGHTS,
+      past: defaultPast,
       fromDatabase: false,
     };
   }
@@ -129,12 +139,15 @@ export async function getEvents(): Promise<{
 
 export async function getGalleryItems(options?: {
   onlyHome?: boolean;
+  locale?: Locale;
 }): Promise<GalleryItem[]> {
-  const supabase = createSupabasePublicClient();
+  const dict = getDictionary(options?.locale ?? DEFAULT_LOCALE);
+  const defaultGallery = getDefaultGallery(dict);
   const fallback = options?.onlyHome
-    ? DEFAULT_GALLERY.filter((g) => g.onHome)
-    : DEFAULT_GALLERY;
+    ? defaultGallery.filter((g) => g.onHome)
+    : defaultGallery;
 
+  const supabase = createSupabasePublicClient();
   if (!supabase) return fallback;
 
   try {
@@ -154,7 +167,7 @@ export async function getGalleryItems(options?: {
     return data.map((row) => ({
       id: Number(row.id),
       src: String(row.src),
-      altText: String(row.alt_text || "Lina Rivero en vivo"),
+      altText: String(row.alt_text || dict.defaults.fallbackGalleryAlt),
       category: (row.category || "en-vivo") as GalleryCategory,
       displayOrder: Number(row.display_order ?? 0),
       onHome: Boolean(row.on_home),
@@ -164,9 +177,13 @@ export async function getGalleryItems(options?: {
   }
 }
 
-export async function getMediaEmbeds(): Promise<MediaEmbedItem[]> {
+export async function getMediaEmbeds(
+  locale: Locale = DEFAULT_LOCALE
+): Promise<MediaEmbedItem[]> {
+  const dict = getDictionary(locale);
+  const fallback = getDefaultMediaEmbeds(dict);
   const supabase = createSupabasePublicClient();
-  if (!supabase) return DEFAULT_MEDIA_EMBEDS;
+  if (!supabase) return fallback;
 
   try {
     const { data, error } = await supabase
@@ -174,7 +191,7 @@ export async function getMediaEmbeds(): Promise<MediaEmbedItem[]> {
       .select("*")
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) return DEFAULT_MEDIA_EMBEDS;
+    if (error || !data || data.length === 0) return fallback;
 
     return data.map((row) => ({
       id: Number(row.id),
@@ -187,13 +204,17 @@ export async function getMediaEmbeds(): Promise<MediaEmbedItem[]> {
       isFeatured: Boolean(row.is_featured),
     }));
   } catch {
-    return DEFAULT_MEDIA_EMBEDS;
+    return fallback;
   }
 }
 
-export async function getServices(): Promise<ShowService[]> {
+export async function getServices(
+  locale: Locale = DEFAULT_LOCALE
+): Promise<ShowService[]> {
+  const dict = getDictionary(locale);
+  const fallback = getDefaultServices(dict);
   const supabase = createSupabasePublicClient();
-  if (!supabase) return DEFAULT_SERVICES;
+  if (!supabase) return fallback;
 
   try {
     const { data, error } = await supabase
@@ -202,7 +223,7 @@ export async function getServices(): Promise<ShowService[]> {
       .eq("active", true)
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) return DEFAULT_SERVICES;
+    if (error || !data || data.length === 0) return fallback;
 
     return data.map((row) => ({
       id: Number(row.id),
@@ -215,13 +236,17 @@ export async function getServices(): Promise<ShowService[]> {
       imageUrl: row.image_url ?? null,
     }));
   } catch {
-    return DEFAULT_SERVICES;
+    return fallback;
   }
 }
 
-export async function getTestimonials(): Promise<TestimonialItem[]> {
+export async function getTestimonials(
+  locale: Locale = DEFAULT_LOCALE
+): Promise<TestimonialItem[]> {
+  const dict = getDictionary(locale);
+  const fallback = getDefaultTestimonials(dict);
   const supabase = createSupabasePublicClient();
-  if (!supabase) return DEFAULT_TESTIMONIALS;
+  if (!supabase) return fallback;
 
   try {
     const { data, error } = await supabase
@@ -230,7 +255,7 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
       .eq("active", true)
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) return DEFAULT_TESTIMONIALS;
+    if (error || !data || data.length === 0) return fallback;
 
     return data.map((row) => ({
       id: Number(row.id),
@@ -239,6 +264,6 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
       quote: String(row.quote),
     }));
   } catch {
-    return DEFAULT_TESTIMONIALS;
+    return fallback;
   }
 }

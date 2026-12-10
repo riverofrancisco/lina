@@ -1,0 +1,397 @@
+{
+  "locale": "en-US",
+  "htmlLang": "en",
+  "meta": {
+    "defaultTitle": "Lina Rivero | Singer, Pianist & Producer — Live Shows & Events",
+    "titleTemplate": "%s | Lina Rivero",
+    "description": "Singer, pianist, songwriter, and producer based in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora. Live music for weddings, private events, restaurants, and corporate galas.",
+    "ogTitle": "Lina Rivero | Singer, Pianist & Producer — Live Shows & Events",
+    "ogDescription": "Live vocals and piano for weddings, restaurants, corporate events, and stages. Featured on La Voz Argentina and Canta Conmigo Ahora.",
+    "ogImageAlt": "Lina Rivero — Live Singer and Pianist",
+    "twitterTitle": "Lina Rivero | Singer & Pianist — Shows & Events",
+    "twitterDescription": "Live shows for weddings, restaurants, and corporate events in Buenos Aires. La Voz Argentina · Canta Conmigo Ahora · Que Nos Queda.",
+    "jsonLdJobTitle": "Singer, Pianist, Songwriter and Music Producer",
+    "jsonLdDescription": "Argentine singer and pianist featured on La Voz Argentina and Canta Conmigo Ahora, pianist and vocalist of Que Nos Queda. Live music for weddings, restaurants, and private events.",
+    "keywords": [
+      "Lina Rivero",
+      "live singer Buenos Aires",
+      "wedding singer Argentina",
+      "private events live music",
+      "La Voz Argentina",
+      "Canta Conmigo Ahora",
+      "Que Nos Queda band",
+      "pianist and vocalist"
+    ]
+  },
+  "navbar": {
+    "homeAriaLabel": "Lina Rivero - Home",
+    "logoAlt": "Lina Rivero Logo",
+    "navAriaLabel": "Main navigation",
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu",
+    "cta": "Book Show",
+    "links": {
+      "shows": "Shows",
+      "music": "Music",
+      "gallery": "Gallery",
+      "events": "Dates",
+      "hub": "Links & Socials"
+    }
+  },
+  "footer": {
+    "navAriaLabel": "Footer navigation",
+    "locationSuffix": "Buenos Aires",
+    "links": {
+      "shows": "Shows",
+      "events": "Dates",
+      "gallery": "Gallery",
+      "booking": "Book Show",
+      "hub": "Links"
+    },
+    "socialAria": {
+      "instagram": "Instagram",
+      "spotify": "Spotify",
+      "youtube": "YouTube",
+      "tiktok": "TikTok"
+    },
+    "developmentPrefix": "Built by:"
+  },
+  "hero": {
+    "eyebrow": "Buenos Aires · Live Events & Shows",
+    "title": "Live vocals and piano for unforgettable moments.",
+    "primaryCta": "Book a Show",
+    "secondaryCta": "Watch videos & music",
+    "imageAlt": "Lina Rivero performing live"
+  },
+  "credentials": {
+    "sectionAriaLabel": "Featured TV appearances and credits",
+    "laVoz": "La Voz Argentina",
+    "laVozChannel": "Telefe",
+    "cantaConmigo": "Canta Conmigo Ahora",
+    "cantaConmigoChannel": "El Trece",
+    "events": "Weddings & Galas",
+    "band": "Que Nos Queda",
+    "spotify": "Spotify"
+  },
+  "services": {
+    "eyebrow": "Offerings",
+    "title": "Show formats",
+    "cta": "Inquire about format"
+  },
+  "music": {
+    "eyebrow": "Live & Releases",
+    "title": "Music & TV",
+    "tablistAria": "Music sections",
+    "playVideoPrefix": "Play",
+    "tabs": {
+      "videos": "Videos & TV",
+      "spotify": "Spotify",
+      "band": "Que Nos Queda"
+    },
+    "youtubeChannelCta": "View full YouTube channel",
+    "spotifyIframeTitle": "Lina Rivero on Spotify",
+    "spotifyHeading": "Original songs",
+    "spotifyDescription": "Songwriter and producer of her own catalog, available on Spotify alongside her latest releases.",
+    "spotifyCta": "Listen on Spotify",
+    "bandImageAlt": "Que Nos Queda band",
+    "bandHeading": "Que Nos Queda",
+    "bandDescription": "Pianist and vocalist of the band, with original singles and music videos. Also available as a full band for events and stages.",
+    "bandSpotifyCta": "Listen on Spotify",
+    "bandVideosCta": "Watch music videos"
+  },
+  "about": {
+    "eyebrow": "About Lina",
+    "title": "TV stages, private events, and the live pulse of Buenos Aires",
+    "imageAlt": "Lina Rivero singing on Corrientes Avenue",
+    "downloadEpk": "Download Press Kit (EPK)",
+    "requestEpk": "Request Press Kit / Tech Rider",
+    "requestEpkFormatParam": "Press Kit / Production"
+  },
+  "events": {
+    "eyebrow": "Schedule",
+    "title": "Upcoming dates",
+    "viewAll": "View all",
+    "availabilityEyebrow": "Open availability",
+    "availabilityTitle": "Reserve a date for your wedding, restaurant, or private event.",
+    "availabilityCta": "Check availability",
+    "trajectoryLink": "View highlights",
+    "countdownLabel": "Next show",
+    "countdownUnits": {
+      "days": "Days",
+      "hours": "Hrs",
+      "minutes": "Min",
+      "seconds": "Sec"
+    },
+    "card": {
+      "pastFallbackType": "Highlight",
+      "timeSuffix": "hs",
+      "ticketsCta": "Tickets"
+    },
+    "page": {
+      "metaTitle": "Dates & Highlights",
+      "metaDescription": "Upcoming live dates by Lina Rivero, career highlights, and availability for private events.",
+      "eyebrow": "Schedule",
+      "title": "Dates & highlights",
+      "emptyEyebrow": "Open availability",
+      "emptyTitle": "No public dates scheduled at the moment — available for private events.",
+      "emptyCta": "Check date",
+      "pastHeading": "Featured trajectory"
+    }
+  },
+  "gallery": {
+    "homeEyebrow": "Gallery",
+    "homeTitle": "On stage",
+    "viewAll": "View all",
+    "filterAriaLabel": "Filter gallery",
+    "enlargePrefix": "Expand:",
+    "closeAria": "Close",
+    "prevAria": "Previous",
+    "nextAria": "Next",
+    "categories": {
+      "todas": "All",
+      "eventos": "Events",
+      "tv": "TV",
+      "en-vivo": "Live",
+      "banda": "Que Nos Queda",
+      "calle": "Corrientes Ave"
+    },
+    "page": {
+      "metaTitle": "Gallery",
+      "metaDescription": "Photos of Lina Rivero live on stage, TV appearances, private events, Corrientes Avenue, and Que Nos Queda.",
+      "eyebrow": "Photography",
+      "title": "Gallery",
+      "cta": "Book Show"
+    }
+  },
+  "booking": {
+    "eyebrow": "Booking",
+    "title": "Check availability for your event",
+    "subtitle": "Share your event details and we will reply within 24 hours with a tailored proposal.",
+    "whatsappPrefill": "Hi Lina! I would like to check availability for an event.",
+    "faqHeading": "Frequently asked questions",
+    "page": {
+      "metaTitle": "Book Show",
+      "metaDescription": "Request availability and a quote to book Lina Rivero for weddings, private events, restaurants, and corporate galas."
+    },
+    "form": {
+      "eventTypes": [
+        "Wedding",
+        "Private / Social Event",
+        "Restaurant / Hotel / Dinner Show",
+        "Corporate / Brand Event",
+        "Festival / Stage",
+        "Other"
+      ],
+      "showFormats": [
+        "Weddings & Social Events",
+        "Restaurants & Corporate",
+        "Live Show or Full Band",
+        "Piano & Vocals (Acoustic)",
+        "Full Band (Que Nos Queda)",
+        "To be decided"
+      ],
+      "fields": {
+        "nameLabel": "Name *",
+        "namePlaceholder": "Your name",
+        "phoneLabel": "WhatsApp / Phone *",
+        "phonePlaceholder": "+54 9 11 ...",
+        "emailLabel": "Email *",
+        "emailPlaceholder": "you@email.com",
+        "dateLabel": "Tentative date",
+        "eventTypeLabel": "Event type *",
+        "showFormatLabel": "Show format *",
+        "locationLabel": "Location / Venue *",
+        "locationPlaceholder": "e.g. Palermo, Buenos Aires",
+        "messageLabel": "Event details *",
+        "messagePlaceholder": "Tell us approximate schedule, guest count, or special song requests..."
+      },
+      "submit": "Request a quote",
+      "submitting": "Sending...",
+      "successTitle": "Inquiry sent",
+      "successWhatsappCta": "Also send via WhatsApp"
+    },
+    "validation": {
+      "nameMin": "Please enter your name (at least 2 characters).",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneMin": "Please enter a valid phone or WhatsApp number.",
+      "eventTypeMin": "Please select an event type.",
+      "locationMin": "Please specify the event location.",
+      "showFormatMin": "Please select a show format.",
+      "messageMin": "Tell us a bit more about your event (at least 10 characters).",
+      "formError": "Please review the highlighted fields before submitting.",
+      "honeypotSuccess": "Thank you! We received your inquiry.",
+      "savedSuccess": "Inquiry received! Lina will get back to you shortly. For an instant reply, you can also send the summary via WhatsApp.",
+      "fallbackSuccess": "We prepared your inquiry summary. Click below to send it directly to Lina on WhatsApp."
+    },
+    "whatsappSummary": {
+      "intro": "Hi Lina! I am sending a booking inquiry from your website:",
+      "name": "Name",
+      "eventType": "Event type",
+      "showFormat": "Format",
+      "eventDate": "Tentative date",
+      "location": "Location / Venue",
+      "message": "Details"
+    },
+    "emailTemplate": {
+      "subjectPrefix": "New show inquiry:",
+      "heading": "New booking inquiry",
+      "subheading": "Submitted via linarivero.com.ar",
+      "dateTbd": "TBD",
+      "labels": {
+        "name": "Name:",
+        "email": "Email:",
+        "phone": "Phone / WA:",
+        "eventType": "Event type:",
+        "showFormat": "Format:",
+        "eventDate": "Tentative date:",
+        "location": "Location / Venue:",
+        "message": "Message:"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Which areas does Lina perform in?",
+        "answer": "Mainly Buenos Aires (CABA & Greater Buenos Aires), with availability to travel upon prior arrangement."
+      },
+      {
+        "question": "What show formats are available?",
+        "answer": "Solo (piano & vocals or backing tracks), acoustic duo, or full band with Que Nos Queda."
+      },
+      {
+        "question": "Can she prepare special song requests?",
+        "answer": "Yes, custom songs for ceremonies or key moments can be arranged in advance."
+      },
+      {
+        "question": "Is sound equipment included?",
+        "answer": "Sound gear can be arranged for intimate venues or coordinated directly with the venue's AV team."
+      }
+    ]
+  },
+  "linksPage": {
+    "metaTitle": "Links & Socials",
+    "metaDescription": "Book Lina Rivero for your event, support her live music, listen on Spotify, and follow her on social media.",
+    "navAriaLabel": "Lina Rivero links",
+    "bookingTitle": "Book Show / Events",
+    "bookingSubtitle": "Weddings, restaurants & private events",
+    "tipTitle": "Support my live music",
+    "tipSubtitle": "Virtual tip jar · Mercado Pago",
+    "latestVideoTitle": "Latest Music Video on YouTube",
+    "spotifySoloTitle": "Spotify · Lina Rivero",
+    "bandTitle": "Que Nos Queda (Band)",
+    "quickSocial": {
+      "instagramLabel": "Instagram",
+      "instagramAria": "Instagram @_linarivero",
+      "tiktokLabel": "TikTok",
+      "tiktokAria": "TikTok @_linarivero",
+      "whatsappLabel": "WhatsApp",
+      "whatsappAria": "Direct WhatsApp",
+      "whatsappPrefill": "Hi Lina! I'm reaching out from your links page."
+    },
+    "officialWebsiteCta": "Visit official website"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The link you followed has moved or no longer exists.",
+    "homeCta": "Back to home",
+    "bookingCta": "Book Show"
+  },
+  "defaults": {
+    "profile": {
+      "artistName": "Lina Rivero",
+      "tagline": "Singer, pianist & producer",
+      "bioShort": "Singer, pianist, and producer in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora. Live shows for weddings, restaurants, and private events.",
+      "bioFull": [
+        "Singer, pianist, songwriter, and producer based in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora, bringing versatile vocals and captivating stage presence to weddings, top restaurants, New Year's Eve dinners, and corporate events.",
+        "Alongside private events and live street performances on Corrientes Avenue, she releases original songs on Spotify and performs as pianist and vocalist for the band Que Nos Queda."
+      ]
+    },
+    "services": [
+      {
+        "slug": "casamientos-sociales",
+        "title": "Weddings & Social Events",
+        "subtitle": "Ceremony, cocktail & dinner",
+        "description": "Live vocals and piano with tailored repertoire and custom songs for milestone moments.",
+        "idealFor": "Weddings and private celebrations"
+      },
+      {
+        "slug": "restaurantes-corporativos",
+        "title": "Restaurants & Corporate",
+        "subtitle": "Dinner shows, hotels & galas",
+        "description": "Curated, elegant sets for fine dining, New Year's Eve dinners, and corporate brand events.",
+        "idealFor": "Restaurants, hotels, and corporate venues"
+      },
+      {
+        "slug": "show-acustico-o-banda",
+        "title": "Live Show or Full Band",
+        "subtitle": "Solo, acoustic, or Que Nos Queda",
+        "description": "From an intimate solo set to a high-energy full band show for stages and celebrations.",
+        "idealFor": "Stages, festivals, and private events"
+      }
+    ],
+    "galleryAlts": [
+      "Lina Rivero performing live",
+      "Lina Rivero on Canta Conmigo Ahora",
+      "Stage portrait of Lina Rivero",
+      "Lina Rivero with the band Que Nos Queda",
+      "Lina Rivero performing on Corrientes Avenue, Buenos Aires",
+      "Acoustic live session",
+      "Evening live performance",
+      "Artistic session and music production"
+    ],
+    "mediaEmbeds": [
+      {
+        "title": "Latest Official Music Video",
+        "subtitle": "Original release · Songwriter & producer"
+      },
+      {
+        "title": "La Voz Argentina",
+        "subtitle": "National television appearance"
+      },
+      {
+        "title": "Canta Conmigo Ahora",
+        "subtitle": "National television appearance"
+      },
+      {
+        "title": "Lina Rivero on Spotify",
+        "subtitle": "Original songs"
+      }
+    ],
+    "pastHighlights": [
+      {
+        "title": "New Year's Eve & Fine Dining Shows",
+        "locationName": "Buenos Aires",
+        "eventType": "Private Events"
+      },
+      {
+        "title": "La Voz Argentina & Canta Conmigo Ahora",
+        "locationName": "National Television",
+        "eventType": "Television"
+      },
+      {
+        "title": "Live Shows with Que Nos Queda",
+        "locationName": "Buenos Aires Venues",
+        "eventType": "Band"
+      }
+    ],
+    "testimonials": [
+      {
+        "authorName": "Ceremony & Reception",
+        "eventContext": "Wedding · Buenos Aires",
+        "quote": "Her voice moved everyone from the very first song and brought unforgettable warmth to our night."
+      },
+      {
+        "authorName": "New Year's Eve Dinner",
+        "eventContext": "Restaurant · Buenos Aires",
+        "quote": "Impeccable professionalism and an elegant repertoire that elevated the entire room."
+      },
+      {
+        "authorName": "Corporate Event",
+        "eventContext": "Greater Buenos Aires",
+        "quote": "Stage presence, great taste, and versatility—both on piano and vocals and on upbeat songs."
+      }
+    ],
+    "fallbackGalleryAlt": "Lina Rivero performing live",
+    "fallbackEventType": "Live show"
+  }
+}

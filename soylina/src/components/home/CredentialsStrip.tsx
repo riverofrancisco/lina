@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { IconBrandSpotify, IconPlayerPlay } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 
 interface CredentialsStripProps {
   spotifyUrl: string;
+  dict: Dictionary["credentials"];
 }
 
-export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
+export function CredentialsStrip({ spotifyUrl, dict }: CredentialsStripProps) {
   return (
     <section
-      aria-label="Trayectoria y medios destacados"
+      aria-label={dict.sectionAriaLabel}
       className="border-y border-base-content/10"
     >
       <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
@@ -23,10 +25,10 @@ export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
                 className="text-secondary transition-transform group-hover:scale-110"
               />
               <span className="font-display text-sm font-medium tracking-wide text-accent transition-colors group-hover:text-secondary">
-                La Voz Argentina
+                {dict.laVoz}
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/45">
-                Telefe
+                {dict.laVozChannel}
               </span>
             </Link>
           </li>
@@ -41,10 +43,10 @@ export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
                 className="text-secondary transition-transform group-hover:scale-110"
               />
               <span className="font-display text-sm font-medium tracking-wide text-accent transition-colors group-hover:text-secondary">
-                Canta Conmigo Ahora
+                {dict.cantaConmigo}
               </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/45">
-                El Trece
+                {dict.cantaConmigoChannel}
               </span>
             </Link>
           </li>
@@ -54,7 +56,7 @@ export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
               href="/#servicios"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-base-content/65 transition-colors hover:text-accent"
             >
-              Casamientos & Galas
+              {dict.events}
             </Link>
           </li>
 
@@ -63,7 +65,7 @@ export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
               href="/#musica"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-base-content/65 transition-colors hover:text-accent"
             >
-              Que Nos Queda
+              {dict.band}
             </Link>
           </li>
 
@@ -78,7 +80,7 @@ export function CredentialsStrip({ spotifyUrl }: CredentialsStripProps) {
                 size={16}
                 className="text-secondary transition-transform group-hover:scale-105"
               />
-              <span>Spotify</span>
+              <span>{dict.spotify}</span>
             </a>
           </li>
         </ul>

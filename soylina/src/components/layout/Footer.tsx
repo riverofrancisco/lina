@@ -5,13 +5,16 @@ import {
   IconBrandTiktok,
   IconBrandYoutube,
 } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 import type { SiteProfile } from "@/types/content";
+import { SITE_CONFIG } from "@/lib/data/defaults";
 
 interface FooterProps {
   profile: SiteProfile;
+  dict: Dictionary["footer"];
 }
 
-export function Footer({ profile }: FooterProps) {
+export function Footer({ profile, dict }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -26,28 +29,28 @@ export function Footer({ profile }: FooterProps) {
               {profile.artistName}
             </Link>
             <p className="text-xs text-base-content/55">
-              {profile.tagline} · Buenos Aires
+              {profile.tagline} · {dict.locationSuffix}
             </p>
           </div>
 
           <nav
-            aria-label="Enlaces del pie de página"
+            aria-label={dict.navAriaLabel}
             className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-base-content/70"
           >
             <Link href="/#servicios" className="hover:text-accent">
-              Shows
+              {dict.links.shows}
             </Link>
             <Link href="/fechas" className="hover:text-accent">
-              Fechas
+              {dict.links.events}
             </Link>
             <Link href="/galeria" className="hover:text-accent">
-              Galería
+              {dict.links.gallery}
             </Link>
             <Link href="/contratar" className="hover:text-accent">
-              Contratar
+              {dict.links.booking}
             </Link>
             <Link href="/links" className="hover:text-accent">
-              Links
+              {dict.links.hub}
             </Link>
           </nav>
 
@@ -56,7 +59,7 @@ export function Footer({ profile }: FooterProps) {
               href={profile.socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label={dict.socialAria.instagram}
               className="transition-colors hover:text-secondary"
             >
               <IconBrandInstagram size={20} />
@@ -65,7 +68,7 @@ export function Footer({ profile }: FooterProps) {
               href={profile.socialLinks.spotifySolo}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Spotify"
+              aria-label={dict.socialAria.spotify}
               className="transition-colors hover:text-secondary"
             >
               <IconBrandSpotify size={20} />
@@ -74,7 +77,7 @@ export function Footer({ profile }: FooterProps) {
               href={profile.socialLinks.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="YouTube"
+              aria-label={dict.socialAria.youtube}
               className="transition-colors hover:text-secondary"
             >
               <IconBrandYoutube size={20} />
@@ -83,7 +86,7 @@ export function Footer({ profile }: FooterProps) {
               href={profile.socialLinks.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="TikTok"
+              aria-label={dict.socialAria.tiktok}
               className="transition-colors hover:text-secondary"
             >
               <IconBrandTiktok size={20} />
@@ -99,14 +102,14 @@ export function Footer({ profile }: FooterProps) {
             </a>
           </p>
           <p>
-            Desarrollo:{" "}
+            {dict.developmentPrefix}{" "}
             <a
-              href="https://frivero.com.ar/"
+              href={SITE_CONFIG.developerUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-accent"
             >
-              FREDI
+              {SITE_CONFIG.developerName}
             </a>
           </p>
         </div>

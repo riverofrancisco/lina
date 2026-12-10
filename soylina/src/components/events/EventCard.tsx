@@ -1,18 +1,26 @@
 import Image from "next/image";
 import { IconArrowUpRight } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 import type { EventItem } from "@/types/content";
 
 interface EventCardProps {
   event: EventItem;
+  locale: string;
+  dict: Dictionary["events"]["card"];
   isPast?: boolean;
 }
 
-export function EventCard({ event, isPast = false }: EventCardProps) {
+export function EventCard({
+  event,
+  locale,
+  dict,
+  isPast = false,
+}: EventCardProps) {
   const dateObj = new Date(event.date);
   const validDate = !Number.isNaN(dateObj.getTime());
 
   const formattedDate = validDate
-    ? new Intl.DateTimeFormat("es-AR", {
+    ? new Intl.DateTimeFormat(locale, {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -21,7 +29,7 @@ export function EventCard({ event, isPast = false }: EventCardProps) {
     : "";
 
   const formattedTime = validDate
-    ? new Intl.DateTimeFormat("es-AR", {
+    ? new Intl.DateTimeFormat(locale, {
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
@@ -46,7 +54,9 @@ export function EventCard({ event, isPast = false }: EventCardProps) {
 
       <div className="space-y-1">
         <p className="text-xs uppercase tracking-[0.18em] text-secondary">
-          {isPast ? event.eventType || "Trayectoria" : `${formattedDate} · ${formattedTime} hs`}
+          {isPast
+            ? event.eventType || dict.pastFallbackType
+            : `${formattedDate} · ${formattedTime} ${dict.timeSuffix}`}
         </p>
         <h3 className="font-display text-xl font-medium text-base-content">
           {event.title}
@@ -75,7 +85,7 @@ export function EventCard({ event, isPast = false }: EventCardProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-secondary"
               >
-                Entradas
+                {dict.ticketsCta}
                 <IconArrowUpRight size={15} />
               </a>
             ) : (

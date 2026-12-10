@@ -1,22 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 import type { ShowService } from "@/types/content";
 
 interface ServicesSectionProps {
   services: ShowService[];
+  dict: Dictionary["services"];
 }
 
-export function ServicesSection({ services }: ServicesSectionProps) {
+export function ServicesSection({ services, dict }: ServicesSectionProps) {
   return (
     <section id="servicios" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-xl space-y-2">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
-            Propuestas
+            {dict.eyebrow}
           </p>
           <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
-            Formatos de show
+            {dict.title}
           </h2>
         </div>
 
@@ -49,7 +51,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                   href={`/contratar?formato=${encodeURIComponent(service.title)}`}
                   className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-secondary"
                 >
-                  Consultar formato
+                  {dict.cta}
                   <IconArrowRight size={15} />
                 </Link>
               </div>

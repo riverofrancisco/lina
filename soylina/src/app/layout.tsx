@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import { getDictionary } from "@/dictionaries";
+import { SITE_CONFIG } from "@/lib/data/defaults";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://linarivero.com.ar";
+const dict = getDictionary();
+const { siteUrl, heroImage, socialLinks } = SITE_CONFIG;
 
 export const viewport: Viewport = {
-  themeColor: "#161413",
+  themeColor: "#151312",
   width: "device-width",
   initialScale: 1,
 };
@@ -16,50 +17,37 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Lina Rivero | Cantante, Pianista y Productora — Shows & Eventos",
-    template: "%s | Lina Rivero",
+    default: dict.meta.defaultTitle,
+    template: dict.meta.titleTemplate,
   },
-  description:
-    "Cantante, pianista, autora y productora en Buenos Aires. Participante de La Voz Argentina y Canta Conmigo Ahora. Shows en vivo para casamientos, eventos privados, restaurantes y corporativos.",
-  keywords: [
-    "Lina Rivero",
-    "cantante para eventos Buenos Aires",
-    "cantante para casamientos",
-    "show en vivo eventos sociales",
-    "La Voz Argentina",
-    "Canta Conmigo Ahora",
-    "Que Nos Queda banda",
-    "pianista y cantante CABA",
-    "contratar cantante Buenos Aires",
-  ],
-  authors: [{ name: "Lina Rivero", url: siteUrl }],
-  creator: "Lina Rivero",
+  description: dict.meta.description,
+  keywords: dict.meta.keywords,
+  authors: [{ name: dict.defaults.profile.artistName, url: siteUrl }],
+  creator: dict.defaults.profile.artistName,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    locale: "es_AR",
+    locale: dict.locale.replace("-", "_"),
     url: siteUrl,
-    siteName: "Lina Rivero",
-    title: "Lina Rivero | Cantante, Pianista y Productora — Shows & Eventos",
-    description:
-      "Voz y piano en vivo para casamientos, restaurantes, eventos corporativos y escenarios. Participante de La Voz Argentina y Canta Conmigo Ahora.",
+    siteName: dict.defaults.profile.artistName,
+    title: dict.meta.ogTitle,
+    description: dict.meta.ogDescription,
     images: [
       {
-        url: "/pictures/carousel/carousel_1.webp",
+        url: heroImage,
         width: 1200,
         height: 630,
-        alt: "Lina Rivero — Cantante y Pianista en vivo",
+        alt: dict.meta.ogImageAlt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lina Rivero | Cantante & Pianista — Shows y Eventos",
-    description:
-      "Shows en vivo para casamientos, restaurantes y eventos corporativos en Buenos Aires. La Voz Argentina · Canta Conmigo Ahora · Que Nos Queda.",
-    images: ["/pictures/carousel/carousel_1.webp"],
+    title: dict.meta.twitterTitle,
+    description: dict.meta.twitterDescription,
+    images: [heroImage],
   },
   icons: {
     icon: "/favicon.ico",
@@ -69,26 +57,25 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Lina Rivero",
+  name: dict.defaults.profile.artistName,
   url: siteUrl,
-  image: `${siteUrl}/pictures/carousel/carousel_1.webp`,
-  jobTitle: "Cantante, Pianista, Autora y Productora Musical",
-  description:
-    "Cantante y pianista argentina. Participante de La Voz Argentina y Canta Conmigo Ahora, vocalista y pianista de la banda Que Nos Queda. Shows en vivo para eventos sociales, casamientos y restaurantes.",
+  image: `${siteUrl}${heroImage}`,
+  jobTitle: dict.meta.jsonLdJobTitle,
+  description: dict.meta.jsonLdDescription,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Buenos Aires",
+    addressLocality: dict.footer.locationSuffix,
     addressCountry: "AR",
   },
   sameAs: [
-    "https://www.instagram.com/_linarivero/",
-    "https://www.youtube.com/@_linarivero",
-    "https://www.tiktok.com/@_linarivero",
-    "https://open.spotify.com/artist/3binED05LZgUfuz7ODLCMX",
+    socialLinks.instagram,
+    socialLinks.youtube,
+    socialLinks.tiktok,
+    socialLinks.spotifySolo,
   ],
   memberOf: {
     "@type": "MusicGroup",
-    name: "Que Nos Queda",
+    name: dict.credentials.band,
   },
 };
 
@@ -98,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" data-theme="lina">
+    <html lang={dict.htmlLang} data-theme="lina">
       <head>
         <script
           type="application/ld+json"

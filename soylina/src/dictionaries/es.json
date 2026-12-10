@@ -1,0 +1,398 @@
+{
+  "locale": "es-AR",
+  "htmlLang": "es",
+  "meta": {
+    "defaultTitle": "Lina Rivero | Cantante, Pianista y Productora — Shows & Eventos",
+    "titleTemplate": "%s | Lina Rivero",
+    "description": "Cantante, pianista, autora y productora en Buenos Aires. Participante de La Voz Argentina y Canta Conmigo Ahora. Shows en vivo para casamientos, eventos privados, restaurantes y corporativos.",
+    "ogTitle": "Lina Rivero | Cantante, Pianista y Productora — Shows & Eventos",
+    "ogDescription": "Voz y piano en vivo para casamientos, restaurantes, eventos corporativos y escenarios. Participante de La Voz Argentina y Canta Conmigo Ahora.",
+    "ogImageAlt": "Lina Rivero — Cantante y Pianista en vivo",
+    "twitterTitle": "Lina Rivero | Cantante & Pianista — Shows y Eventos",
+    "twitterDescription": "Shows en vivo para casamientos, restaurantes y eventos corporativos en Buenos Aires. La Voz Argentina · Canta Conmigo Ahora · Que Nos Queda.",
+    "jsonLdJobTitle": "Cantante, Pianista, Autora y Productora Musical",
+    "jsonLdDescription": "Cantante y pianista argentina. Participante de La Voz Argentina y Canta Conmigo Ahora, vocalista y pianista de la banda Que Nos Queda. Shows en vivo para eventos sociales, casamientos y restaurantes.",
+    "keywords": [
+      "Lina Rivero",
+      "cantante para eventos Buenos Aires",
+      "cantante para casamientos",
+      "show en vivo eventos sociales",
+      "La Voz Argentina",
+      "Canta Conmigo Ahora",
+      "Que Nos Queda banda",
+      "pianista y cantante CABA",
+      "contratar cantante Buenos Aires"
+    ]
+  },
+  "navbar": {
+    "homeAriaLabel": "Lina Rivero - Inicio",
+    "logoAlt": "Logo Lina Rivero",
+    "navAriaLabel": "Navegación principal",
+    "openMenuAria": "Abrir menú",
+    "closeMenuAria": "Cerrar menú",
+    "cta": "Contratar",
+    "links": {
+      "shows": "Shows",
+      "music": "Música",
+      "gallery": "Galería",
+      "events": "Fechas",
+      "hub": "Links & Redes"
+    }
+  },
+  "footer": {
+    "navAriaLabel": "Enlaces del pie de página",
+    "locationSuffix": "Buenos Aires",
+    "links": {
+      "shows": "Shows",
+      "events": "Fechas",
+      "gallery": "Galería",
+      "booking": "Contratar",
+      "hub": "Links"
+    },
+    "socialAria": {
+      "instagram": "Instagram",
+      "spotify": "Spotify",
+      "youtube": "YouTube",
+      "tiktok": "TikTok"
+    },
+    "developmentPrefix": "Desarrollo:"
+  },
+  "hero": {
+    "eyebrow": "Buenos Aires · Eventos y Shows en Vivo",
+    "title": "Voz y piano en vivo para momentos inolvidables.",
+    "primaryCta": "Contratar Show",
+    "secondaryCta": "Ver videos y música",
+    "imageAlt": "Lina Rivero cantando en vivo"
+  },
+  "credentials": {
+    "sectionAriaLabel": "Trayectoria y medios destacados",
+    "laVoz": "La Voz Argentina",
+    "laVozChannel": "Telefe",
+    "cantaConmigo": "Canta Conmigo Ahora",
+    "cantaConmigoChannel": "El Trece",
+    "events": "Casamientos & Galas",
+    "band": "Que Nos Queda",
+    "spotify": "Spotify"
+  },
+  "services": {
+    "eyebrow": "Propuestas",
+    "title": "Formatos de show",
+    "cta": "Consultar formato"
+  },
+  "music": {
+    "eyebrow": "En vivo y lanzamientos",
+    "title": "Música y TV",
+    "tablistAria": "Secciones de música",
+    "playVideoPrefix": "Reproducir",
+    "tabs": {
+      "videos": "Videos y TV",
+      "spotify": "Spotify",
+      "band": "Que Nos Queda"
+    },
+    "youtubeChannelCta": "Ver canal completo en YouTube",
+    "spotifyIframeTitle": "Spotify de Lina Rivero",
+    "spotifyHeading": "Canciones originales",
+    "spotifyDescription": "Compositora y productora de su propio repertorio, disponible en Spotify junto a sus lanzamientos más recientes.",
+    "spotifyCta": "Escuchar en Spotify",
+    "bandImageAlt": "Banda Que Nos Queda",
+    "bandHeading": "Que Nos Queda",
+    "bandDescription": "Pianista y vocalista de la banda, con canciones y videoclips publicados. Disponible también en formato banda completa para eventos y escenarios.",
+    "bandSpotifyCta": "Escuchar en Spotify",
+    "bandVideosCta": "Ver videoclips"
+  },
+  "about": {
+    "eyebrow": "Sobre Lina",
+    "title": "Trayectoria en TV, eventos privados y el vivo real de Buenos Aires",
+    "imageAlt": "Lina Rivero cantando en Avenida Corrientes",
+    "downloadEpk": "Descargar Press Kit (EPK)",
+    "requestEpk": "Solicitar Press Kit / Rider técnico",
+    "requestEpkFormatParam": "Press Kit / Productora"
+  },
+  "events": {
+    "eyebrow": "Agenda",
+    "title": "Próximas fechas",
+    "viewAll": "Ver todas",
+    "availabilityEyebrow": "Disponibilidad abierta",
+    "availabilityTitle": "Reservá fecha para tu casamiento, restaurante o evento privado.",
+    "availabilityCta": "Consultar fecha",
+    "trajectoryLink": "Ver trayectoria",
+    "countdownLabel": "Próxima fecha",
+    "countdownUnits": {
+      "days": "Días",
+      "hours": "Hs",
+      "minutes": "Min",
+      "seconds": "Seg"
+    },
+    "card": {
+      "pastFallbackType": "Trayectoria",
+      "timeSuffix": "hs",
+      "ticketsCta": "Entradas"
+    },
+    "page": {
+      "metaTitle": "Fechas y Trayectoria",
+      "metaDescription": "Próximas fechas en vivo de Lina Rivero, trayectoria y disponibilidad para eventos privados.",
+      "eyebrow": "Agenda",
+      "title": "Fechas y trayectoria",
+      "emptyEyebrow": "Disponibilidad abierta",
+      "emptyTitle": "Sin fechas abiertas al público por el momento — disponible para eventos privados.",
+      "emptyCta": "Consultar fecha",
+      "pastHeading": "Recorrido destacado"
+    }
+  },
+  "gallery": {
+    "homeEyebrow": "Galería",
+    "homeTitle": "En escena",
+    "viewAll": "Ver todas",
+    "filterAriaLabel": "Filtrar galería",
+    "enlargePrefix": "Ampliar:",
+    "closeAria": "Cerrar",
+    "prevAria": "Anterior",
+    "nextAria": "Siguiente",
+    "categories": {
+      "todas": "Todas",
+      "eventos": "Eventos",
+      "tv": "TV",
+      "en-vivo": "En Vivo",
+      "banda": "Que Nos Queda",
+      "calle": "Calle Corrientes"
+    },
+    "page": {
+      "metaTitle": "Galería",
+      "metaDescription": "Fotografías de Lina Rivero en vivo, televisión, eventos privados, Avenida Corrientes y Que Nos Queda.",
+      "eyebrow": "Fotografía",
+      "title": "Galería",
+      "cta": "Contratar Show"
+    }
+  },
+  "booking": {
+    "eyebrow": "Contrataciones",
+    "title": "Consultá disponibilidad para tu fecha",
+    "subtitle": "Escribinos con los datos de tu evento y te respondemos en menos de 24 hs con una propuesta a medida.",
+    "whatsappPrefill": "Hola Lina! Quiero consultar disponibilidad para un evento.",
+    "faqHeading": "Preguntas frecuentes",
+    "page": {
+      "metaTitle": "Contratar Show",
+      "metaDescription": "Pedí disponibilidad y presupuesto para contratar a Lina Rivero en casamientos, eventos privados, restaurantes y corporativos."
+    },
+    "form": {
+      "eventTypes": [
+        "Casamiento",
+        "Evento Social / Privado",
+        "Restaurante / Hotel / Cena Show",
+        "Corporativo / Marca",
+        "Festival / Escenario",
+        "Otro"
+      ],
+      "showFormats": [
+        "Casamientos y Sociales",
+        "Restaurantes y Corporativos",
+        "Show en Vivo o Banda",
+        "Piano y Voz (Acústico)",
+        "Banda completa (Que Nos Queda)",
+        "A definir"
+      ],
+      "fields": {
+        "nameLabel": "Nombre *",
+        "namePlaceholder": "Tu nombre",
+        "phoneLabel": "WhatsApp / Teléfono *",
+        "phonePlaceholder": "+54 9 11 ...",
+        "emailLabel": "Email *",
+        "emailPlaceholder": "tu@email.com",
+        "dateLabel": "Fecha tentativa",
+        "eventTypeLabel": "Tipo de evento *",
+        "showFormatLabel": "Formato *",
+        "locationLabel": "Zona / Lugar *",
+        "locationPlaceholder": "Ej: Palermo, CABA",
+        "messageLabel": "Detalles del evento *",
+        "messagePlaceholder": "Contanos horario aproximado, invitados o canciones especiales..."
+      },
+      "submit": "Solicitar presupuesto",
+      "submitting": "Enviando...",
+      "successTitle": "Consulta enviada",
+      "successWhatsappCta": "Enviar también por WhatsApp"
+    },
+    "validation": {
+      "nameMin": "Ingresá tu nombre (mínimo 2 caracteres).",
+      "emailInvalid": "Ingresá un email válido.",
+      "phoneMin": "Ingresá un teléfono o WhatsApp válido.",
+      "eventTypeMin": "Elegí el tipo de evento.",
+      "locationMin": "Indicá la zona o lugar del evento.",
+      "showFormatMin": "Elegí un formato de show.",
+      "messageMin": "Contanos un poco más sobre el evento (mínimo 10 caracteres).",
+      "formError": "Revisá los campos marcados antes de enviar.",
+      "honeypotSuccess": "¡Gracias! Recibimos tu consulta.",
+      "savedSuccess": "¡Consulta recibida! Lina te responderá a la brevedad. Si preferís respuesta inmediata, también podés enviarla directo por WhatsApp.",
+      "fallbackSuccess": "Preparamos el resumen de tu consulta. Hacé clic en el botón de WhatsApp para enviársela directamente a Lina."
+    },
+    "whatsappSummary": {
+      "intro": "Hola Lina! Te envío una consulta desde tu web:",
+      "name": "Nombre",
+      "eventType": "Tipo de evento",
+      "showFormat": "Formato",
+      "eventDate": "Fecha tentativa",
+      "location": "Zona / Lugar",
+      "message": "Detalle"
+    },
+    "emailTemplate": {
+      "subjectPrefix": "Nueva consulta de show:",
+      "heading": "Nueva consulta de contratación",
+      "subheading": "Recibida desde linarivero.com.ar",
+      "dateTbd": "A definir",
+      "labels": {
+        "name": "Nombre:",
+        "email": "Email:",
+        "phone": "Teléfono / WA:",
+        "eventType": "Tipo de evento:",
+        "showFormat": "Formato:",
+        "eventDate": "Fecha tentativa:",
+        "location": "Zona / Lugar:",
+        "message": "Mensaje:"
+      }
+    },
+    "faqs": [
+      {
+        "question": "¿En qué zonas trabaja Lina?",
+        "answer": "Principalmente en CABA y Gran Buenos Aires, con disponibilidad para viajar al interior coordinando con anticipación."
+      },
+      {
+        "question": "¿Qué formatos se pueden contratar?",
+        "answer": "Solista (piano y voz o pistas), dúo acústico o banda completa junto a Que Nos Queda."
+      },
+      {
+        "question": "¿Prepara canciones especiales a pedido?",
+        "answer": "Sí, para ceremonias o momentos especiales se pueden acordar temas con anticipación."
+      },
+      {
+        "question": "¿Incluye equipamiento de sonido?",
+        "answer": "Se puede coordinar sonido propio para eventos íntimos o trabajar con el equipamiento del salón."
+      }
+    ]
+  },
+  "linksPage": {
+    "metaTitle": "Links y Redes",
+    "metaDescription": "Contratá el show de Lina Rivero, apoyá su música en vivo, escuchala en Spotify y seguila en redes sociales.",
+    "navAriaLabel": "Enlaces de Lina Rivero",
+    "bookingTitle": "Contratar Show / Eventos",
+    "bookingSubtitle": "Casamientos, restaurantes y privados",
+    "tipTitle": "Apoyá mi música en vivo",
+    "tipSubtitle": "Gorra virtual · Mercado Pago",
+    "latestVideoTitle": "Último Videoclip en YouTube",
+    "spotifySoloTitle": "Spotify · Lina Rivero",
+    "bandTitle": "Que Nos Queda (Banda)",
+    "quickSocial": {
+      "instagramLabel": "Instagram",
+      "instagramAria": "Instagram @_linarivero",
+      "tiktokLabel": "TikTok",
+      "tiktokAria": "TikTok @_linarivero",
+      "whatsappLabel": "WhatsApp",
+      "whatsappAria": "WhatsApp directo",
+      "whatsappPrefill": "Hola Lina! Te escribo desde tu página de links."
+    },
+    "officialWebsiteCta": "Ir al sitio web oficial"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Página no encontrada",
+    "description": "El enlace que buscaste cambió o no existe.",
+    "homeCta": "Volver al inicio",
+    "bookingCta": "Contratar Show"
+  },
+  "defaults": {
+    "profile": {
+      "artistName": "Lina Rivero",
+      "tagline": "Cantante, pianista y productora",
+      "bioShort": "Cantante, pianista y productora en Buenos Aires. Participante de La Voz Argentina y Canta Conmigo Ahora. Shows en vivo para casamientos, restaurantes y eventos privados.",
+      "bioFull": [
+        "Cantante, pianista, autora y productora radicada en Buenos Aires. Su paso por La Voz Argentina y Canta Conmigo Ahora respalda una voz versátil y una presencia escénica pensada para emocionar en casamientos, restaurantes, cenas de Año Nuevo y eventos corporativos.",
+        "Además de sus presentaciones privadas y su música cotidiana en Avenida Corrientes, publica sus propias canciones en Spotify y es pianista y vocalista de la banda Que Nos Queda."
+      ]
+    },
+    "services": [
+      {
+        "slug": "casamientos-sociales",
+        "title": "Casamientos y Sociales",
+        "subtitle": "Ceremonia, recepción y cena",
+        "description": "Voz y piano en vivo con repertorio a medida y canciones especiales para momentos clave.",
+        "idealFor": "Casamientos y celebraciones privadas"
+      },
+      {
+        "slug": "restaurantes-corporativos",
+        "title": "Restaurantes y Corporativos",
+        "subtitle": "Cenas show, hoteles y galas",
+        "description": "Sets elegantes y curados para gastronomía destacada, cenas de Año Nuevo y eventos de marca.",
+        "idealFor": "Restaurantes, hoteles y empresas"
+      },
+      {
+        "slug": "show-acustico-o-banda",
+        "title": "Show en Vivo o Banda",
+        "subtitle": "Solista, acústico o Que Nos Queda",
+        "description": "Desde formato íntimo solista hasta show completo junto a su banda para escenarios y fiestas.",
+        "idealFor": "Escenarios, festivales y eventos privados"
+      }
+    ],
+    "galleryAlts": [
+      "Lina Rivero cantando en vivo",
+      "Lina Rivero en Canta Conmigo Ahora",
+      "Retrato escénico de Lina Rivero",
+      "Lina Rivero junto a la banda Que Nos Queda",
+      "Lina Rivero en Avenida Corrientes, Buenos Aires",
+      "Sesión acústica en vivo",
+      "Presentación nocturna en vivo",
+      "Sesión artística y producción musical"
+    ],
+    "mediaEmbeds": [
+      {
+        "title": "Último Videoclip Oficial",
+        "subtitle": "Lanzamiento propio · Autora y productora"
+      },
+      {
+        "title": "La Voz Argentina",
+        "subtitle": "Participación en televisión nacional"
+      },
+      {
+        "title": "Canta Conmigo Ahora",
+        "subtitle": "Participación en televisión nacional"
+      },
+      {
+        "title": "Lina Rivero en Spotify",
+        "subtitle": "Canciones originales"
+      }
+    ],
+    "pastHighlights": [
+      {
+        "title": "Cenas de Año Nuevo & Restaurantes",
+        "locationName": "Buenos Aires",
+        "eventType": "Eventos Privados"
+      },
+      {
+        "title": "La Voz Argentina & Canta Conmigo Ahora",
+        "locationName": "Televisión Nacional",
+        "eventType": "Televisión"
+      },
+      {
+        "title": "Shows con Que Nos Queda",
+        "locationName": "Escenarios de CABA",
+        "eventType": "Banda"
+      }
+    ],
+    "testimonials": [
+      {
+        "authorName": "Ceremonia y Recepción",
+        "eventContext": "Casamiento · Buenos Aires",
+        "quote": "Su voz emocionó a todos desde la primera canción y le dio una calidez inolvidable a la noche."
+      },
+      {
+        "authorName": "Cena de Fin de Año",
+        "eventContext": "Restaurante · CABA",
+        "quote": "Profesionalismo impecable y un repertorio elegante que elevó todo el salón."
+      },
+      {
+        "authorName": "Evento Corporativo",
+        "eventContext": "Zona Norte",
+        "quote": "Presencia, buen gusto y versatilidad, tanto en piano y voz como en temas con más energía."
+      }
+    ],
+    "fallbackGalleryAlt": "Lina Rivero en vivo",
+    "fallbackEventType": "Show en vivo"
+  }
+}

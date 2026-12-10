@@ -7,23 +7,20 @@ import {
   IconChevronRight,
   IconX,
 } from "@tabler/icons-react";
+import type { Dictionary } from "@/dictionaries";
 import type { GalleryCategory, GalleryItem } from "@/types/content";
 
 interface GalleryGridProps {
   items: GalleryItem[];
+  dict: Dictionary["gallery"];
   showFilters?: boolean;
 }
 
-const CATEGORY_LABELS: Record<GalleryCategory | "todas", string> = {
-  todas: "Todas",
-  eventos: "Eventos",
-  tv: "TV",
-  "en-vivo": "En Vivo",
-  banda: "Que Nos Queda",
-  calle: "Calle Corrientes",
-};
-
-export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
+export function GalleryGrid({
+  items,
+  dict,
+  showFilters = true,
+}: GalleryGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     GalleryCategory | "todas"
   >("todas");
@@ -83,7 +80,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
         <div
           className="flex flex-wrap gap-6 border-b border-base-content/10 text-sm"
           role="tablist"
-          aria-label="Filtrar galería"
+          aria-label={dict.filterAriaLabel}
         >
           {(["todas", ...availableCategories] as const).map((cat) => (
             <button
@@ -98,7 +95,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
                   : "border-transparent text-base-content/55 hover:text-base-content"
               }`}
             >
-              {CATEGORY_LABELS[cat]}
+              {dict.categories[cat]}
             </button>
           ))}
         </div>
@@ -111,7 +108,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
             type="button"
             onClick={() => openLightbox(idx)}
             className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-base-200 focus:outline-none focus:ring-2 focus:ring-secondary"
-            aria-label={`Ampliar: ${item.altText}`}
+            aria-label={`${dict.enlargePrefix} ${item.altText}`}
           >
             <Image
               src={item.src}
@@ -133,7 +130,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
           <button
             type="button"
             onClick={closeLightbox}
-            aria-label="Cerrar"
+            aria-label={dict.closeAria}
             className="btn btn-circle btn-ghost btn-sm absolute right-3 top-3 z-20 bg-base-100/75"
           >
             <IconX size={18} />
@@ -155,7 +152,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
                     <button
                       type="button"
                       onClick={showPrev}
-                      aria-label="Anterior"
+                      aria-label={dict.prevAria}
                       className="btn btn-circle btn-ghost btn-sm sm:btn-md absolute left-2 top-1/2 -translate-y-1/2 bg-base-100/70"
                     >
                       <IconChevronLeft size={20} />
@@ -163,7 +160,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
                     <button
                       type="button"
                       onClick={showNext}
-                      aria-label="Siguiente"
+                      aria-label={dict.nextAria}
                       className="btn btn-circle btn-ghost btn-sm sm:btn-md absolute right-2 top-1/2 -translate-y-1/2 bg-base-100/70"
                     >
                       <IconChevronRight size={20} />
@@ -182,7 +179,7 @@ export function GalleryGrid({ items, showFilters = true }: GalleryGridProps) {
           )}
         </div>
         <form method="dialog" className="modal-backdrop">
-          <button type="submit">Cerrar</button>
+          <button type="submit">{dict.closeAria}</button>
         </form>
       </dialog>
     </div>
