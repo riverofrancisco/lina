@@ -51,15 +51,40 @@ export function SmartEventsSection({
               units={dict.countdownUnits}
             />
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {upcoming.slice(0, 3).map((event) => (
-                <EventCard
-                  key={event.id}
-                  event={event}
-                  locale={locale}
-                  dict={dict.card}
-                />
-              ))}
+            {upcoming.length === 1 ? (
+              <EventCard
+                event={upcoming[0]}
+                locale={locale}
+                dict={dict.card}
+                featured
+              />
+            ) : (
+              <div
+                className={`grid grid-cols-1 gap-8 ${
+                  upcoming.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+                }`}
+              >
+                {upcoming.slice(0, 3).map((event) => (
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    locale={locale}
+                    dict={dict.card}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* Invitación discreta para contrataciones privadas aun habiendo fechas públicas */}
+            <div className="flex flex-col items-start justify-between gap-3 border-t border-base-content/10 pt-5 text-sm sm:flex-row sm:items-center">
+              <p className="text-base-content/65">{dict.availabilityInline}</p>
+              <Link
+                href="/#contratar"
+                className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
+              >
+                {dict.availabilityCta}
+                <IconArrowRight size={15} />
+              </Link>
             </div>
           </div>
         ) : (

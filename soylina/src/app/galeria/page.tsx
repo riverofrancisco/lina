@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
-import { getGalleryItems, getSiteProfile } from "@/lib/data/queries";
+import {
+  getGalleryItems,
+  getMediaEmbeds,
+  getSiteProfile,
+} from "@/lib/data/queries";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { GalleryExperience } from "@/components/gallery/GalleryExperience";
 
 export const revalidate = 300;
 
@@ -21,9 +25,10 @@ export default async function GaleriaPage() {
   const dict = getDictionary(locale);
   const pageCopy = dict.gallery.page;
 
-  const [profile, galleryItems] = await Promise.all([
+  const [profile, galleryItems, mediaEmbeds] = await Promise.all([
     getSiteProfile(locale),
     getGalleryItems({ locale }),
+    getMediaEmbeds(locale),
   ]);
 
   return (
@@ -45,7 +50,13 @@ export default async function GaleriaPage() {
             </Link>
           </div>
 
-          <GalleryGrid items={galleryItems} dict={dict.gallery} showFilters />
+          <GalleryExperience
+            photos={galleryItems}
+            videos={mediaEmbeds}
+            youtubeChannelUrl={profile.socialLinks.youtube}
+            dict={dict.gallery}
+            playPrefix={dict.music.playVideoPrefix}
+          />
         </div>
       </main>
       <Footer profile={profile} dict={dict.footer} />

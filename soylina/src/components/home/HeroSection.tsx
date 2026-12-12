@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
@@ -12,49 +11,52 @@ interface HeroSectionProps {
 
 export function HeroSection({ profile, dict }: HeroSectionProps) {
   return (
-    <section className="py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="space-y-6 lg:col-span-7">
-          <p className="text-xs font-medium uppercase tracking-[0.24em] text-secondary">
-            {dict.eyebrow}
-          </p>
+    <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden sm:min-h-[88vh]">
+      {/* Video artístico de fondo */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster={SITE_CONFIG.heroVideoPoster}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      >
+        <source src={SITE_CONFIG.heroVideo} type="video/mp4" />
+      </video>
 
-          <h1 className="font-display text-4xl font-medium leading-[1.1] tracking-tight text-accent sm:text-5xl lg:text-6xl">
-            {dict.title}
+      {/* Velo degradado suave que garantiza lectura y funde con el fondo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-base-100/55 via-base-100/35 to-base-100"
+      />
+
+      {/* Contenido ultra minimalista: nombre, bajada breve y 2 CTAs */}
+      <div className="relative z-10 mx-auto max-w-3xl space-y-6 px-4 text-center sm:px-6">
+        <div className="space-y-3">
+          <h1 className="font-display text-5xl font-medium tracking-wide text-accent drop-shadow-md sm:text-6xl lg:text-7xl">
+            {profile.artistName}
           </h1>
-
-          <p className="max-w-xl text-base leading-relaxed text-base-content/75 sm:text-lg">
-            {profile.bioShort}
+          <p className="text-sm font-medium uppercase tracking-[0.26em] text-base-content/90 drop-shadow sm:text-base">
+            {profile.tagline}
           </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/#contratar"
-              className="btn btn-primary btn-md px-6 font-medium"
-            >
-              {dict.primaryCta}
-              <IconArrowRight size={18} />
-            </Link>
-            <Link
-              href="/#musica"
-              className="btn btn-ghost btn-md text-accent hover:bg-base-200 hover:text-secondary"
-            >
-              {dict.secondaryCta}
-            </Link>
-          </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-base-200 lg:max-w-none">
-            <Image
-              src={SITE_CONFIG.heroImage}
-              alt={dict.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-center"
-            />
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+          <Link
+            href="/#contratar"
+            className="btn btn-primary btn-md px-7 font-medium shadow-lg shadow-black/30"
+          >
+            {dict.primaryCta}
+            <IconArrowRight size={18} />
+          </Link>
+          <Link
+            href="/#musica"
+            className="btn btn-md border border-base-content/25 bg-base-100/45 px-6 font-medium text-base-content backdrop-blur-md hover:border-accent/60 hover:bg-base-100/75 hover:text-accent"
+          >
+            {dict.secondaryCta}
+          </Link>
         </div>
       </div>
     </section>

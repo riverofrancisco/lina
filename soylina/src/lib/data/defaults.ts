@@ -23,12 +23,15 @@ export const SITE_CONFIG = {
   developerName: "FREDI",
   developerUrl: "https://frivero.com.ar/",
   heroImage: "/pictures/carousel/carousel_1.webp",
-  aboutImage: "/pictures/carousel/corrientes.webp",
+  heroVideo: "/videos/homeToma1.mp4",
+  heroVideoPoster: "/videos/homeToma1_poster.webp",
+  aboutImage: "/pictures/Toma1.webp",
   bandImage: "/pictures/qnq.webp",
   logoLight: "/pictures/logolight.png",
   linksVideo: "/videos/lina_portada.mp4",
   linksVideoPoster: "/videos/lina_portada_poster.webp",
   latestVideoUrl: "https://www.youtube.com/watch?v=JwG6TX8m9eg",
+  laVozVideoUrl: "https://www.youtube.com/watch?v=uHEmJzp-I1U",
   spotifyEmbedUrl:
     "https://open.spotify.com/embed/artist/3binED05LZgUfuz7ODLCMX?utm_source=generator&theme=0",
   socialLinks: {
@@ -43,8 +46,8 @@ export const SITE_CONFIG = {
 } as const;
 
 const SERVICE_IMAGES = [
-  "/pictures/carousel/carousel_1.webp",
-  "/pictures/carousel/toma1.webp",
+  "/pictures/carousel/holaguido.webp",
+  "/pictures/carousel/carousel_1b.webp",
   "/pictures/qnq.webp",
 ];
 
@@ -75,11 +78,6 @@ const MEDIA_ASSETS: {
   },
   {
     platform: "youtube",
-    url: "https://www.youtube.com/watch?v=uHEmJzp-I1U",
-    category: "tv",
-  },
-  {
-    platform: "youtube",
     url: "https://www.youtube.com/watch?v=3R3GrJli9V0",
     category: "tv",
   },
@@ -90,8 +88,15 @@ const MEDIA_ASSETS: {
   },
 ];
 
+const UPCOMING_EVENT_ASSETS = [
+  {
+    date: "2026-12-31T21:00:00-03:00",
+    picture: "/pictures/carousel/carousel_1b.webp",
+  },
+];
+
 const PAST_HIGHLIGHT_ASSETS = [
-  { date: "2025-12-31T22:00:00-03:00", picture: "/pictures/carousel/toma1.webp" },
+  { date: "2025-12-31T21:30:00-03:00", picture: "/pictures/carousel/carousel_1b.webp" },
   { date: "2024-08-15T21:00:00-03:00", picture: "/pictures/carousel/holaguido.webp" },
   { date: "2025-10-18T21:30:00-03:00", picture: "/pictures/qnq.webp" },
 ];
@@ -174,6 +179,33 @@ export function getDefaultMediaEmbeds(
     displayOrder: idx + 1,
     isFeatured: true,
   }));
+}
+
+export function getDefaultUpcomingEvents(
+  dictOrLocale?: Dictionary | Locale
+): EventItem[] {
+  const dict =
+    typeof dictOrLocale === "object"
+      ? dictOrLocale
+      : getDictionary(dictOrLocale);
+
+  const now = Date.now();
+  return UPCOMING_EVENT_ASSETS.map((asset, idx) => {
+    const copy = dict.defaults.upcomingEvents[idx];
+    return {
+      id: 201 + idx,
+      title: copy?.title ?? "",
+      date: asset.date,
+      scheduleLabel: copy?.scheduleLabel ?? null,
+      picture: asset.picture,
+      locationName: copy?.locationName ?? "",
+      locationLink: null,
+      country: "Argentina",
+      tickets: copy?.tickets ?? null,
+      eventType: copy?.eventType ?? dict.defaults.fallbackEventType,
+      isFeatured: true,
+    };
+  }).filter((evt) => new Date(evt.date).getTime() >= now);
 }
 
 export function getDefaultPastHighlights(

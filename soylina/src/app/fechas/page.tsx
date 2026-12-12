@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IconArrowRight } from "@tabler/icons-react";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
 import { getEvents, getSiteProfile } from "@/lib/data/queries";
 import { Navbar } from "@/components/layout/Navbar";
@@ -49,15 +50,42 @@ export default async function FechasPage() {
                 label={dict.events.countdownLabel}
                 units={dict.events.countdownUnits}
               />
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                {upcoming.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    locale={dict.locale}
-                    dict={dict.events.card}
-                  />
-                ))}
+
+              {upcoming.length === 1 ? (
+                <EventCard
+                  event={upcoming[0]}
+                  locale={dict.locale}
+                  dict={dict.events.card}
+                  featured
+                />
+              ) : (
+                <div
+                  className={`grid grid-cols-1 gap-8 ${
+                    upcoming.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+                  }`}
+                >
+                  {upcoming.map((event) => (
+                    <EventCard
+                      key={event.id}
+                      event={event}
+                      locale={dict.locale}
+                      dict={dict.events.card}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-col items-start justify-between gap-3 border-t border-base-content/10 pt-5 text-sm sm:flex-row sm:items-center">
+                <p className="text-base-content/65">
+                  {dict.events.availabilityInline}
+                </p>
+                <Link
+                  href="/contratar"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
+                >
+                  {dict.events.availabilityCta}
+                  <IconArrowRight size={15} />
+                </Link>
               </div>
             </section>
           ) : (

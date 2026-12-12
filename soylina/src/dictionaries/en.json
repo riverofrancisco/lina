@@ -2,16 +2,16 @@
   "locale": "en-US",
   "htmlLang": "en",
   "meta": {
-    "defaultTitle": "Lina Rivero | Singer, Pianist & Producer — Live Shows & Events",
+    "defaultTitle": "Lina Rivero | Music Artist — Live Shows & Events",
     "titleTemplate": "%s | Lina Rivero",
-    "description": "Singer, pianist, songwriter, and producer based in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora. Live music for weddings, private events, restaurants, and corporate galas.",
-    "ogTitle": "Lina Rivero | Singer, Pianist & Producer — Live Shows & Events",
-    "ogDescription": "Live vocals and piano for weddings, restaurants, corporate events, and stages. Featured on La Voz Argentina and Canta Conmigo Ahora.",
-    "ogImageAlt": "Lina Rivero — Live Singer and Pianist",
-    "twitterTitle": "Lina Rivero | Singer & Pianist — Shows & Events",
-    "twitterDescription": "Live shows for weddings, restaurants, and corporate events in Buenos Aires. La Voz Argentina · Canta Conmigo Ahora · Que Nos Queda.",
-    "jsonLdJobTitle": "Singer, Pianist, Songwriter and Music Producer",
-    "jsonLdDescription": "Argentine singer and pianist featured on La Voz Argentina and Canta Conmigo Ahora, pianist and vocalist of Que Nos Queda. Live music for weddings, restaurants, and private events.",
+    "description": "Music artist, songwriter, and producer based in Buenos Aires. Live music for weddings, private events, restaurants, and corporate galas.",
+    "ogTitle": "Lina Rivero | Music Artist — Live Shows & Events",
+    "ogDescription": "Live vocals and piano for weddings, restaurants, corporate events, and stages.",
+    "ogImageAlt": "Lina Rivero — Live Music Artist",
+    "twitterTitle": "Lina Rivero | Music Artist — Shows & Events",
+    "twitterDescription": "Live shows for weddings, restaurants, and corporate events in Buenos Aires. Canta Conmigo Ahora · La Voz Argentina · Que Nos Queda.",
+    "jsonLdJobTitle": "Music Artist, Songwriter and Producer",
+    "jsonLdDescription": "Argentine music artist featured on Canta Conmigo Ahora and La Voz Argentina, pianist and vocalist of Que Nos Queda. Live music for weddings, restaurants, and private events.",
     "keywords": [
       "Lina Rivero",
       "live singer Buenos Aires",
@@ -101,11 +101,26 @@
   },
   "about": {
     "eyebrow": "About Lina",
-    "title": "TV stages, private events, and the live pulse of Buenos Aires",
-    "imageAlt": "Lina Rivero singing on Corrientes Avenue",
+    "title": "Voice, piano, and an authentic path across live stages and television",
+    "imageAlt": "Lina Rivero with acoustic guitar",
     "downloadEpk": "Download Press Kit (EPK)",
     "requestEpk": "Request Press Kit / Tech Rider",
-    "requestEpkFormatParam": "Press Kit / Production"
+    "requestEpkFormatParam": "Press Kit / Production",
+    "tvHeading": "Television & milestones",
+    "tvItems": {
+      "cantaConmigo": {
+        "title": "Canta Conmigo Ahora",
+        "channel": "El Trece",
+        "description": "Live televised performance showcasing her vocal range and stage presence.",
+        "cta": "Watch performance"
+      },
+      "laVoz": {
+        "title": "La Voz Argentina",
+        "channel": "Telefe",
+        "description": "Participation in Telefe's renowned music competition, reaching the blind auditions stage.",
+        "cta": "Watch clip"
+      }
+    }
   },
   "events": {
     "eyebrow": "Schedule",
@@ -113,6 +128,7 @@
     "viewAll": "View all",
     "availabilityEyebrow": "Open availability",
     "availabilityTitle": "Reserve a date for your wedding, restaurant, or private event.",
+    "availabilityInline": "Planning a wedding or private event? Open booking for private dates.",
     "availabilityCta": "Check availability",
     "trajectoryLink": "View highlights",
     "countdownLabel": "Next show",
@@ -123,6 +139,7 @@
       "seconds": "Sec"
     },
     "card": {
+      "upcomingBadge": "Confirmed date",
       "pastFallbackType": "Highlight",
       "timeSuffix": "hs",
       "ticketsCta": "Tickets"
@@ -155,10 +172,26 @@
       "banda": "Que Nos Queda",
       "calle": "Corrientes Ave"
     },
+    "videoTab": {
+      "photosTab": "Photos",
+      "videosTab": "Videos & interviews",
+      "tabsAriaLabel": "Gallery sections",
+      "filterAriaLabel": "Filter videos",
+      "allCategories": "All",
+      "categories": {
+        "solista": "Music Videos",
+        "en-vivo": "Live",
+        "entrevistas": "Interviews",
+        "tv": "Television",
+        "banda": "Que Nos Queda"
+      },
+      "emptyMessage": "More interviews and live clips coming soon.",
+      "youtubeCta": "Watch more on YouTube"
+    },
     "page": {
       "metaTitle": "Gallery",
-      "metaDescription": "Photos of Lina Rivero live on stage, TV appearances, private events, Corrientes Avenue, and Que Nos Queda.",
-      "eyebrow": "Photography",
+      "metaDescription": "Photos, live videos, and interviews of Lina Rivero on stage, television, private events, and Que Nos Queda.",
+      "eyebrow": "Visual archive",
       "title": "Gallery",
       "cta": "Book Show"
     }
@@ -299,11 +332,11 @@
   "defaults": {
     "profile": {
       "artistName": "Lina Rivero",
-      "tagline": "Singer, pianist & producer",
-      "bioShort": "Singer, pianist, and producer in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora. Live shows for weddings, restaurants, and private events.",
+      "tagline": "Music artist",
+      "bioShort": "Music artist, songwriter, and producer based in Buenos Aires. Live shows for weddings, restaurants, and private events.",
       "bioFull": [
-        "Singer, pianist, songwriter, and producer based in Buenos Aires. Featured on La Voz Argentina and Canta Conmigo Ahora, bringing versatile vocals and captivating stage presence to weddings, top restaurants, New Year's Eve dinners, and corporate events.",
-        "Alongside private events and live street performances on Corrientes Avenue, she releases original songs on Spotify and performs as pianist and vocalist for the band Que Nos Queda."
+        "Music artist, songwriter, and producer based in Buenos Aires. With experience on national television as well as weddings, fine dining venues, New Year's Eve dinners, and corporate events, she tailors every set to the atmosphere of each gathering.",
+        "Alongside private events and live performances on Corrientes Avenue, she releases original songs on Spotify and performs as pianist and vocalist for the band Que Nos Queda."
       ]
     },
     "services": [
@@ -318,7 +351,7 @@
         "slug": "restaurantes-corporativos",
         "title": "Restaurants & Corporate",
         "subtitle": "Dinner shows, hotels & galas",
-        "description": "Curated, elegant sets for fine dining, New Year's Eve dinners, and corporate brand events.",
+        "description": "Curated sets for fine dining, New Year's Eve dinners—including Olympo Style Bar (2025 & 2026)—and corporate brand events.",
         "idealFor": "Restaurants, hotels, and corporate venues"
       },
       {
@@ -345,27 +378,32 @@
         "subtitle": "Original release · Songwriter & producer"
       },
       {
-        "title": "La Voz Argentina",
-        "subtitle": "National television appearance"
-      },
-      {
         "title": "Canta Conmigo Ahora",
-        "subtitle": "National television appearance"
+        "subtitle": "Live television performance · El Trece"
       },
       {
         "title": "Lina Rivero on Spotify",
         "subtitle": "Original songs"
       }
     ],
+    "upcomingEvents": [
+      {
+        "title": "New Year's Eve Dinner 2026 — Olympo Style Bar",
+        "locationName": "Olympo Style Bar · Buenos Aires",
+        "eventType": "New Year's Eve Dinner",
+        "scheduleLabel": "2 shows: 21:00 & 22:00 hs",
+        "tickets": "Venue reservations"
+      }
+    ],
     "pastHighlights": [
       {
-        "title": "New Year's Eve & Fine Dining Shows",
-        "locationName": "Buenos Aires",
-        "eventType": "Private Events"
+        "title": "New Year's Eve Dinner 2025 — Olympo Style Bar",
+        "locationName": "Olympo Style Bar · Buenos Aires",
+        "eventType": "Fine Dining Event"
       },
       {
-        "title": "La Voz Argentina & Canta Conmigo Ahora",
-        "locationName": "National Television",
+        "title": "Canta Conmigo Ahora · La Voz Argentina",
+        "locationName": "El Trece & Telefe (Blind Auditions)",
         "eventType": "Television"
       },
       {

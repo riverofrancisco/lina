@@ -25,6 +25,7 @@ export interface EventItem {
   id: number;
   title: string;
   date: string;
+  scheduleLabel?: string | null;
   picture?: string | null;
   locationName: string;
   locationLink?: string | null;
@@ -45,13 +46,15 @@ export interface GalleryItem {
   onHome: boolean;
 }
 
+export type MediaCategory = "tv" | "en-vivo" | "solista" | "banda" | "entrevistas";
+
 export interface MediaEmbedItem {
   id: number;
   title: string;
   subtitle?: string | null;
   platform: "youtube" | "spotify";
   url: string;
-  category: "tv" | "en-vivo" | "solista" | "banda";
+  category: MediaCategory;
   displayOrder: number;
   isFeatured: boolean;
 }

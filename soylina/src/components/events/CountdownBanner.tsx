@@ -17,6 +17,8 @@ interface TimeParts {
   seconds: number;
 }
 
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 function getTimeRemaining(targetDate: string): TimeParts | null {
   const diff = new Date(targetDate).getTime() - Date.now();
   if (Number.isNaN(diff) || diff <= 0) return null;
@@ -27,6 +29,45 @@ function getTimeRemaining(targetDate: string): TimeParts | null {
     minutes: Math.floor((diff / (1000 * 60)) % 60),
     seconds: Math.floor((diff / 1000) % 60),
   };
+}
+
+function RollingDigit({ digit }: { digit: number }) {
+  return (
+    <span className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-top leading-none">
+      <span
+        className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        style={{ transform: `translate3d(0, -${digit}em, 0)` }}
+      >
+        {DIGITS.map((n) => (
+          <span key={n} className="block h-[1em] leading-none">
+            {n}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function RollingNumber({
+  value,
+  minDigits = 2,
+}: {
+  value: number;
+  minDigits?: number;
+}) {
+  const formatted = String(Math.max(0, value)).padStart(minDigits, "0");
+
+  return (
+    <span
+      className="inline-flex font-mono text-2xl font-semibold leading-none tabular-nums text-base-content sm:text-3xl"
+      aria-live="off"
+      aria-label={formatted}
+    >
+      {formatted.split("").map((char, idx) => (
+        <RollingDigit key={idx} digit={Number(char)} />
+      ))}
+    </span>
+  );
 }
 
 export function CountdownBanner({
@@ -48,10 +89,10 @@ export function CountdownBanner({
   if (!remaining) return null;
 
   const segments = [
-    { value: remaining.days, label: units.days },
-    { value: remaining.hours, label: units.hours },
-    { value: remaining.minutes, label: units.minutes },
-    { value: remaining.seconds, label: units.seconds },
+    { value: remaining.days, label: units.days, minDigits: remaining.days >= 100 ? 3 : 2 },
+    { value: remaining.hours, label: units.hours, minDigits: 2 },
+    { value: remaining.minutes, label: units.minutes, minDigits: 2 },
+    { value: remaining.seconds, label: units.seconds, minDigits: 2 },
   ];
 
   return (
@@ -65,15 +106,13 @@ export function CountdownBanner({
         </p>
       </div>
 
-      <div className="flex gap-5 text-center">
+      <div className="grid auto-cols-max grid-flow-col gap-5 text-center">
         {segments.map((seg) => (
-          <div key={seg.label}>
-            <p className="font-mono text-2xl font-semibold text-base-content">
-              {String(seg.value).padStart(2, "0")}
-            </p>
-            <p className="text-[11px] uppercase tracking-wider text-base-content/55">
+          <div key={seg.label} className="flex flex-col items-center">
+            <RollingNumber value={seg.value} minDigits={seg.minDigits} />
+            <span className="mt-1.5 text-[11px] uppercase tracking-wider text-base-content/55">
               {seg.label}
-            </p>
+            </span>
           </div>
         ))}
       </div>

@@ -2,78 +2,16 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { IconArrowUpRight, IconPlayerPlayFilled } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import type { MediaEmbedItem, SiteProfile } from "@/types/content";
 import { SITE_CONFIG } from "@/lib/data/defaults";
+import { YouTubeVideoCard } from "@/components/media/YouTubeVideoCard";
 
 interface MusicShowcaseSectionProps {
   profile: SiteProfile;
   mediaEmbeds: MediaEmbedItem[];
   dict: Dictionary["music"];
-}
-
-function extractYouTubeId(url: string): string | null {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-  return match ? match[1] : null;
-}
-
-function YouTubeFacade({
-  item,
-  playPrefix,
-}: {
-  item: MediaEmbedItem;
-  playPrefix: string;
-}) {
-  const [playing, setPlaying] = useState(false);
-  const videoId = extractYouTubeId(item.url);
-
-  if (!videoId) return null;
-
-  return (
-    <article className="space-y-3">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-base-200">
-        {playing ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
-            title={item.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="h-full w-full"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="group relative flex h-full w-full items-center justify-center focus:outline-none"
-            aria-label={`${playPrefix} ${item.title}`}
-          >
-            <Image
-              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-              alt={item.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20" />
-            <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-content transition-transform group-hover:scale-110">
-              <IconPlayerPlayFilled size={20} />
-            </span>
-          </button>
-        )}
-      </div>
-      <div>
-        <h3 className="font-display text-lg font-medium text-base-content">
-          {item.title}
-        </h3>
-        {item.subtitle && (
-          <p className="text-xs text-base-content/60">{item.subtitle}</p>
-        )}
-      </div>
-    </article>
-  );
 }
 
 export function MusicShowcaseSection({
@@ -123,7 +61,7 @@ export function MusicShowcaseSection({
                 role="tab"
                 aria-selected={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`-mb-px border-b-2 pb-2.5 font-medium transition-colors ${
+                className={`-mb-px cursor-pointer border-b-2 pb-2.5 font-medium transition-colors ${
                   activeTab === tab.id
                     ? "border-secondary text-accent"
                     : "border-transparent text-base-content/55 hover:text-base-content"
@@ -138,12 +76,17 @@ export function MusicShowcaseSection({
         <div className="mt-10">
           {activeTab === "videos" && (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                {youtubeEmbeds.map((video) => (
-                  <YouTubeFacade
+              <div
+                className={`grid grid-cols-1 gap-8 ${
+                  youtubeEmbeds.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+                }`}
+              >
+                {youtubeEmbeds.map((video, index) => (
+                  <YouTubeVideoCard
                     key={video.id}
                     item={video}
                     playPrefix={dict.playVideoPrefix}
+                    autoPlayMuted={index === 0}
                   />
                 ))}
               </div>

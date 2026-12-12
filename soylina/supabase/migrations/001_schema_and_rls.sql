@@ -123,7 +123,7 @@ create table if not exists public.media_embeds (
   platform text not null check (platform in ('youtube', 'spotify')),
   url text not null,
   category text not null default 'en-vivo'
-    check (category in ('tv', 'en-vivo', 'solista', 'banda')),
+    check (category in ('tv', 'en-vivo', 'solista', 'banda', 'entrevistas')),
   display_order integer not null default 0,
   is_featured boolean not null default true,
   created_at timestamptz not null default now()

@@ -7,6 +7,7 @@ import {
   getDefaultServices,
   getDefaultSiteProfile,
   getDefaultTestimonials,
+  getDefaultUpcomingEvents,
 } from "@/lib/data/defaults";
 import type {
   EventItem,
@@ -75,12 +76,13 @@ export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
   fromDatabase: boolean;
 }> {
   const dict = getDictionary(locale);
+  const defaultUpcoming = getDefaultUpcomingEvents(dict);
   const defaultPast = getDefaultPastHighlights(dict);
   const supabase = createSupabasePublicClient();
 
   if (!supabase) {
     return {
-      upcoming: [],
+      upcoming: defaultUpcoming,
       past: defaultPast,
       fromDatabase: false,
     };
@@ -95,7 +97,7 @@ export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
 
     if (error || !data || data.length === 0) {
       return {
-        upcoming: [],
+        upcoming: defaultUpcoming,
         past: defaultPast,
         fromDatabase: false,
       };
@@ -130,7 +132,7 @@ export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
     };
   } catch {
     return {
-      upcoming: [],
+      upcoming: defaultUpcoming,
       past: defaultPast,
       fromDatabase: false,
     };
