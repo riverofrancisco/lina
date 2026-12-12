@@ -54,7 +54,8 @@
       "youtube": "YouTube",
       "tiktok": "TikTok"
     },
-    "developmentPrefix": "Built by:"
+    "developmentPrefix": "Built by:",
+    "scrollToTopAria": "Back to top"
   },
   "hero": {
     "eyebrow": "Buenos Aires · Live Events & Shows",
@@ -146,13 +147,41 @@
     },
     "page": {
       "metaTitle": "Dates & Highlights",
-      "metaDescription": "Upcoming live dates by Lina Rivero, career highlights, and availability for private events.",
+      "metaDescription": "Upcoming live dates by Lina Rivero, interactive trajectory map, and availability for private events.",
       "eyebrow": "Schedule",
       "title": "Dates & highlights",
       "emptyEyebrow": "Open availability",
       "emptyTitle": "No public dates scheduled at the moment — available for private events.",
       "emptyCta": "Check date",
       "pastHeading": "Featured trajectory"
+    },
+    "mapLink": "Explore trajectory map",
+    "map": {
+      "eyebrow": "Geographic trajectory",
+      "title": "Where Lina has performed",
+      "subtitle": "Zoom in or choose a region to explore venues, stages, TV studios, and live shows across Argentina and Barcelona.",
+      "loading": "Loading interactive map...",
+      "placesCountSuffix": "venues",
+      "showsCountSingular": "show",
+      "showsCountPlural": "shows",
+      "openMaps": "Open in Google Maps",
+      "regionsAria": "Map regions",
+      "presets": {
+        "caba": "Buenos Aires & CABA",
+        "gesell": "Villa Gesell",
+        "entreRios": "Entre Ríos",
+        "barcelona": "Barcelona",
+        "argentina": "Argentina",
+        "world": "View all"
+      },
+      "categories": {
+        "bar": "Bar / Stage",
+        "banda": "Que Nos Queda",
+        "evento": "Event / Dinner Show",
+        "tv": "Television",
+        "calle": "Live / Street",
+        "festival": "Festival"
+      }
     }
   },
   "gallery": {

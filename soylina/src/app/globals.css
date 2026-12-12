@@ -196,3 +196,24 @@
   }
 }
 
+/* Estilo oscuro editorial para popups de MapLibre */
+.maplibregl-popup-content {
+  background: #1d1a18 !important;
+  color: #f3e6da !important;
+  border: 1px solid rgba(234, 197, 168, 0.22);
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #1d1a18 !important;
+  border-bottom-color: #1d1a18 !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #eac5a8 !important;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.45rem;
+}
+

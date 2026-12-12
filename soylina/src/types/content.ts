@@ -88,3 +88,32 @@ export interface BookingInquiryInput {
   message: string;
   website?: string; // honeypot
 }
+
+export type TrajectoryCategory =
+  | "bar"
+  | "banda"
+  | "evento"
+  | "tv"
+  | "calle"
+  | "festival";
+
+export type TrajectoryRegionKey =
+  | "caba"
+  | "buenos-aires"
+  | "entre-rios"
+  | "barcelona";
+
+export interface TrajectoryPlace {
+  id: number;
+  name: string;
+  locationLabel: string;
+  region: TrajectoryRegionKey;
+  country: "AR" | "ES";
+  lat: number;
+  lng: number;
+  category: TrajectoryCategory;
+  showsCount: number;
+  periodLabel?: string | null;
+  note?: string | null;
+  mapsUrl?: string | null;
+}

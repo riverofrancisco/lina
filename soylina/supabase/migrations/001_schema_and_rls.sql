@@ -233,7 +233,38 @@ create policy "Only admin can delete inquiries"
   to authenticated
   using (public.is_admin());
 
--- 9. Storage Bucket público "media" (imágenes ya comprimidas en WebP)
+-- 9. Lugares de trayectoria para el mapa interactivo (/fechas#mapa)
+create table if not exists public.trajectory_places (
+  id bigint generated always as identity primary key,
+  name text not null,
+  location_label text not null,
+  region text not null check (region in ('caba', 'buenos-aires', 'entre-rios', 'barcelona')),
+  country text not null default 'AR',
+  lat double precision not null,
+  lng double precision not null,
+  category text not null default 'bar'
+    check (category in ('bar', 'banda', 'evento', 'tv', 'calle', 'festival')),
+  shows_count integer not null default 1,
+  period_label text,
+  note text,
+  maps_url text,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+alter table public.trajectory_places enable row level security;
+
+create policy "Public can read active trajectory_places"
+  on public.trajectory_places for select
+  using (active = true or public.is_admin());
+
+create policy "Admin can write trajectory_places"
+  on public.trajectory_places for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 10. Storage Bucket público "media" (imágenes ya comprimidas en WebP)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'media',

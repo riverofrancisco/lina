@@ -9,6 +9,7 @@ import {
   getDefaultTestimonials,
   getDefaultUpcomingEvents,
 } from "@/lib/data/defaults";
+import { DEFAULT_TRAJECTORY_PLACES } from "@/lib/data/trajectoryPlaces";
 import type {
   EventItem,
   GalleryCategory,
@@ -17,6 +18,9 @@ import type {
   ShowService,
   SiteProfile,
   TestimonialItem,
+  TrajectoryCategory,
+  TrajectoryPlace,
+  TrajectoryRegionKey,
 } from "@/types/content";
 
 export async function getSiteProfile(
@@ -267,5 +271,39 @@ export async function getTestimonials(
     }));
   } catch {
     return fallback;
+  }
+}
+
+export async function getTrajectoryPlaces(): Promise<TrajectoryPlace[]> {
+  const supabase = createSupabasePublicClient();
+  if (!supabase) return DEFAULT_TRAJECTORY_PLACES;
+
+  try {
+    const { data, error } = await supabase
+      .from("trajectory_places")
+      .select("*")
+      .eq("active", true)
+      .order("id", { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      return DEFAULT_TRAJECTORY_PLACES;
+    }
+
+    return data.map((row) => ({
+      id: Number(row.id),
+      name: String(row.name),
+      locationLabel: String(row.location_label),
+      region: (row.region || "caba") as TrajectoryRegionKey,
+      country: row.country === "ES" ? "ES" : "AR",
+      lat: Number(row.lat),
+      lng: Number(row.lng),
+      category: (row.category || "bar") as TrajectoryCategory,
+      showsCount: Number(row.shows_count ?? 1),
+      periodLabel: row.period_label ?? null,
+      note: row.note ?? null,
+      mapsUrl: row.maps_url ?? null,
+    }));
+  } catch {
+    return DEFAULT_TRAJECTORY_PLACES;
   }
 }

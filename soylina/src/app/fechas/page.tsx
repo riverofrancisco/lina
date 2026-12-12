@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
-import { getEvents, getSiteProfile } from "@/lib/data/queries";
+import {
+  getEvents,
+  getSiteProfile,
+  getTrajectoryPlaces,
+} from "@/lib/data/queries";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CountdownBanner } from "@/components/events/CountdownBanner";
 import { EventCard } from "@/components/events/EventCard";
+import { TrajectoryMapSection } from "@/components/events/TrajectoryMapSection";
 
 export const revalidate = 300;
 
@@ -23,16 +28,17 @@ export default async function FechasPage() {
   const dict = getDictionary(locale);
   const pageCopy = dict.events.page;
 
-  const [profile, { upcoming, past }] = await Promise.all([
+  const [profile, { upcoming, past }, trajectoryPlaces] = await Promise.all([
     getSiteProfile(locale),
     getEvents(locale),
+    getTrajectoryPlaces(),
   ]);
 
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar artistName={profile.artistName} dict={dict.navbar} />
       <main className="flex-1 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl space-y-14 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
               {pageCopy.eyebrow}
@@ -104,8 +110,14 @@ export default async function FechasPage() {
             </section>
           )}
 
+          {/* Mapa interactivo de trayectoria (CABA, PBA, Villa Gesell, Entre Ríos y Barcelona) */}
+          <TrajectoryMapSection
+            places={trajectoryPlaces}
+            dict={dict.events.map}
+          />
+
           {past.length > 0 && (
-            <section className="space-y-6">
+            <section className="space-y-6 border-t border-base-content/10 pt-14">
               <h2 className="font-display text-2xl font-medium text-accent">
                 {pageCopy.pastHeading}
               </h2>

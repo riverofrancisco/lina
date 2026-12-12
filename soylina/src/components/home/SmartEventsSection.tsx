@@ -75,16 +75,25 @@ export function SmartEventsSection({
               </div>
             )}
 
-            {/* Invitación discreta para contrataciones privadas aun habiendo fechas públicas */}
+            {/* Invitación discreta para contrataciones privadas + acceso al mapa de trayectoria */}
             <div className="flex flex-col items-start justify-between gap-3 border-t border-base-content/10 pt-5 text-sm sm:flex-row sm:items-center">
               <p className="text-base-content/65">{dict.availabilityInline}</p>
-              <Link
-                href="/#contratar"
-                className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
-              >
-                {dict.availabilityCta}
-                <IconArrowRight size={15} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  href="/fechas#mapa"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-base-content/70 transition-colors hover:text-accent"
+                >
+                  {dict.mapLink}
+                  <IconArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/#contratar"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
+                >
+                  {dict.availabilityCta}
+                  <IconArrowRight size={15} />
+                </Link>
+              </div>
             </div>
           </div>
         ) : (

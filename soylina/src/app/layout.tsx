@@ -4,6 +4,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { getDictionary } from "@/dictionaries";
 import { SITE_CONFIG } from "@/lib/data/defaults";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 
 const dict = getDictionary();
 const { siteUrl, heroImage, socialLinks } = SITE_CONFIG;
@@ -94,6 +95,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-base-100 text-base-content selection:bg-secondary selection:text-secondary-content">
         {children}
+        <ScrollToTopButton ariaLabel={dict.footer.scrollToTopAria} />
       </body>
     </html>
   );

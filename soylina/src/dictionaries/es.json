@@ -55,7 +55,8 @@
       "youtube": "YouTube",
       "tiktok": "TikTok"
     },
-    "developmentPrefix": "Desarrollo:"
+    "developmentPrefix": "Desarrollo:",
+    "scrollToTopAria": "Volver arriba"
   },
   "hero": {
     "eyebrow": "Buenos Aires · Eventos y Shows en Vivo",
@@ -147,13 +148,41 @@
     },
     "page": {
       "metaTitle": "Fechas y Trayectoria",
-      "metaDescription": "Próximas fechas en vivo de Lina Rivero, trayectoria y disponibilidad para eventos privados.",
+      "metaDescription": "Próximas fechas en vivo de Lina Rivero, mapa interactivo de trayectoria y disponibilidad para eventos privados.",
       "eyebrow": "Agenda",
       "title": "Fechas y trayectoria",
       "emptyEyebrow": "Disponibilidad abierta",
       "emptyTitle": "Sin fechas abiertas al público por el momento — disponible para eventos privados.",
       "emptyCta": "Consultar fecha",
       "pastHeading": "Recorrido destacado"
+    },
+    "mapLink": "Explorar mapa de trayectoria",
+    "map": {
+      "eyebrow": "Recorrido geográfico",
+      "title": "Dónde ya tocó Lina",
+      "subtitle": "Hacé zoom o elegí una región para recorrer bares, escenarios, televisión y presentaciones en Argentina y Barcelona.",
+      "loading": "Cargando mapa interactivo...",
+      "placesCountSuffix": "lugares",
+      "showsCountSingular": "presentación",
+      "showsCountPlural": "presentaciones",
+      "openMaps": "Ver en Google Maps",
+      "regionsAria": "Regiones del mapa",
+      "presets": {
+        "caba": "CABA & GBA",
+        "gesell": "Villa Gesell",
+        "entreRios": "Entre Ríos",
+        "barcelona": "Barcelona",
+        "argentina": "Argentina",
+        "world": "Ver todo"
+      },
+      "categories": {
+        "bar": "Bar / Escenario",
+        "banda": "Que Nos Queda",
+        "evento": "Evento / Cena Show",
+        "tv": "Televisión",
+        "calle": "En Vivo / Calle",
+        "festival": "Festival"
+      }
     }
   },
   "gallery": {
