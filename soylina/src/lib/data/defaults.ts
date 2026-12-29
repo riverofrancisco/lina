@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
 } as const;
 
 const SERVICE_IMAGES = [
-  "/pictures/carousel/holaguido.webp",
+  "/pictures/casamientos/casamiento-acustico-1.webp",
   "/pictures/carousel/carousel_1b.webp",
   "/pictures/qnq.webp",
 ];
@@ -56,12 +56,18 @@ const GALLERY_ASSETS: {
   category: GalleryCategory;
   onHome: boolean;
 }[] = [
+  { src: "/pictures/casamientos/casamiento-acustico-1.webp", category: "eventos", onHome: true },
+  { src: "/pictures/casamientos/casamiento-ceremonia.webp", category: "eventos", onHome: true },
   { src: "/pictures/carousel/carousel_1.webp", category: "en-vivo", onHome: true },
   { src: "/pictures/carousel/holaguido.webp", category: "tv", onHome: true },
-  { src: "/pictures/carousel/toma1.webp", category: "eventos", onHome: true },
   { src: "/pictures/qnq.webp", category: "banda", onHome: true },
   { src: "/pictures/carousel/corrientes.webp", category: "calle", onHome: true },
-  { src: "/pictures/carousel/guitarra.webp", category: "en-vivo", onHome: true },
+  { src: "/pictures/casamientos/casamiento-acustico-2.webp", category: "eventos", onHome: false },
+  { src: "/pictures/casamientos/casamiento-retrato.webp", category: "eventos", onHome: false },
+  { src: "/pictures/casamientos/casamiento-escenario-1.webp", category: "eventos", onHome: false },
+  { src: "/pictures/casamientos/casamiento-escenario-2.webp", category: "eventos", onHome: false },
+  { src: "/pictures/carousel/toma1.webp", category: "eventos", onHome: false },
+  { src: "/pictures/carousel/guitarra.webp", category: "en-vivo", onHome: false },
   { src: "/pictures/carousel/carousel_5.webp", category: "eventos", onHome: false },
   { src: "/pictures/carousel/lacabeza.webp", category: "en-vivo", onHome: false },
 ];

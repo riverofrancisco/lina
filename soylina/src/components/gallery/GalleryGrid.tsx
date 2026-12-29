@@ -115,7 +115,7 @@ export function GalleryGrid({
               alt={item.altText}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 380px"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </button>
         ))}
