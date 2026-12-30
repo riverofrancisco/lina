@@ -33,13 +33,16 @@ function getTimeRemaining(targetDate: string): TimeParts | null {
 
 function RollingDigit({ digit }: { digit: number }) {
   return (
-    <span className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-top leading-none">
+    <span className="relative inline-block h-[1.15em] w-[1ch] overflow-hidden align-top leading-[1.15]">
       <span
-        className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none"
-        style={{ transform: `translate3d(0, -${digit}em, 0)` }}
+        className="flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        style={{ transform: `translate3d(0, -${digit * 10}%, 0)` }}
       >
         {DIGITS.map((n) => (
-          <span key={n} className="block h-[1em] leading-none">
+          <span
+            key={n}
+            className="flex h-[1.15em] shrink-0 items-center justify-center leading-[1.15]"
+          >
             {n}
           </span>
         ))}
@@ -59,7 +62,7 @@ function RollingNumber({
     return (
       <span
         aria-hidden="true"
-        className="inline-flex font-mono text-2xl font-semibold leading-none tabular-nums text-base-content/40 sm:text-3xl"
+        className="inline-flex h-[1.15em] items-center font-mono text-2xl font-semibold leading-[1.15] tabular-nums text-base-content/40 sm:text-3xl"
       >
         {"--"}
       </span>
@@ -70,7 +73,7 @@ function RollingNumber({
 
   return (
     <span
-      className="inline-flex font-mono text-2xl font-semibold leading-none tabular-nums text-base-content sm:text-3xl"
+      className="inline-flex font-mono text-2xl font-semibold leading-[1.15] tabular-nums text-base-content sm:text-3xl"
       aria-live="off"
     >
       <span className="sr-only">{formatted}</span>
