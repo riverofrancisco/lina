@@ -34,7 +34,7 @@ $$;
 create table if not exists public.site_profile (
   id integer primary key default 1 check (id = 1),
   artist_name text not null default 'Lina Rivero',
-  tagline text not null default 'Cantante, Pianista, Autora y Productora',
+  tagline text not null default 'Artista musical',
   bio_short text not null default '',
   bio_full text not null default '',
   email text not null default 'info@linarivero.com.ar',
@@ -63,6 +63,7 @@ create table if not exists public.events (
   id bigint generated always as identity primary key,
   title text not null,
   date timestamptz not null,
+  schedule_label text,
   picture text,
   location_name text not null,
   location_link text,
@@ -94,7 +95,7 @@ create table if not exists public.gallery_items (
   src text not null,
   alt_text text not null default 'Lina Rivero en vivo',
   category text not null default 'en-vivo'
-    check (category in ('eventos', 'tv', 'en-vivo', 'calle', 'banda')),
+    check (category in ('eventos', 'tv', 'en-vivo', 'calle', 'banda', 'retratos')),
   display_order integer not null default 0,
   on_home boolean not null default true,
   deleted boolean not null default false,
@@ -212,9 +213,14 @@ create policy "Public can submit booking inquiry"
   on public.inquiries for insert
   to anon, authenticated
   with check (
-    length(trim(client_name)) >= 2
-    and length(trim(client_email)) >= 5
-    and length(trim(message)) >= 10
+    status = 'nueva'
+    and length(trim(client_name)) between 2 and 120
+    and length(trim(client_email)) between 5 and 160
+    and length(trim(client_phone)) between 6 and 40
+    and length(trim(event_type)) between 2 and 80
+    and length(trim(location)) between 2 and 160
+    and length(trim(show_format)) between 2 and 120
+    and length(trim(message)) between 10 and 2000
   );
 
 create policy "Only admin can read or manage inquiries"
@@ -240,11 +246,11 @@ create table if not exists public.trajectory_places (
   location_label text not null,
   region text not null check (region in ('caba', 'buenos-aires', 'entre-rios', 'barcelona')),
   country text not null default 'AR',
-  lat double precision not null,
-  lng double precision not null,
+  lat double precision not null check (lat between -90 and 90),
+  lng double precision not null check (lng between -180 and 180),
   category text not null default 'bar'
     check (category in ('bar', 'banda', 'evento', 'tv', 'calle', 'festival')),
-  shows_count integer not null default 1,
+  shows_count integer not null default 1 check (shows_count >= 1),
   period_label text,
   note text,
   maps_url text,

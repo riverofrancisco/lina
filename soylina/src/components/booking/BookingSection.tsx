@@ -7,17 +7,22 @@ interface BookingSectionProps {
   profile: SiteProfile;
   dict: Dictionary["booking"];
   locale: Locale;
+  defaultEventType?: string;
   defaultFormat?: string;
   showFaq?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
 export function BookingSection({
   profile,
   dict,
   locale,
+  defaultEventType,
   defaultFormat,
   showFaq = false,
+  headingLevel = "h2",
 }: BookingSectionProps) {
+  const HeadingTag = headingLevel;
   const directWa = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
     dict.whatsappPrefill
   )}`;
@@ -34,9 +39,9 @@ export function BookingSection({
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
                 {dict.eyebrow}
               </p>
-              <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
+              <HeadingTag className="font-display text-3xl font-medium text-accent sm:text-4xl">
                 {dict.title}
-              </h2>
+              </HeadingTag>
               <p className="text-sm leading-relaxed text-base-content/70 sm:text-base">
                 {dict.subtitle}
               </p>
@@ -67,18 +72,17 @@ export function BookingSection({
                   {dict.faqHeading}
                 </p>
                 {dict.faqs.map((faq) => (
-                  <div
+                  <details
                     key={faq.question}
                     className="collapse collapse-plus rounded-none border-b border-base-content/10"
                   >
-                    <input type="radio" name="booking-faq" />
-                    <div className="collapse-title px-0 text-sm font-medium text-accent">
+                    <summary className="collapse-title cursor-pointer px-0 text-sm font-medium text-accent">
                       {faq.question}
-                    </div>
+                    </summary>
                     <div className="collapse-content px-0 text-sm text-base-content/70">
                       <p>{faq.answer}</p>
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
             )}
@@ -88,6 +92,7 @@ export function BookingSection({
             <BookingForm
               dict={dict.form}
               locale={locale}
+              defaultEventType={defaultEventType}
               defaultFormat={defaultFormat}
             />
           </div>

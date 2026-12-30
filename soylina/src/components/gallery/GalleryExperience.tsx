@@ -50,9 +50,11 @@ export function GalleryExperience({
         className="flex gap-8 border-b border-base-content/15 text-base"
       >
         <button
+          id="gallery-section-photos"
           type="button"
           role="tab"
           aria-selected={section === "photos"}
+          aria-controls="gallery-panel-photos"
           onClick={() => setSection("photos")}
           className={`-mb-px cursor-pointer border-b-2 pb-3 font-display text-lg font-medium transition-colors ${
             section === "photos"
@@ -64,9 +66,11 @@ export function GalleryExperience({
         </button>
 
         <button
+          id="gallery-section-videos"
           type="button"
           role="tab"
           aria-selected={section === "videos"}
+          aria-controls="gallery-panel-videos"
           onClick={() => setSection("videos")}
           className={`-mb-px cursor-pointer border-b-2 pb-3 font-display text-lg font-medium transition-colors ${
             section === "videos"
@@ -79,9 +83,20 @@ export function GalleryExperience({
       </div>
 
       {section === "photos" ? (
-        <GalleryGrid items={photos} dict={dict} showFilters />
+        <div
+          id="gallery-panel-photos"
+          role="tabpanel"
+          aria-labelledby="gallery-section-photos"
+        >
+          <GalleryGrid items={photos} dict={dict} showFilters />
+        </div>
       ) : (
-        <div className="space-y-8">
+        <div
+          id="gallery-panel-videos"
+          role="tabpanel"
+          aria-labelledby="gallery-section-videos"
+          className="space-y-8"
+        >
           {availableVideoCategories.length > 1 && (
             <div
               role="tablist"

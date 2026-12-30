@@ -94,7 +94,7 @@ export function Footer({ profile, dict }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-base-content/10 pt-6 text-xs text-base-content/45 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-base-content/10 pt-6 text-xs text-base-content/60 sm:flex-row sm:items-center">
           <p>
             © {year} {profile.artistName} ·{" "}
             <a href={`mailto:${profile.email}`} className="hover:text-accent">

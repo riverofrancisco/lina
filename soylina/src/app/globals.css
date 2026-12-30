@@ -146,9 +146,14 @@
   border-color: rgba(234, 197, 168, 0.5) !important;
 }
 
-.btn:focus,
-.btn:focus-visible {
+.btn:focus:not(:focus-visible) {
   outline: none !important;
+  box-shadow: none !important;
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(234, 197, 168, 0.8) !important;
+  outline-offset: 2px !important;
   box-shadow: none !important;
 }
 
@@ -186,7 +191,8 @@
   will-change: transform;
 }
 
-.marquee-mask:hover .marquee-track {
+.marquee-mask:hover .marquee-track,
+.marquee-mask:focus-within .marquee-track {
   animation-play-state: paused;
 }
 

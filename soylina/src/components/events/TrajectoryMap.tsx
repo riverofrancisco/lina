@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { IconArrowUpRight, IconMapPin } from "@tabler/icons-react";
+import { IconMapPin } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import type { TrajectoryPlace, TrajectoryRegionKey } from "@/types/content";
 import { VISITED_REGIONS_GEOJSON } from "@/lib/data/regionsGeoJson";
+import { isSafeHttpUrl } from "@/lib/url";
 
 interface TrajectoryMapProps {
   places: TrajectoryPlace[];
@@ -25,7 +26,7 @@ const MAP_PRESETS: Record<
   PresetId,
   { center: [number, number]; zoom: number; filterRegion?: TrajectoryRegionKey }
 > = {
-  caba: { center: [-58.44, -34.6], zoom: 11.2, filterRegion: "caba" },
+  caba: { center: [-58.47, -34.58], zoom: 10.3, filterRegion: "caba" },
   gesell: { center: [-56.97, -37.255], zoom: 13.0, filterRegion: "buenos-aires" },
   entreRios: { center: [-59.1, -32.1], zoom: 6.8, filterRegion: "entre-rios" },
   barcelona: { center: [2.1734, 41.3851], zoom: 11.2, filterRegion: "barcelona" },
@@ -56,6 +57,7 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
 
   const [activePreset, setActivePreset] = useState<PresetId>("argentina");
   const [selectedPlaceId, setSelectedPlaceId] = useState<number | null>(null);
+  const [mapError, setMapError] = useState(false);
 
   const openPlacePopup = (place: TrajectoryPlace) => {
     const map = mapRef.current;
@@ -70,6 +72,8 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
         : `1 ${dict.showsCountSingular}`;
 
     const metaParts = [categoryLabel, showsText, place.periodLabel].filter(Boolean);
+
+    const safeMapsUrl = isSafeHttpUrl(place.mapsUrl) ? place.mapsUrl : null;
 
     const html = `
       <div style="min-width:190px;max-width:250px;font-family:inherit;">
@@ -88,8 +92,8 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
             : ""
         }
         ${
-          place.mapsUrl
-            ? `<a href="${escapeHtml(place.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#EAC5A8;text-decoration:underline;">${escapeHtml(dict.openMaps)} ↗</a>`
+          safeMapsUrl
+            ? `<a href="${escapeHtml(safeMapsUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:12px;color:#EAC5A8;text-decoration:underline;">${escapeHtml(dict.openMaps)} ↗</a>`
             : ""
         }
       </div>
@@ -113,12 +117,24 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
       maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
     }
 
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: OPENFREEMAP_DARK_STYLE,
-      center: MAP_PRESETS.argentina.center,
-      zoom: MAP_PRESETS.argentina.zoom,
-      attributionControl: false,
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        style: OPENFREEMAP_DARK_STYLE,
+        center: MAP_PRESETS.argentina.center,
+        zoom: MAP_PRESETS.argentina.zoom,
+        attributionControl: false,
+      });
+    } catch {
+      setMapError(true);
+      return;
+    }
+
+    map.on("error", () => {
+      if (!map.isStyleLoaded()) {
+        setMapError(true);
+      }
     });
 
     map.addControl(
@@ -179,30 +195,36 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
       });
     });
 
-    // Marcadores HTML interactivos (wrapper para MapLibre + botón interno para hover scale sin pisar translate)
+    // Marcadores HTML interactivos con área táctil >= 28px (WCAG 2.5.8) + punto visual interno
     const createdMarkers = places.map((place) => {
       const wrapper = document.createElement("div");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("aria-label", `${place.name} - ${place.locationLabel}`);
       btn.style.cssText =
-        "display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #F3E6DA;border-radius:9999px;background:#DF6E2C;color:#19120E;font-size:10px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.55);transition:transform 150ms ease;";
+        "display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;background:transparent;border:none;cursor:pointer;";
+
+      const dot = document.createElement("span");
+      dot.style.cssText =
+        "display:flex;align-items:center;justify-content:center;border:2px solid #F3E6DA;border-radius:9999px;background:#DF6E2C;color:#19120E;font-size:10px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.55);transition:transform 150ms ease;";
       if (place.showsCount > 1) {
-        btn.style.width = "22px";
-        btn.style.height = "22px";
-        btn.style.background = "#932637";
-        btn.style.color = "#FFF7F2";
-        btn.textContent = String(place.showsCount);
+        dot.style.width = "22px";
+        dot.style.height = "22px";
+        dot.style.background = "#932637";
+        dot.style.color = "#FFF7F2";
+        dot.textContent = String(place.showsCount);
       } else {
-        btn.style.width = "13px";
-        btn.style.height = "13px";
+        dot.style.width = "13px";
+        dot.style.height = "13px";
       }
 
+      btn.appendChild(dot);
+
       btn.addEventListener("mouseenter", () => {
-        btn.style.transform = "scale(1.25)";
+        dot.style.transform = "scale(1.25)";
       });
       btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "scale(1)";
+        dot.style.transform = "scale(1)";
       });
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -211,7 +233,7 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
           center: [place.lng, place.lat],
           zoom: Math.max(map.getZoom(), 13),
           duration: 700,
-          essential: true,
+          essential: false,
         });
         openPlacePopup(place);
       });
@@ -246,7 +268,7 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
       center: preset.center,
       zoom: preset.zoom,
       duration: 1000,
-      essential: true,
+      essential: false,
     });
   };
 
@@ -262,14 +284,19 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
       center: [place.lng, place.lat],
       zoom: 13.8,
       duration: 900,
-      essential: true,
+      essential: false,
     });
     openPlacePopup(place);
   };
 
   const visiblePlaces = useMemo(() => {
     if (activePreset === "caba") {
-      return places.filter((p) => p.region === "caba");
+      return places.filter(
+        (p) =>
+          p.region === "caba" ||
+          (p.region === "buenos-aires" &&
+            !p.locationLabel.toLowerCase().includes("gesell"))
+      );
     }
     if (activePreset === "gesell") {
       return places.filter((p) =>
@@ -307,9 +334,11 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
         {presetButtons.map((btn) => (
           <button
             key={btn.id}
+            id={`map-tab-${btn.id}`}
             type="button"
             role="tab"
             aria-selected={activePreset === btn.id}
+            aria-controls="map-places-panel"
             onClick={() => handlePresetClick(btn.id)}
             className={`-mb-px cursor-pointer border-b-2 pb-2.5 font-medium transition-colors ${
               activePreset === btn.id
@@ -322,12 +351,22 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div
+        id="map-places-panel"
+        role="tabpanel"
+        aria-labelledby={`map-tab-${activePreset}`}
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
         <div
           ref={mapFrameRef}
           className="relative h-[420px] scroll-mt-24 overflow-hidden rounded-2xl border border-base-content/10 bg-base-200 sm:h-[480px] lg:col-span-8"
         >
           <div ref={containerRef} className="h-full w-full" />
+          {mapError && (
+            <div className="absolute inset-0 flex items-center justify-center bg-base-200/95 p-6 text-center text-sm text-base-content/70">
+              {dict.unavailable}
+            </div>
+          )}
         </div>
 
         <div className="flex max-h-[420px] flex-col rounded-2xl border border-base-content/10 bg-base-200/50 sm:max-h-[480px] lg:col-span-4">
@@ -370,17 +409,11 @@ export default function TrajectoryMap({ places, dict }: TrajectoryMapProps) {
                       <span className="block truncate text-xs text-base-content/60">
                         {place.locationLabel}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-2 text-[11px] text-base-content/45">
+                      <span className="mt-0.5 flex items-center gap-2 text-[11px] text-base-content/60">
                         <span>{dict.categories[place.category]}</span>
                         {place.periodLabel && <span>· {place.periodLabel}</span>}
                       </span>
                     </span>
-                    {place.mapsUrl && (
-                      <IconArrowUpRight
-                        size={14}
-                        className="mt-1 shrink-0 text-base-content/40"
-                      />
-                    )}
                   </button>
                 </li>
               );

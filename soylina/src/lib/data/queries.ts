@@ -9,7 +9,7 @@ import {
   getDefaultTestimonials,
   getDefaultUpcomingEvents,
 } from "@/lib/data/defaults";
-import { DEFAULT_TRAJECTORY_PLACES } from "@/lib/data/trajectoryPlaces";
+import { getDefaultTrajectoryPlaces } from "@/lib/data/trajectoryPlaces";
 import type {
   EventItem,
   GalleryCategory,
@@ -40,9 +40,13 @@ export async function getSiteProfile(
 
     if (error || !data) return fallback;
 
-    const social = (data.social_links ?? {}) as Partial<
-      SiteProfile["socialLinks"]
-    >;
+    const rawSocial = (data.social_links ?? {}) as Record<string, unknown>;
+    const cleanSocial: Partial<SiteProfile["socialLinks"]> = {};
+    for (const [key, value] of Object.entries(rawSocial)) {
+      if (typeof value === "string" && value.trim().length > 0) {
+        cleanSocial[key as keyof SiteProfile["socialLinks"]] = value.trim();
+      }
+    }
     const bioParagraphs =
       typeof data.bio_full === "string" && data.bio_full.trim().length > 0
         ? data.bio_full
@@ -66,7 +70,7 @@ export async function getSiteProfile(
           : fallback.showTipLink,
       socialLinks: {
         ...fallback.socialLinks,
-        ...social,
+        ...cleanSocial,
       },
     };
   } catch {
@@ -80,7 +84,10 @@ export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
   fromDatabase: boolean;
 }> {
   const dict = getDictionary(locale);
-  const defaultUpcoming = getDefaultUpcomingEvents(dict);
+  const now = Date.now();
+  const defaultUpcoming = getDefaultUpcomingEvents(dict).filter(
+    (item) => new Date(item.date).getTime() >= now
+  );
   const defaultPast = getDefaultPastHighlights(dict);
   const supabase = createSupabasePublicClient();
 
@@ -107,11 +114,11 @@ export async function getEvents(locale: Locale = DEFAULT_LOCALE): Promise<{
       };
     }
 
-    const now = Date.now();
     const mapped: EventItem[] = data.map((row) => ({
       id: Number(row.id),
       title: String(row.title ?? ""),
       date: String(row.date),
+      scheduleLabel: row.schedule_label ?? null,
       picture: row.picture ?? null,
       locationName: String(row.location_name ?? row.locationName ?? ""),
       locationLink: row.location_link ?? row.locationLink ?? null,
@@ -274,9 +281,12 @@ export async function getTestimonials(
   }
 }
 
-export async function getTrajectoryPlaces(): Promise<TrajectoryPlace[]> {
+export async function getTrajectoryPlaces(
+  locale: Locale = DEFAULT_LOCALE
+): Promise<TrajectoryPlace[]> {
+  const fallback = getDefaultTrajectoryPlaces(locale);
   const supabase = createSupabasePublicClient();
-  if (!supabase) return DEFAULT_TRAJECTORY_PLACES;
+  if (!supabase) return fallback;
 
   try {
     const { data, error } = await supabase
@@ -286,7 +296,7 @@ export async function getTrajectoryPlaces(): Promise<TrajectoryPlace[]> {
       .order("id", { ascending: true });
 
     if (error || !data || data.length === 0) {
-      return DEFAULT_TRAJECTORY_PLACES;
+      return fallback;
     }
 
     return data.map((row) => ({
@@ -294,7 +304,7 @@ export async function getTrajectoryPlaces(): Promise<TrajectoryPlace[]> {
       name: String(row.name),
       locationLabel: String(row.location_label),
       region: (row.region || "caba") as TrajectoryRegionKey,
-      country: row.country === "ES" ? "ES" : "AR",
+      country: String(row.country || "AR").toUpperCase(),
       lat: Number(row.lat),
       lng: Number(row.lng),
       category: (row.category || "bar") as TrajectoryCategory,
@@ -304,6 +314,6 @@ export async function getTrajectoryPlaces(): Promise<TrajectoryPlace[]> {
       mapsUrl: row.maps_url ?? null,
     }));
   } catch {
-    return DEFAULT_TRAJECTORY_PLACES;
+    return fallback;
   }
 }

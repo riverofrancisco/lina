@@ -11,7 +11,7 @@
     "twitterTitle": "Lina Rivero | Music Artist — Shows & Events",
     "twitterDescription": "Live shows for weddings, restaurants, and corporate events in Buenos Aires. Canta Conmigo Ahora · La Voz Argentina · Que Nos Queda.",
     "jsonLdJobTitle": "Music Artist, Songwriter and Producer",
-    "jsonLdDescription": "Argentine music artist featured on Canta Conmigo Ahora and La Voz Argentina, pianist and vocalist of Que Nos Queda. Live music for weddings, restaurants, and private events.",
+    "jsonLdDescription": "Argentine music artist who appeared on Canta Conmigo Ahora and La Voz Argentina (blind auditions), pianist and vocalist of Que Nos Queda. Live music for weddings, restaurants, and private events.",
     "keywords": [
       "Lina Rivero",
       "live singer Buenos Aires",
@@ -27,6 +27,7 @@
     "homeAriaLabel": "Lina Rivero - Home",
     "logoAlt": "Lina Rivero Logo",
     "navAriaLabel": "Main navigation",
+    "skipToContent": "Skip to main content",
     "openMenuAria": "Open menu",
     "closeMenuAria": "Close menu",
     "cta": "Book Show",
@@ -76,8 +77,14 @@
   },
   "services": {
     "eyebrow": "Offerings",
-    "title": "Show formats",
-    "cta": "Inquire about format"
+    "title": "Private events",
+    "occasions": "Birthdays · Celebrations · Weddings · Ceremonies",
+    "description": "Live music format with a tailored repertoire spanning Argentine rock, folklore, boleros, and international classics.",
+    "cta": "Inquire about format",
+    "imageAltPrefix": "Lina Rivero performing live"
+  },
+  "testimonials": {
+    "sectionAriaLabel": "Testimonials"
   },
   "music": {
     "eyebrow": "Live & Releases",
@@ -85,15 +92,16 @@
     "tablistAria": "Music sections",
     "playVideoPrefix": "Play",
     "tabs": {
-      "videos": "Videos & TV",
-      "spotify": "Spotify",
+      "solo": "Solo",
       "band": "Que Nos Queda"
     },
     "youtubeChannelCta": "View full YouTube channel",
+    "spotifyEyebrow": "Spotify",
     "spotifyIframeTitle": "Lina Rivero on Spotify",
     "spotifyHeading": "Original songs",
     "spotifyDescription": "Songwriter and producer of her own catalog, available on Spotify alongside her latest releases.",
     "spotifyCta": "Listen on Spotify",
+    "bandEyebrow": "Band",
     "bandImageAlt": "Que Nos Queda band",
     "bandHeading": "Que Nos Queda",
     "bandDescription": "Pianist and vocalist of the band, with original singles and music videos. Also available as a full band for events and stages.",
@@ -118,7 +126,7 @@
       "laVoz": {
         "title": "La Voz Argentina",
         "channel": "Telefe",
-        "description": "Participation in Telefe's renowned music competition, reaching the blind auditions stage.",
+        "description": "Participation in Telefe's music competition, reaching the blind auditions stage.",
         "cta": "Watch clip"
       }
     }
@@ -142,7 +150,7 @@
     "card": {
       "upcomingBadge": "Confirmed date",
       "pastFallbackType": "Highlight",
-      "timeSuffix": "hs",
+      "timeSuffix": "h",
       "ticketsCta": "Tickets"
     },
     "page": {
@@ -161,6 +169,7 @@
       "title": "Where Lina has performed",
       "subtitle": "Zoom in or choose a region to explore venues, stages, TV studios, and live shows across Argentina and Barcelona.",
       "loading": "Loading interactive map...",
+      "unavailable": "We could not load the interactive map. You can explore all venues in the list.",
       "placesCountSuffix": "venues",
       "showsCountSingular": "show",
       "showsCountPlural": "shows",
@@ -199,7 +208,8 @@
       "tv": "TV",
       "en-vivo": "Live",
       "banda": "Que Nos Queda",
-      "calle": "Corrientes Ave"
+      "calle": "Corrientes Ave",
+      "retratos": "Portraits"
     },
     "videoTab": {
       "photosTab": "Photos",
@@ -245,10 +255,9 @@
         "Other"
       ],
       "showFormats": [
-        "Weddings & Social Events",
-        "Restaurants & Corporate",
-        "Live Show or Full Band",
-        "Piano & Vocals (Acoustic)",
+        "Reception 1 — Instrumental set",
+        "Reception 2 — Acoustic vocal set",
+        "Live Entertainment — Acoustic / electric set",
         "Full Band (Que Nos Queda)",
         "To be decided"
       ],
@@ -270,6 +279,7 @@
       "submit": "Request a quote",
       "submitting": "Sending...",
       "successTitle": "Inquiry sent",
+      "fallbackTitle": "Complete your inquiry via WhatsApp",
       "successWhatsappCta": "Also send via WhatsApp"
     },
     "validation": {
@@ -277,6 +287,7 @@
       "emailInvalid": "Please enter a valid email address.",
       "phoneMin": "Please enter a valid phone or WhatsApp number.",
       "eventTypeMin": "Please select an event type.",
+      "dateInvalid": "Please enter a valid date (YYYY-MM-DD).",
       "locationMin": "Please specify the event location.",
       "showFormatMin": "Please select a show format.",
       "messageMin": "Tell us a bit more about your event (at least 10 characters).",
@@ -313,7 +324,7 @@
     "faqs": [
       {
         "question": "Which areas does Lina perform in?",
-        "answer": "Mainly Buenos Aires (CABA & Greater Buenos Aires), with availability to travel upon prior arrangement."
+        "answer": "Based in Buenos Aires (CABA & GBA), with availability to travel nationwide and internationally upon prior arrangement."
       },
       {
         "question": "What show formats are available?",
@@ -337,7 +348,7 @@
     "bookingSubtitle": "Weddings, restaurants & private events",
     "tipTitle": "Support my live music",
     "tipSubtitle": "Virtual tip jar · Mercado Pago",
-    "latestVideoTitle": "Latest Music Video on YouTube",
+    "latestVideoTitle": "Music Video on YouTube",
     "spotifySoloTitle": "Spotify · Lina Rivero",
     "bandTitle": "Que Nos Queda (Band)",
     "quickSocial": {
@@ -358,6 +369,14 @@
     "homeCta": "Back to home",
     "bookingCta": "Book Show"
   },
+  "errorPage": {
+    "code": "Error",
+    "title": "Something went wrong",
+    "description": "We could not load this section right now. You can try again or return to the home page.",
+    "retryCta": "Try again",
+    "homeCta": "Back to home",
+    "bookingCta": "Book Show"
+  },
   "defaults": {
     "profile": {
       "artistName": "Lina Rivero",
@@ -370,46 +389,52 @@
     },
     "services": [
       {
-        "slug": "casamientos-sociales",
-        "title": "Weddings & Social Events",
-        "subtitle": "Ceremony, cocktail & dinner",
-        "description": "Live vocals and piano with tailored repertoire and custom songs for milestone moments.",
-        "idealFor": "Weddings and private celebrations"
+        "slug": "recepcion-1",
+        "title": "Reception 1",
+        "subtitle": "Instrumental set",
+        "description": "Background instrumental set to accompany and set the mood for your moment.",
+        "idealFor": "Receptions, ceremonies & cocktails"
       },
       {
-        "slug": "restaurantes-corporativos",
-        "title": "Restaurants & Corporate",
-        "subtitle": "Dinner shows, hotels & galas",
-        "description": "Curated sets for fine dining, New Year's Eve dinners—including Olympo Style Bar (2025 & 2026)—and corporate brand events.",
-        "idealFor": "Restaurants, hotels, and corporate venues"
+        "slug": "recepcion-2",
+        "title": "Reception 2",
+        "subtitle": "Acoustic vocal set",
+        "description": "Acoustic set with live vocals. Popular songs to accompany and elevate your dinner.",
+        "idealFor": "Dinners, weddings & celebrations"
       },
       {
-        "slug": "show-acustico-o-banda",
-        "title": "Live Show or Full Band",
-        "subtitle": "Solo, acoustic, or Que Nos Queda",
-        "description": "From an intimate solo set to a high-energy full band show for stages and celebrations.",
-        "idealFor": "Stages, festivals, and private events"
+        "slug": "animacion",
+        "title": "Live Entertainment",
+        "subtitle": "Acoustic / electric set",
+        "description": "Acoustic or electric set. Popular songs to interact and sing along with your guests (optional karaoke).",
+        "idealFor": "Birthdays, parties & private events"
       }
     ],
     "galleryAlts": [
-      "Lina Rivero singing with acoustic guitar at an outdoor wedding",
-      "Lina Rivero performing for an outdoor wedding ceremony",
-      "Lina Rivero performing live",
-      "Lina Rivero on Canta Conmigo Ahora",
-      "Lina Rivero with the band Que Nos Queda",
-      "Lina Rivero performing on Corrientes Avenue, Buenos Aires",
-      "Lina Rivero performing an acoustic set at a wedding reception",
-      "Close-up of Lina Rivero singing at a wedding ceremony",
-      "Lina Rivero live acoustic performance at an outdoor social event",
-      "Daytime wedding acoustic show by Lina Rivero",
-      "Stage portrait of Lina Rivero",
-      "Acoustic live session",
-      "Evening live performance",
-      "Artistic session and music production"
+      "Lina Rivero singing with acoustic guitar at a daytime outdoor event",
+      "Lina Rivero performing an acoustic duo show under warm string lights",
+      "Lina Rivero on keyboard with guitarist at an intimate acoustic show",
+      "Lina Rivero with the band Que Nos Queda in an urban alley",
+      "Lina Rivero at night on Corrientes Avenue carrying a portable keyboard",
+      "Editorial night portrait of Lina Rivero in Buenos Aires",
+      "Lina Rivero singing live at a private birthday celebration",
+      "Lina Rivero singing with classical guitar at Moscú Espacio Cultural",
+      "Lina Rivero performing with guitar on an illuminated stage",
+      "Lina Rivero singing and playing drum at a live show",
+      "Lina Rivero singing with acoustic guitarist on stage",
+      "Lina Rivero performing live with percussion and acoustic accompaniment",
+      "Close-up of Lina Rivero singing live at El Atelier",
+      "Lina Rivero singing with guitar on Corrientes Avenue at dusk",
+      "Portrait of Lina Rivero with her bandmates from Que Nos Queda",
+      "Lina Rivero on Corrientes Avenue with the Obelisk at dusk",
+      "Editorial studio portrait of Lina Rivero holding an acoustic guitar",
+      "Lina Rivero in an intimate acoustic rehearsal with guitarist",
+      "Lina Rivero in an artistic music video set",
+      "Lina Rivero performing in an official music video scene"
     ],
     "mediaEmbeds": [
       {
-        "title": "Latest Official Music Video",
+        "title": "Official Music Video",
         "subtitle": "Original release · Songwriter & producer"
       },
       {
@@ -419,6 +444,14 @@
       {
         "title": "Lina Rivero on Spotify",
         "subtitle": "Original songs"
+      },
+      {
+        "title": "Que Nos Queda — Figurar",
+        "subtitle": "Official music video · Original song"
+      },
+      {
+        "title": "Que Nos Queda — Pupilas Lejanas",
+        "subtitle": "Cover · Los Pericos"
       }
     ],
     "upcomingEvents": [
@@ -426,7 +459,7 @@
         "title": "New Year's Eve Dinner 2026 — Olympo Style Bar",
         "locationName": "Olympo Style Bar · Buenos Aires",
         "eventType": "New Year's Eve Dinner",
-        "scheduleLabel": "2 shows: 21:00 & 22:00 hs",
+        "scheduleLabel": "2 shows: 9:00 PM & 10:00 PM",
         "tickets": "Venue reservations"
       }
     ],
@@ -464,6 +497,128 @@
         "quote": "Stage presence, great taste, and versatility—both on piano and vocals and on upbeat songs."
       }
     ],
+    "trajectoryPlaces": {
+      "1": {
+        "name": "Olympo Style Bar",
+        "locationLabel": "Buenos Aires (CABA)",
+        "note": "New Year's Eve Dinners"
+      },
+      "2": {
+        "name": "Club Conjura",
+        "locationLabel": "Nicasio Oroño 2480, Buenos Aires",
+        "note": "Voidpalooza & Acoustic Fest series"
+      },
+      "3": {
+        "name": "Niceto Bar",
+        "locationLabel": "Niceto Vega 5507, Palermo, Buenos Aires",
+        "note": "Live show"
+      },
+      "4": {
+        "name": "Club Lucille",
+        "locationLabel": "Gorriti 5520, Palermo, Buenos Aires",
+        "note": "With Que Nos Queda"
+      },
+      "5": {
+        "name": "Mala Vida Club",
+        "locationLabel": "Piedras 78, Monserrat, Buenos Aires",
+        "note": "With Que Nos Queda"
+      },
+      "6": {
+        "name": "Mamita Bar",
+        "locationLabel": "Av. Álvarez Thomas 487, Colegiales, Buenos Aires",
+        "note": "Live show"
+      },
+      "7": {
+        "name": "Vermú Bar",
+        "locationLabel": "Paraguay 779, Retiro, Buenos Aires",
+        "note": "Live show"
+      },
+      "8": {
+        "name": "Grosso Café",
+        "locationLabel": "Malvinas Argentinas 279, Caballito, Buenos Aires",
+        "note": "Acoustic session"
+      },
+      "9": {
+        "name": "Moscú Espacio Cultural",
+        "locationLabel": "Villa Crespo, Buenos Aires",
+        "note": "Live show"
+      },
+      "10": {
+        "name": "Santos Bar",
+        "locationLabel": "Buenos Aires (CABA)",
+        "note": "Solo show"
+      },
+      "11": {
+        "name": "The Monkeys",
+        "locationLabel": "Buenos Aires (CABA)",
+        "note": "Live show"
+      },
+      "12": {
+        "name": "El Atelier · Art Studio",
+        "locationLabel": "Buenos Aires (CABA)",
+        "note": "Cultural performance"
+      },
+      "13": {
+        "name": "Corrientes Avenue",
+        "locationLabel": "San Nicolás, Buenos Aires",
+        "note": "Live street performances"
+      },
+      "14": {
+        "name": "El Trece Studios",
+        "locationLabel": "Constitución, Buenos Aires",
+        "note": "Canta Conmigo Ahora"
+      },
+      "15": {
+        "name": "UNTREF Festival",
+        "locationLabel": "Caseros, Buenos Aires Province",
+        "note": "University festival"
+      },
+      "16": {
+        "name": "Deckers Beer",
+        "locationLabel": "Sarandí, Avellaneda, Buenos Aires Province",
+        "note": "With Que Nos Queda"
+      },
+      "17": {
+        "name": "Bok Café",
+        "locationLabel": "Piñero 975, San Miguel, Buenos Aires Province",
+        "note": "Live show"
+      },
+      "18": {
+        "name": "Telefe Studios",
+        "locationLabel": "Martínez, Buenos Aires Province",
+        "note": "La Voz Argentina (Blind Auditions)"
+      },
+      "19": {
+        "name": "Tivoglio",
+        "locationLabel": "Alameda 205 #99, Villa Gesell, Buenos Aires Province",
+        "note": "Atlantic Coast summer season"
+      },
+      "20": {
+        "name": "El Tinglado",
+        "locationLabel": "Calle 302, Villa Gesell, Buenos Aires Province",
+        "note": "Atlantic Coast summer season"
+      },
+      "21": {
+        "name": "Midi Minuit",
+        "locationLabel": "Paseo 107 & Av. 2, Villa Gesell, Buenos Aires Province",
+        "note": "Atlantic Coast summer season"
+      },
+      "22": {
+        "name": "Planta Baja",
+        "locationLabel": "Av. 4 624, Villa Gesell, Buenos Aires Province",
+        "note": "Atlantic Coast summer season"
+      },
+      "23": {
+        "name": "Performances in Entre Ríos",
+        "locationLabel": "Entre Ríos Province, Argentina",
+        "note": "Live shows across the province"
+      },
+      "24": {
+        "name": "Performances in Barcelona",
+        "locationLabel": "Barcelona, Spain",
+        "note": "International live music"
+      }
+    },
     "fallbackGalleryAlt": "Lina Rivero performing live",
     "fallbackEventType": "Live show"
   }

@@ -4,6 +4,7 @@ import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import type { SiteProfile } from "@/types/content";
 import { SITE_CONFIG } from "@/lib/data/defaults";
+import { isSafeHttpUrl } from "@/lib/url";
 
 interface AboutSectionProps {
   profile: SiteProfile;
@@ -59,7 +60,7 @@ export function AboutSection({ profile, dict }: AboutSectionProps) {
                   <h3 className="font-display text-lg font-medium text-base-content">
                     {dict.tvItems.cantaConmigo.title}
                   </h3>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/45">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/60">
                     {dict.tvItems.cantaConmigo.channel}
                   </span>
                 </div>
@@ -80,7 +81,7 @@ export function AboutSection({ profile, dict }: AboutSectionProps) {
                   <h3 className="font-display text-lg font-medium text-base-content">
                     {dict.tvItems.laVoz.title}
                   </h3>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/45">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/60">
                     {dict.tvItems.laVoz.channel}
                   </span>
                 </div>
@@ -101,7 +102,7 @@ export function AboutSection({ profile, dict }: AboutSectionProps) {
           </div>
 
           <div className="border-t border-base-content/10 pt-5">
-            {profile.epkPdfUrl ? (
+            {isSafeHttpUrl(profile.epkPdfUrl) ? (
               <a
                 href={profile.epkPdfUrl}
                 target="_blank"

@@ -62,14 +62,23 @@ export function GalleryGrid({
 
   useEffect(() => {
     if (activeIndex === null) return;
+    const total = filteredItems.length;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") showPrev();
-      if (e.key === "ArrowRight") showNext();
+      if (e.key === "ArrowLeft") {
+        setActiveIndex((prev) =>
+          prev === null ? null : prev === 0 ? total - 1 : prev - 1
+        );
+      }
+      if (e.key === "ArrowRight") {
+        setActiveIndex((prev) =>
+          prev === null ? null : prev === total - 1 ? 0 : prev + 1
+        );
+      }
       if (e.key === "Escape") setActiveIndex(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [activeIndex, filteredItems.length]);
 
   const currentItem =
     activeIndex !== null ? filteredItems[activeIndex] ?? null : null;
@@ -85,11 +94,13 @@ export function GalleryGrid({
           {(["todas", ...availableCategories] as const).map((cat) => (
             <button
               key={cat}
+              id={`gallery-tab-${cat}`}
               type="button"
               role="tab"
               aria-selected={selectedCategory === cat}
+              aria-controls="gallery-grid-panel"
               onClick={() => setSelectedCategory(cat)}
-              className={`-mb-px border-b-2 pb-2.5 font-medium transition-colors ${
+              className={`-mb-px cursor-pointer border-b-2 pb-2.5 font-medium transition-colors ${
                 selectedCategory === cat
                   ? "border-secondary text-accent"
                   : "border-transparent text-base-content/55 hover:text-base-content"
@@ -101,13 +112,20 @@ export function GalleryGrid({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+      <div
+        id="gallery-grid-panel"
+        role={showFilters ? "tabpanel" : undefined}
+        aria-labelledby={
+          showFilters ? `gallery-tab-${selectedCategory}` : undefined
+        }
+        className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3"
+      >
         {filteredItems.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             onClick={() => openLightbox(idx)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-base-200 focus:outline-none focus:ring-2 focus:ring-secondary"
+            className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl bg-base-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             aria-label={`${dict.enlargePrefix} ${item.altText}`}
           >
             <Image
@@ -123,6 +141,7 @@ export function GalleryGrid({
 
       <dialog
         ref={dialogRef}
+        aria-label={currentItem ? currentItem.altText : dict.homeTitle}
         className="modal bg-black/90 backdrop-blur-sm"
         onClose={() => setActiveIndex(null)}
       >
@@ -169,8 +188,7 @@ export function GalleryGrid({
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-4 px-1 text-xs text-base-content/70">
-                <p>{currentItem.altText}</p>
+              <div className="flex items-center justify-end px-1 text-xs text-base-content/70">
                 <span>
                   {(activeIndex ?? 0) + 1} / {filteredItems.length}
                 </span>

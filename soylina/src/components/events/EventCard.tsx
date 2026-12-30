@@ -2,6 +2,7 @@ import Image from "next/image";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import type { EventItem } from "@/types/content";
+import { isSafeHttpUrl } from "@/lib/url";
 
 interface EventCardProps {
   event: EventItem;
@@ -42,8 +43,10 @@ export function EventCard({
   const timeDisplay =
     event.scheduleLabel || `${formattedTime} ${dict.timeSuffix}`;
 
-  const hasTicketUrl =
-    typeof event.tickets === "string" && /^https?:\/\//i.test(event.tickets);
+  const hasTicketUrl = isSafeHttpUrl(event.tickets);
+  const safeLocationLink = isSafeHttpUrl(event.locationLink)
+    ? event.locationLink
+    : null;
 
   if (featured) {
     return (
@@ -66,9 +69,9 @@ export function EventCard({
             {event.title}
           </h3>
           <p className="text-sm text-base-content/70">
-            {event.locationLink ? (
+            {safeLocationLink ? (
               <a
-                href={event.locationLink}
+                href={safeLocationLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-accent"
@@ -126,9 +129,9 @@ export function EventCard({
           {event.title}
         </h3>
         <p className="text-sm text-base-content/65">
-          {event.locationLink ? (
+          {safeLocationLink ? (
             <a
-              href={event.locationLink}
+              href={safeLocationLink}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-accent"

@@ -30,7 +30,7 @@ function CredentialsItems({
           <span className="font-display text-sm font-medium tracking-wide text-accent transition-colors group-hover:text-secondary">
             {dict.cantaConmigo}
           </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/45">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/60">
             {dict.cantaConmigoChannel}
           </span>
         </Link>
@@ -49,7 +49,7 @@ function CredentialsItems({
           <span className="font-display text-sm font-medium tracking-wide text-base-content/80 transition-colors group-hover:text-accent">
             {dict.laVoz}
           </span>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/45">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-base-content/60">
             {dict.laVozChannel}
           </span>
         </Link>

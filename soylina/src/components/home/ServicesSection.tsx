@@ -7,19 +7,47 @@ import type { ShowService } from "@/types/content";
 interface ServicesSectionProps {
   services: ShowService[];
   dict: Dictionary["services"];
+  bookingFormDict: Dictionary["booking"]["form"];
 }
 
-export function ServicesSection({ services, dict }: ServicesSectionProps) {
+export function ServicesSection({
+  services,
+  dict,
+  bookingFormDict,
+}: ServicesSectionProps) {
+  const getServiceBookingHref = (slug: string, fallbackTitle: string) => {
+    const params = new URLSearchParams();
+    if (slug === "recepcion-1") {
+      params.set("evento", bookingFormDict.eventTypes[0]);
+      params.set("formato", bookingFormDict.showFormats[0]);
+    } else if (slug === "recepcion-2") {
+      params.set("evento", bookingFormDict.eventTypes[1]);
+      params.set("formato", bookingFormDict.showFormats[1]);
+    } else if (slug === "animacion") {
+      params.set("evento", bookingFormDict.eventTypes[1]);
+      params.set("formato", bookingFormDict.showFormats[2]);
+    } else {
+      params.set("formato", fallbackTitle);
+    }
+    return `/contratar?${params.toString()}`;
+  };
+
   return (
     <section id="servicios" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-xl space-y-2">
+        <div className="max-w-2xl space-y-3">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
             {dict.eyebrow}
           </p>
           <h2 className="font-display text-3xl font-medium text-accent sm:text-4xl">
             {dict.title}
           </h2>
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-base-content/60">
+            {dict.occasions}
+          </p>
+          <p className="text-sm leading-relaxed text-base-content/75 sm:text-base">
+            {dict.description}
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -29,7 +57,7 @@ export function ServicesSection({ services, dict }: ServicesSectionProps) {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-base-200">
                   <Image
                     src={service.imageUrl}
-                    alt={service.title}
+                    alt={`${dict.imageAltPrefix} — ${service.title}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -48,7 +76,7 @@ export function ServicesSection({ services, dict }: ServicesSectionProps) {
                 </div>
 
                 <Link
-                  href={`/contratar?formato=${encodeURIComponent(service.title)}`}
+                  href={getServiceBookingHref(service.slug, service.title)}
                   className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-secondary"
                 >
                   {dict.cta}

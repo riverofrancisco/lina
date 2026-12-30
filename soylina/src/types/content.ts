@@ -2,6 +2,7 @@ export interface SocialLinks {
   instagram: string;
   instagramDm: string;
   youtube: string;
+  youtubeBand?: string;
   tiktok: string;
   spotifySolo: string;
   spotifyBand?: string;
@@ -35,7 +36,13 @@ export interface EventItem {
   isFeatured: boolean;
 }
 
-export type GalleryCategory = "eventos" | "tv" | "en-vivo" | "calle" | "banda";
+export type GalleryCategory =
+  | "eventos"
+  | "tv"
+  | "en-vivo"
+  | "calle"
+  | "banda"
+  | "retratos";
 
 export interface GalleryItem {
   id: number;
@@ -108,7 +115,7 @@ export interface TrajectoryPlace {
   name: string;
   locationLabel: string;
   region: TrajectoryRegionKey;
-  country: "AR" | "ES";
+  country: string;
   lat: number;
   lng: number;
   category: TrajectoryCategory;

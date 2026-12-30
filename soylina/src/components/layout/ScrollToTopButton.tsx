@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { IconArrowUp } from "@tabler/icons-react";
 
 interface ScrollToTopButtonProps {
@@ -9,58 +9,25 @@ interface ScrollToTopButtonProps {
 
 export function ScrollToTopButton({ ariaLabel }: ScrollToTopButtonProps) {
   const [visible, setVisible] = useState(false);
-  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setVisible(window.scrollY > 320);
     };
 
-    const cancelAnimation = () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", cancelAnimation, { passive: true });
-    window.addEventListener("touchstart", cancelAnimation, { passive: true });
-
-    return () => {
-      cancelAnimation();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", cancelAnimation);
-      window.removeEventListener("touchstart", cancelAnimation);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleScrollTop = () => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-    }
-
-    const startY = window.scrollY;
-    if (startY <= 0) return;
-
-    const duration = Math.min(700, Math.max(400, startY * 0.25));
-    const startTime = performance.now();
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      window.scrollTo(0, Math.round(startY * (1 - eased)));
-
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(step);
-      } else {
-        rafRef.current = null;
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(step);
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
   };
 
   return (

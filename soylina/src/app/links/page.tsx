@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   IconBrandInstagram,
   IconBrandSpotify,
-  IconBrandTiktok,
   IconBrandWhatsapp,
   IconBrandYoutube,
   IconCalendarEvent,
@@ -12,6 +11,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
+import { buildPageMetadata } from "@/lib/seo";
 import { SITE_CONFIG } from "@/lib/data/defaults";
 import { getSiteProfile } from "@/lib/data/queries";
 
@@ -19,10 +19,11 @@ export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
   const dict = getDictionary(DEFAULT_LOCALE);
-  return {
+  return buildPageMetadata({
+    path: "/links",
     title: dict.linksPage.metaTitle,
     description: dict.linksPage.metaDescription,
-  };
+  });
 }
 
 export default async function LinksPage() {
@@ -44,7 +45,7 @@ export default async function LinksPage() {
     },
     {
       title: copy.bandTitle,
-      href: profile.socialLinks.spotifyBand || profile.socialLinks.youtube,
+      href: profile.socialLinks.youtubeBand || profile.socialLinks.youtube,
       icon: IconUsersGroup,
     },
   ];
@@ -57,12 +58,6 @@ export default async function LinksPage() {
       icon: IconBrandInstagram,
     },
     {
-      label: copy.quickSocial.tiktokLabel,
-      ariaLabel: copy.quickSocial.tiktokAria,
-      href: profile.socialLinks.tiktok,
-      icon: IconBrandTiktok,
-    },
-    {
       label: copy.quickSocial.whatsappLabel,
       ariaLabel: copy.quickSocial.whatsappAria,
       href: `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(
@@ -73,13 +68,16 @@ export default async function LinksPage() {
   ];
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12">
+    <main
+      id="main-content"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12"
+    >
       <video
         autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         poster={SITE_CONFIG.linksVideoPoster}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 h-full w-full object-cover"
@@ -161,7 +159,7 @@ export default async function LinksPage() {
               );
             })}
 
-            <div className="grid grid-cols-3 gap-2.5 pt-0.5">
+            <div className="grid grid-cols-2 gap-2.5 pt-0.5">
               {quickSocialLinks.map((item) => {
                 const Icon = item.icon;
                 return (

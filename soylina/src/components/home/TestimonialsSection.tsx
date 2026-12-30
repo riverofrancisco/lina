@@ -2,15 +2,20 @@ import type { TestimonialItem } from "@/types/content";
 
 interface TestimonialsSectionProps {
   testimonials: TestimonialItem[];
+  ariaLabel: string;
 }
 
 export function TestimonialsSection({
   testimonials,
+  ariaLabel,
 }: TestimonialsSectionProps) {
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="border-t border-base-content/10 py-20 sm:py-24">
+    <section
+      aria-label={ariaLabel}
+      className="border-t border-base-content/10 py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {testimonials.map((item) => (

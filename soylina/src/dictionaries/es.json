@@ -28,6 +28,7 @@
     "homeAriaLabel": "Lina Rivero - Inicio",
     "logoAlt": "Logo Lina Rivero",
     "navAriaLabel": "Navegación principal",
+    "skipToContent": "Saltar al contenido principal",
     "openMenuAria": "Abrir menú",
     "closeMenuAria": "Cerrar menú",
     "cta": "Contratar",
@@ -77,8 +78,14 @@
   },
   "services": {
     "eyebrow": "Propuestas",
-    "title": "Formatos de show",
-    "cta": "Consultar formato"
+    "title": "Eventos privados",
+    "occasions": "Cumpleaños · Celebraciones · Casamientos · Ceremonias",
+    "description": "Formato de música en vivo. Repertorio a elección variando entre rock nacional, folclore, boleros y clásicos internacionales.",
+    "cta": "Consultar formato",
+    "imageAltPrefix": "Lina Rivero en vivo"
+  },
+  "testimonials": {
+    "sectionAriaLabel": "Testimonios"
   },
   "music": {
     "eyebrow": "En vivo y lanzamientos",
@@ -86,15 +93,16 @@
     "tablistAria": "Secciones de música",
     "playVideoPrefix": "Reproducir",
     "tabs": {
-      "videos": "Videos y TV",
-      "spotify": "Spotify",
+      "solo": "Solista",
       "band": "Que Nos Queda"
     },
     "youtubeChannelCta": "Ver canal completo en YouTube",
+    "spotifyEyebrow": "Spotify",
     "spotifyIframeTitle": "Spotify de Lina Rivero",
     "spotifyHeading": "Canciones originales",
     "spotifyDescription": "Compositora y productora de su propio repertorio, disponible en Spotify junto a sus lanzamientos más recientes.",
     "spotifyCta": "Escuchar en Spotify",
+    "bandEyebrow": "Banda",
     "bandImageAlt": "Banda Que Nos Queda",
     "bandHeading": "Que Nos Queda",
     "bandDescription": "Pianista y vocalista de la banda, con canciones y videoclips publicados. Disponible también en formato banda completa para eventos y escenarios.",
@@ -113,13 +121,13 @@
       "cantaConmigo": {
         "title": "Canta Conmigo Ahora",
         "channel": "El Trece",
-        "description": "Presentación televisiva en vivo donde interpreta parte de su repertorio vocal.",
+        "description": "Presentación televisiva en vivo donde interpretó parte de su repertorio vocal.",
         "cta": "Ver presentación"
       },
       "laVoz": {
         "title": "La Voz Argentina",
         "channel": "Telefe",
-        "description": "Participación en el reconocido certamen musical de Telefe, donde llegó a la instancia de audiciones a ciegas.",
+        "description": "Participación en el certamen musical de Telefe, en la instancia de audiciones a ciegas.",
         "cta": "Ver participación"
       }
     }
@@ -162,6 +170,7 @@
       "title": "Dónde ya tocó Lina",
       "subtitle": "Hacé zoom o elegí una región para recorrer bares, escenarios, televisión y presentaciones en Argentina y Barcelona.",
       "loading": "Cargando mapa interactivo...",
+      "unavailable": "No pudimos cargar el mapa interactivo. Podés recorrer todos los lugares en el listado.",
       "placesCountSuffix": "lugares",
       "showsCountSingular": "presentación",
       "showsCountPlural": "presentaciones",
@@ -200,7 +209,8 @@
       "tv": "TV",
       "en-vivo": "En Vivo",
       "banda": "Que Nos Queda",
-      "calle": "Calle Corrientes"
+      "calle": "Calle Corrientes",
+      "retratos": "Retratos"
     },
     "videoTab": {
       "photosTab": "Fotografías",
@@ -230,7 +240,7 @@
     "eyebrow": "Contrataciones",
     "title": "Consultá disponibilidad para tu fecha",
     "subtitle": "Escribinos con los datos de tu evento y te respondemos en menos de 24 hs con una propuesta a medida.",
-    "whatsappPrefill": "Hola Lina! Quiero consultar disponibilidad para un evento.",
+    "whatsappPrefill": "¡Hola Lina! Quiero consultar disponibilidad para un evento.",
     "faqHeading": "Preguntas frecuentes",
     "page": {
       "metaTitle": "Contratar Show",
@@ -246,10 +256,9 @@
         "Otro"
       ],
       "showFormats": [
-        "Casamientos y Sociales",
-        "Restaurantes y Corporativos",
-        "Show en Vivo o Banda",
-        "Piano y Voz (Acústico)",
+        "Recepción 1 — Set instrumental",
+        "Recepción 2 — Set acústico con voz",
+        "Animación — Set acústico / eléctrico",
         "Banda completa (Que Nos Queda)",
         "A definir"
       ],
@@ -271,6 +280,7 @@
       "submit": "Solicitar presupuesto",
       "submitting": "Enviando...",
       "successTitle": "Consulta enviada",
+      "fallbackTitle": "Completá tu consulta por WhatsApp",
       "successWhatsappCta": "Enviar también por WhatsApp"
     },
     "validation": {
@@ -278,6 +288,7 @@
       "emailInvalid": "Ingresá un email válido.",
       "phoneMin": "Ingresá un teléfono o WhatsApp válido.",
       "eventTypeMin": "Elegí el tipo de evento.",
+      "dateInvalid": "Ingresá una fecha válida (AAAA-MM-DD).",
       "locationMin": "Indicá la zona o lugar del evento.",
       "showFormatMin": "Elegí un formato de show.",
       "messageMin": "Contanos un poco más sobre el evento (mínimo 10 caracteres).",
@@ -287,7 +298,7 @@
       "fallbackSuccess": "Preparamos el resumen de tu consulta. Hacé clic en el botón de WhatsApp para enviársela directamente a Lina."
     },
     "whatsappSummary": {
-      "intro": "Hola Lina! Te envío una consulta desde tu web:",
+      "intro": "¡Hola Lina! Te envío una consulta desde tu web:",
       "name": "Nombre",
       "eventType": "Tipo de evento",
       "showFormat": "Formato",
@@ -314,7 +325,7 @@
     "faqs": [
       {
         "question": "¿En qué zonas trabaja Lina?",
-        "answer": "Principalmente en CABA y Gran Buenos Aires, con disponibilidad para viajar al interior coordinando con anticipación."
+        "answer": "Con base en Buenos Aires (CABA y GBA) y disponibilidad para viajar a todo el país y al exterior, coordinando con anticipación."
       },
       {
         "question": "¿Qué formatos se pueden contratar?",
@@ -338,7 +349,7 @@
     "bookingSubtitle": "Casamientos, restaurantes y privados",
     "tipTitle": "Apoyá mi música en vivo",
     "tipSubtitle": "Gorra virtual · Mercado Pago",
-    "latestVideoTitle": "Último Videoclip en YouTube",
+    "latestVideoTitle": "Videoclip en YouTube",
     "spotifySoloTitle": "Spotify · Lina Rivero",
     "bandTitle": "Que Nos Queda (Banda)",
     "quickSocial": {
@@ -348,7 +359,7 @@
       "tiktokAria": "TikTok @_linarivero",
       "whatsappLabel": "WhatsApp",
       "whatsappAria": "WhatsApp directo",
-      "whatsappPrefill": "Hola Lina! Te escribo desde tu página de links."
+      "whatsappPrefill": "¡Hola Lina! Te escribo desde tu página de links."
     },
     "officialWebsiteCta": "Ir al sitio web oficial"
   },
@@ -356,6 +367,14 @@
     "code": "404",
     "title": "Página no encontrada",
     "description": "El enlace que buscaste cambió o no existe.",
+    "homeCta": "Volver al inicio",
+    "bookingCta": "Contratar Show"
+  },
+  "errorPage": {
+    "code": "Error",
+    "title": "Ocurrió un problema",
+    "description": "No pudimos cargar esta sección en este momento. Podés reintentar o volver al inicio.",
+    "retryCta": "Reintentar",
     "homeCta": "Volver al inicio",
     "bookingCta": "Contratar Show"
   },
@@ -371,46 +390,52 @@
     },
     "services": [
       {
-        "slug": "casamientos-sociales",
-        "title": "Casamientos y Sociales",
-        "subtitle": "Ceremonia, recepción y cena",
-        "description": "Voz y piano en vivo con repertorio a medida y canciones especiales para momentos clave.",
-        "idealFor": "Casamientos y celebraciones privadas"
+        "slug": "recepcion-1",
+        "title": "Recepción 1",
+        "subtitle": "Set instrumental",
+        "description": "Set instrumental de fondo para acompañar y dar clima a un momento.",
+        "idealFor": "Recepciones, ceremonias y cócteles"
       },
       {
-        "slug": "restaurantes-corporativos",
-        "title": "Restaurantes y Corporativos",
-        "subtitle": "Cenas show, hoteles y galas",
-        "description": "Sets elegantes para gastronomía destacada, cenas de Año Nuevo —como Olympo Style Bar (2025 y 2026)— y eventos de marca.",
-        "idealFor": "Restaurantes, hoteles y empresas"
+        "slug": "recepcion-2",
+        "title": "Recepción 2",
+        "subtitle": "Set acústico con voz",
+        "description": "Set acústico con voz. Canciones populares para acompañar y elevar tu cena.",
+        "idealFor": "Cenas, casamientos y celebraciones"
       },
       {
-        "slug": "show-acustico-o-banda",
-        "title": "Show en Vivo o Banda",
-        "subtitle": "Solista, acústico o Que Nos Queda",
-        "description": "Desde formato íntimo solista hasta show completo junto a su banda para escenarios y fiestas.",
-        "idealFor": "Escenarios, festivales y eventos privados"
+        "slug": "animacion",
+        "title": "Animación",
+        "subtitle": "Set acústico / eléctrico",
+        "description": "Set acústico o eléctrico. Canciones populares para interactuar y cantar con el público (karaoke opcional).",
+        "idealFor": "Cumpleaños, fiestas y eventos privados"
       }
     ],
     "galleryAlts": [
-      "Lina Rivero cantando con guitarra acústica en casamiento al aire libre",
-      "Lina Rivero frente a la ceremonia de casamiento al aire libre",
-      "Lina Rivero cantando en vivo",
-      "Lina Rivero en Canta Conmigo Ahora",
-      "Lina Rivero junto a la banda Que Nos Queda",
-      "Lina Rivero en Avenida Corrientes, Buenos Aires",
-      "Lina Rivero interpretando set acústico en recepción de casamiento",
-      "Primer plano de Lina Rivero cantando en ceremonia de casamiento",
-      "Lina Rivero en presentación acústica de evento social al aire libre",
-      "Show acústico de Lina Rivero en casamiento de día",
-      "Retrato escénico de Lina Rivero",
-      "Sesión acústica en vivo",
-      "Presentación nocturna en vivo",
-      "Sesión artística y producción musical"
+      "Lina Rivero cantando con guitarra acústica al aire libre en evento de día",
+      "Lina Rivero en show acústico a dúo en bar nocturno con luces cálidas",
+      "Lina Rivero al teclado junto a guitarrista en show acústico íntimo",
+      "Lina Rivero junto a la banda Que Nos Queda en pasaje urbano",
+      "Lina Rivero de noche en Avenida Corrientes con teclado portátil",
+      "Retrato nocturno editorial de Lina Rivero en Buenos Aires",
+      "Lina Rivero cantando en vivo en cumpleaños y celebración privada",
+      "Lina Rivero cantando con guitarra criolla en Moscú Espacio Cultural",
+      "Lina Rivero cantando con guitarra en escenario iluminado",
+      "Lina Rivero cantando y tocando el tambor en show en vivo",
+      "Lina Rivero cantando a dúo con guitarrista en vivo",
+      "Lina Rivero en vivo con percusión y acompañamiento acústico",
+      "Primer plano de Lina Rivero cantando en vivo en El Atelier",
+      "Lina Rivero cantando con guitarra en Avenida Corrientes al atardecer",
+      "Retrato de Lina Rivero con los integrantes de Que Nos Queda",
+      "Lina Rivero en Avenida Corrientes con el Obelisco al atardecer",
+      "Retrato editorial de Lina Rivero con guitarra acústica en estudio",
+      "Lina Rivero en ensayo acústico íntimo junto a guitarrista",
+      "Lina Rivero en producción audiovisual y dirección de arte",
+      "Lina Rivero en escena artística de videoclip oficial"
     ],
     "mediaEmbeds": [
       {
-        "title": "Último Videoclip Oficial",
+        "title": "Videoclip Oficial",
         "subtitle": "Lanzamiento propio · Autora y productora"
       },
       {
@@ -420,6 +445,14 @@
       {
         "title": "Lina Rivero en Spotify",
         "subtitle": "Canciones originales"
+      },
+      {
+        "title": "Que Nos Queda — Figurar",
+        "subtitle": "Videoclip oficial · Canción original"
+      },
+      {
+        "title": "Que Nos Queda — Pupilas Lejanas",
+        "subtitle": "Cover · Los Pericos"
       }
     ],
     "upcomingEvents": [
@@ -465,6 +498,128 @@
         "quote": "Presencia, buen gusto y versatilidad, tanto en piano y voz como en temas con más energía."
       }
     ],
+    "trajectoryPlaces": {
+      "1": {
+        "name": "Olympo Style Bar",
+        "locationLabel": "CABA",
+        "note": "Cenas de Año Nuevo"
+      },
+      "2": {
+        "name": "Club Conjura",
+        "locationLabel": "Nicasio Oroño 2480, CABA",
+        "note": "Ciclos Voidpalooza & Festi Acústico"
+      },
+      "3": {
+        "name": "Niceto Bar",
+        "locationLabel": "Niceto Vega 5507, Palermo, CABA",
+        "note": "Show en vivo"
+      },
+      "4": {
+        "name": "Club Lucille",
+        "locationLabel": "Gorriti 5520, Palermo, CABA",
+        "note": "Con Que Nos Queda"
+      },
+      "5": {
+        "name": "Mala Vida Club",
+        "locationLabel": "Piedras 78, Monserrat, CABA",
+        "note": "Con Que Nos Queda"
+      },
+      "6": {
+        "name": "Mamita Bar",
+        "locationLabel": "Av. Álvarez Thomas 487, Colegiales, CABA",
+        "note": "Show en vivo"
+      },
+      "7": {
+        "name": "Vermú Bar",
+        "locationLabel": "Paraguay 779, Retiro, CABA",
+        "note": "Show en vivo"
+      },
+      "8": {
+        "name": "Grosso Café",
+        "locationLabel": "Malvinas Argentinas 279, Caballito, CABA",
+        "note": "Sesión acústica"
+      },
+      "9": {
+        "name": "Moscú Espacio Cultural",
+        "locationLabel": "Villa Crespo, CABA",
+        "note": "Show en vivo"
+      },
+      "10": {
+        "name": "Santos Bar",
+        "locationLabel": "CABA",
+        "note": "Show solista"
+      },
+      "11": {
+        "name": "The Monkeys",
+        "locationLabel": "CABA",
+        "note": "Show en vivo"
+      },
+      "12": {
+        "name": "El Atelier · Atelier de Arte",
+        "locationLabel": "CABA",
+        "note": "Presentación cultural"
+      },
+      "13": {
+        "name": "Avenida Corrientes",
+        "locationLabel": "San Nicolás, CABA",
+        "note": "Presentaciones callejeras en vivo"
+      },
+      "14": {
+        "name": "Estudios El Trece",
+        "locationLabel": "Constitución, CABA",
+        "note": "Canta Conmigo Ahora"
+      },
+      "15": {
+        "name": "Festival UNTREF",
+        "locationLabel": "Caseros, Buenos Aires",
+        "note": "Festival universitario"
+      },
+      "16": {
+        "name": "Deckers Beer",
+        "locationLabel": "Sarandí, Avellaneda, Buenos Aires",
+        "note": "Con Que Nos Queda"
+      },
+      "17": {
+        "name": "Bok Café",
+        "locationLabel": "Piñero 975, San Miguel, Buenos Aires",
+        "note": "Show en vivo"
+      },
+      "18": {
+        "name": "Estudios Telefe",
+        "locationLabel": "Martínez, Buenos Aires",
+        "note": "La Voz Argentina (Audiciones a ciegas)"
+      },
+      "19": {
+        "name": "Tivoglio",
+        "locationLabel": "Alameda 205 N°99, Villa Gesell, Buenos Aires",
+        "note": "Temporada Costa Atlántica"
+      },
+      "20": {
+        "name": "El Tinglado",
+        "locationLabel": "Calle 302, Villa Gesell, Buenos Aires",
+        "note": "Temporada Costa Atlántica"
+      },
+      "21": {
+        "name": "Midi Minuit",
+        "locationLabel": "Paseo 107 y Av. 2, Villa Gesell, Buenos Aires",
+        "note": "Temporada Costa Atlántica"
+      },
+      "22": {
+        "name": "Planta Baja",
+        "locationLabel": "Av. 4 624, Villa Gesell, Buenos Aires",
+        "note": "Temporada Costa Atlántica"
+      },
+      "23": {
+        "name": "Presentaciones en Entre Ríos",
+        "locationLabel": "Provincia de Entre Ríos, Argentina",
+        "note": "Shows en vivo en la provincia"
+      },
+      "24": {
+        "name": "Presentaciones en Barcelona",
+        "locationLabel": "Barcelona, España",
+        "note": "Música en vivo internacional"
+      }
+    },
     "fallbackGalleryAlt": "Lina Rivero en vivo",
     "fallbackEventType": "Show en vivo"
   }

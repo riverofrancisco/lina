@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getGalleryItems,
   getMediaEmbeds,
@@ -14,10 +15,11 @@ export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
   const dict = getDictionary(DEFAULT_LOCALE);
-  return {
+  return buildPageMetadata({
+    path: "/galeria",
     title: dict.gallery.page.metaTitle,
     description: dict.gallery.page.metaDescription,
-  };
+  });
 }
 
 export default async function GaleriaPage() {
@@ -34,7 +36,7 @@ export default async function GaleriaPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar artistName={profile.artistName} dict={dict.navbar} />
-      <main className="flex-1 py-16 sm:py-20">
+      <main id="main-content" className="flex-1 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">

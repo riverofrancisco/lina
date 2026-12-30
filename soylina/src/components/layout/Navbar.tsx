@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import { SITE_CONFIG } from "@/lib/data/defaults";
@@ -14,6 +15,17 @@ interface NavbarProps {
 
 export function Navbar({ artistName, dict }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const bookingHref = pathname === "/" ? "#contratar" : "/contratar";
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   const navLinks = [
     { label: dict.links.shows, href: "/#servicios" },
@@ -28,7 +40,7 @@ export function Navbar({ artistName, dict }: NavbarProps) {
         <div className="navbar-start">
           <Link
             href="/"
-            className="flex items-center gap-2.5 focus:outline-none"
+            className="flex items-center gap-2.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             aria-label={dict.homeAriaLabel}
           >
             <Image
@@ -65,7 +77,7 @@ export function Navbar({ artistName, dict }: NavbarProps) {
 
         <div className="navbar-end gap-2">
           <Link
-            href="/#contratar"
+            href={bookingHref}
             className="btn btn-primary btn-sm px-4 font-medium"
           >
             {dict.cta}

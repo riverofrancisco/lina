@@ -1,15 +1,34 @@
-import type { TrajectoryPlace } from "@/types/content";
+import { getDictionary, type Dictionary, type Locale } from "@/dictionaries";
+import type {
+  TrajectoryCategory,
+  TrajectoryPlace,
+  TrajectoryRegionKey,
+} from "@/types/content";
+
+type TrajectoryPlaceId = keyof Dictionary["defaults"]["trajectoryPlaces"];
+
+interface TrajectoryPlaceAsset {
+  id: number;
+  dictKey: TrajectoryPlaceId;
+  region: TrajectoryRegionKey;
+  country: string;
+  lat: number;
+  lng: number;
+  category: TrajectoryCategory;
+  showsCount: number;
+  periodLabel: string | null;
+  mapsUrl: string | null;
+}
 
 /**
- * Historial real de lugares donde se presentó Lina Rivero (CABA, PBA, Villa Gesell,
- * Entre Ríos y Barcelona). Listo para migrarse/editarse luego desde `trajectory_places` en Supabase.
+ * Datos geográficos y estructurales de trayectoria (CABA, PBA, Villa Gesell,
+ * Entre Ríos y Barcelona). Todos los textos visibles viven en `src/dictionaries/*.json`.
  */
-export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
+const TRAJECTORY_PLACE_ASSETS: TrajectoryPlaceAsset[] = [
   // --- CABA ---
   {
     id: 1,
-    name: "Olympo Style Bar",
-    locationLabel: "CABA",
+    dictKey: "1",
     region: "caba",
     country: "AR",
     lat: -34.6037,
@@ -17,13 +36,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "evento",
     showsCount: 2,
     periodLabel: "2025 – 2026",
-    note: "Cenas de Año Nuevo",
     mapsUrl: null,
   },
   {
     id: 2,
-    name: "Club Conjura",
-    locationLabel: "Nicasio Oroño 2480, CABA",
+    dictKey: "2",
     region: "caba",
     country: "AR",
     lat: -34.6022,
@@ -31,13 +48,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 3,
     periodLabel: "2024",
-    note: "Ciclos Voidpalooza & Festi Acústico",
     mapsUrl: "https://maps.app.goo.gl/MDraVMxDNegZWz5LA",
   },
   {
     id: 3,
-    name: "Niceto Bar",
-    locationLabel: "Niceto Vega 5507, Palermo, CABA",
+    dictKey: "3",
     region: "caba",
     country: "AR",
     lat: -34.5856,
@@ -45,13 +60,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/3DfFAF2RZYkkv8U79",
   },
   {
     id: 4,
-    name: "Club Lucille",
-    locationLabel: "Gorriti 5520, Palermo, CABA",
+    dictKey: "4",
     region: "caba",
     country: "AR",
     lat: -34.5831,
@@ -59,13 +72,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "banda",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Con Que Nos Queda",
     mapsUrl: "https://maps.app.goo.gl/hCVGhwZAxm72FNA87",
   },
   {
     id: 5,
-    name: "Mala Vida Club",
-    locationLabel: "Piedras 78, Monserrat, CABA",
+    dictKey: "5",
     region: "caba",
     country: "AR",
     lat: -34.6095,
@@ -73,13 +84,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "banda",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Con Que Nos Queda",
     mapsUrl: "https://g.co/kgs/dRBy2HB",
   },
   {
     id: 6,
-    name: "Mamita Bar",
-    locationLabel: "Av. Álvarez Thomas 487, Colegiales, CABA",
+    dictKey: "6",
     region: "caba",
     country: "AR",
     lat: -34.5821,
@@ -87,13 +96,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/j5LTu9CZUsWVjEDw6",
   },
   {
     id: 7,
-    name: "Vermú Bar",
-    locationLabel: "Paraguay 779, Retiro, CABA",
+    dictKey: "7",
     region: "caba",
     country: "AR",
     lat: -34.5973,
@@ -101,13 +108,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/FVmuLV2m16ZDyPqP6",
   },
   {
     id: 8,
-    name: "Grosso Café",
-    locationLabel: "Malvinas Argentinas 279, Caballito, CABA",
+    dictKey: "8",
     region: "caba",
     country: "AR",
     lat: -34.6238,
@@ -115,13 +120,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Sesión acústica",
     mapsUrl: "https://g.co/kgs/UBGjvoC",
   },
   {
     id: 9,
-    name: "Moscú Espacio Cultural",
-    locationLabel: "Villa Crespo, CABA",
+    dictKey: "9",
     region: "caba",
     country: "AR",
     lat: -34.5973,
@@ -129,13 +132,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/gFpda1e5SNspsgFx9",
   },
   {
     id: 10,
-    name: "Santos Bar",
-    locationLabel: "CABA",
+    dictKey: "10",
     region: "caba",
     country: "AR",
     lat: -34.5855,
@@ -143,13 +144,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Show solista",
     mapsUrl: "https://maps.app.goo.gl/NJUTRDzEpYucaFXEA",
   },
   {
     id: 11,
-    name: "The Monkeys",
-    locationLabel: "CABA",
+    dictKey: "11",
     region: "caba",
     country: "AR",
     lat: -34.5882,
@@ -157,13 +156,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/Ggf23CQXggGcVF5g6",
   },
   {
     id: 12,
-    name: "El Atelier · Atelier de Arte",
-    locationLabel: "CABA",
+    dictKey: "12",
     region: "caba",
     country: "AR",
     lat: -34.591,
@@ -171,13 +168,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "evento",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Presentación cultural",
     mapsUrl: "https://maps.app.goo.gl/1QQtqch5PXttAe8WA",
   },
   {
     id: 13,
-    name: "Avenida Corrientes",
-    locationLabel: "San Nicolás, CABA",
+    dictKey: "13",
     region: "caba",
     country: "AR",
     lat: -34.6041,
@@ -185,13 +180,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "calle",
     showsCount: 1,
     periodLabel: null,
-    note: "Presentaciones callejeras en vivo",
     mapsUrl: null,
   },
   {
     id: 14,
-    name: "Estudios El Trece",
-    locationLabel: "Constitución, CABA",
+    dictKey: "14",
     region: "caba",
     country: "AR",
     lat: -34.6227,
@@ -199,15 +192,13 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "tv",
     showsCount: 1,
     periodLabel: null,
-    note: "Canta Conmigo Ahora",
     mapsUrl: null,
   },
 
   // --- Provincia de Buenos Aires (GBA + Costa Atlántica) ---
   {
     id: 15,
-    name: "Festival UNTREF",
-    locationLabel: "Caseros, Buenos Aires",
+    dictKey: "15",
     region: "buenos-aires",
     country: "AR",
     lat: -34.6054,
@@ -215,13 +206,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "festival",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Festival universitario",
     mapsUrl: "https://maps.app.goo.gl/D1cnW5fRD7s6PatG7",
   },
   {
     id: 16,
-    name: "Deckers Beer",
-    locationLabel: "Sarandí, Avellaneda, Buenos Aires",
+    dictKey: "16",
     region: "buenos-aires",
     country: "AR",
     lat: -34.6828,
@@ -229,13 +218,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "banda",
     showsCount: 1,
     periodLabel: "2024",
-    note: "Con Que Nos Queda",
     mapsUrl: "https://maps.app.goo.gl/Nrsws1q4F2sUZe769",
   },
   {
     id: 17,
-    name: "Bok Café",
-    locationLabel: "Piñero 975, San Miguel, Buenos Aires",
+    dictKey: "17",
     region: "buenos-aires",
     country: "AR",
     lat: -34.5426,
@@ -243,13 +230,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2025",
-    note: "Show en vivo",
     mapsUrl: "https://maps.app.goo.gl/WHiNj4WsYrHqBMRF9",
   },
   {
     id: 18,
-    name: "Estudios Telefe",
-    locationLabel: "Martínez, Buenos Aires",
+    dictKey: "18",
     region: "buenos-aires",
     country: "AR",
     lat: -34.4924,
@@ -257,13 +242,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "tv",
     showsCount: 1,
     periodLabel: null,
-    note: "La Voz Argentina (Audiciones a ciegas)",
     mapsUrl: null,
   },
   {
     id: 19,
-    name: "Tivoglio",
-    locationLabel: "Alameda 205 N°99, Villa Gesell, Buenos Aires",
+    dictKey: "19",
     region: "buenos-aires",
     country: "AR",
     lat: -37.2512,
@@ -271,13 +254,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2026",
-    note: "Temporada Costa Atlántica",
     mapsUrl: "https://maps.app.goo.gl/mLdELekFGi7dEVft6?g_st=aw",
   },
   {
     id: 20,
-    name: "El Tinglado",
-    locationLabel: "Calle 302, Villa Gesell, Buenos Aires",
+    dictKey: "20",
     region: "buenos-aires",
     country: "AR",
     lat: -37.2419,
@@ -285,13 +266,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2026",
-    note: "Temporada Costa Atlántica",
     mapsUrl: "https://maps.app.goo.gl/EMyiA4hC4WxxXKA16?g_st=aw",
   },
   {
     id: 21,
-    name: "Midi Minuit",
-    locationLabel: "Paseo 107 y Av. 2, Villa Gesell, Buenos Aires",
+    dictKey: "21",
     region: "buenos-aires",
     country: "AR",
     lat: -37.2624,
@@ -299,13 +278,11 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2026",
-    note: "Temporada Costa Atlántica",
     mapsUrl: "https://maps.app.goo.gl/QjqX2bcK48Avg9eT6",
   },
   {
     id: 22,
-    name: "Planta Baja",
-    locationLabel: "Av. 4 624, Villa Gesell, Buenos Aires",
+    dictKey: "22",
     region: "buenos-aires",
     country: "AR",
     lat: -37.258,
@@ -313,15 +290,13 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "bar",
     showsCount: 1,
     periodLabel: "2026",
-    note: "Temporada Costa Atlántica",
     mapsUrl: "https://maps.app.goo.gl/i7eYWArQvU4LWEEF6",
   },
 
   // --- Entre Ríos ---
   {
     id: 23,
-    name: "Presentaciones en Entre Ríos",
-    locationLabel: "Provincia de Entre Ríos, Argentina",
+    dictKey: "23",
     region: "entre-rios",
     country: "AR",
     lat: -32.0589,
@@ -329,15 +304,13 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "evento",
     showsCount: 1,
     periodLabel: null,
-    note: "Shows en vivo en la provincia",
     mapsUrl: null,
   },
 
   // --- Barcelona, España ---
   {
     id: 24,
-    name: "Presentaciones en Barcelona",
-    locationLabel: "Barcelona, España",
+    dictKey: "24",
     region: "barcelona",
     country: "ES",
     lat: 41.3851,
@@ -345,7 +318,33 @@ export const DEFAULT_TRAJECTORY_PLACES: TrajectoryPlace[] = [
     category: "calle",
     showsCount: 1,
     periodLabel: null,
-    note: "Música en vivo internacional",
     mapsUrl: null,
   },
 ];
+
+export function getDefaultTrajectoryPlaces(
+  dictOrLocale?: Dictionary | Locale
+): TrajectoryPlace[] {
+  const dict =
+    typeof dictOrLocale === "object"
+      ? dictOrLocale
+      : getDictionary(dictOrLocale);
+
+  return TRAJECTORY_PLACE_ASSETS.map((asset) => {
+    const copy = dict.defaults.trajectoryPlaces[asset.dictKey];
+    return {
+      id: asset.id,
+      name: copy.name,
+      locationLabel: copy.locationLabel,
+      region: asset.region,
+      country: asset.country,
+      lat: asset.lat,
+      lng: asset.lng,
+      category: asset.category,
+      showsCount: asset.showsCount,
+      periodLabel: asset.periodLabel,
+      note: copy.note,
+      mapsUrl: asset.mapsUrl,
+    };
+  });
+}

@@ -9,7 +9,13 @@ const DynamicTrajectoryMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[420px] w-full animate-pulse rounded-2xl border border-base-content/10 bg-base-200/60 sm:h-[480px]" />
+      <div className="space-y-6" aria-busy="true">
+        <div className="h-9 w-full animate-pulse rounded-lg bg-base-200/60" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="h-[420px] w-full animate-pulse rounded-2xl border border-base-content/10 bg-base-200/60 sm:h-[480px] lg:col-span-8" />
+          <div className="h-[420px] w-full animate-pulse rounded-2xl border border-base-content/10 bg-base-200/50 sm:h-[480px] lg:col-span-4" />
+        </div>
+      </div>
     ),
   }
 );
@@ -36,6 +42,10 @@ export function TrajectoryMapSection({
           {dict.subtitle}
         </p>
       </div>
+
+      <span className="sr-only" role="status">
+        {dict.loading}
+      </span>
 
       <DynamicTrajectoryMap places={places} dict={dict} />
     </section>

@@ -18,6 +18,12 @@ interface YouTubeVideoCardProps {
   autoPlayMuted?: boolean;
 }
 
+const THUMBNAIL_VARIANTS = [
+  "maxresdefault.jpg",
+  "sddefault.jpg",
+  "hqdefault.jpg",
+] as const;
+
 export function YouTubeVideoCard({
   item,
   playPrefix,
@@ -25,8 +31,15 @@ export function YouTubeVideoCard({
 }: YouTubeVideoCardProps) {
   const [playing, setPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [thumbIndex, setThumbIndex] = useState(0);
   const cardRef = useRef<HTMLElement | null>(null);
   const videoId = extractYouTubeId(item.url);
+
+  const fallbackThumbnail = () => {
+    setThumbIndex((prev) =>
+      prev < THUMBNAIL_VARIANTS.length - 1 ? prev + 1 : prev
+    );
+  };
 
   useEffect(() => {
     if (!autoPlayMuted || !cardRef.current) return;
@@ -68,14 +81,21 @@ export function YouTubeVideoCard({
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="group relative flex h-full w-full cursor-pointer items-center justify-center focus:outline-none"
+            className="group relative flex h-full w-full cursor-pointer items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/80"
             aria-label={`${playPrefix} ${item.title}`}
           >
             <Image
-              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              key={THUMBNAIL_VARIANTS[thumbIndex]}
+              src={`https://i.ytimg.com/vi/${videoId}/${THUMBNAIL_VARIANTS[thumbIndex]}`}
               alt={item.title}
               fill
               unoptimized
+              onError={fallbackThumbnail}
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth <= 120) {
+                  fallbackThumbnail();
+                }
+              }}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />

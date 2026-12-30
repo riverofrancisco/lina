@@ -23,6 +23,7 @@ export const SITE_CONFIG = {
   developerName: "FREDI",
   developerUrl: "https://frivero.com.ar/",
   heroImage: "/pictures/carousel/carousel_1.webp",
+  ogImage: "/pictures/og-lina.jpg",
   heroVideo: "/videos/homeToma1.mp4",
   heroVideoPoster: "/videos/homeToma1_poster.webp",
   aboutImage: "/pictures/Toma1.webp",
@@ -38,6 +39,7 @@ export const SITE_CONFIG = {
     instagram: "https://www.instagram.com/_linarivero/",
     instagramDm: "https://ig.me/m/_linarivero",
     youtube: "https://www.youtube.com/@_linarivero",
+    youtubeBand: "https://www.youtube.com/@quenosqueda",
     tiktok: "https://www.tiktok.com/@_linarivero",
     spotifySolo: "https://open.spotify.com/artist/3binED05LZgUfuz7ODLCMX",
     spotifyBand: "https://open.spotify.com/search/Que%20Nos%20Queda",
@@ -46,9 +48,9 @@ export const SITE_CONFIG = {
 } as const;
 
 const SERVICE_IMAGES = [
-  "/pictures/casamientos/casamiento-acustico-1.webp",
-  "/pictures/carousel/carousel_1b.webp",
-  "/pictures/qnq.webp",
+  "/pictures/galeria/evento-aire-libre.webp",
+  "/pictures/galeria/en-vivo-duo-acustico.webp",
+  "/pictures/galeria/en-vivo-piano-intimo.webp",
 ];
 
 const GALLERY_ASSETS: {
@@ -56,20 +58,26 @@ const GALLERY_ASSETS: {
   category: GalleryCategory;
   onHome: boolean;
 }[] = [
-  { src: "/pictures/casamientos/casamiento-acustico-1.webp", category: "eventos", onHome: true },
-  { src: "/pictures/casamientos/casamiento-ceremonia.webp", category: "eventos", onHome: true },
-  { src: "/pictures/carousel/carousel_1.webp", category: "en-vivo", onHome: true },
-  { src: "/pictures/carousel/holaguido.webp", category: "tv", onHome: true },
-  { src: "/pictures/qnq.webp", category: "banda", onHome: true },
-  { src: "/pictures/carousel/corrientes.webp", category: "calle", onHome: true },
-  { src: "/pictures/casamientos/casamiento-acustico-2.webp", category: "eventos", onHome: false },
-  { src: "/pictures/casamientos/casamiento-retrato.webp", category: "eventos", onHome: false },
-  { src: "/pictures/casamientos/casamiento-escenario-1.webp", category: "eventos", onHome: false },
-  { src: "/pictures/casamientos/casamiento-escenario-2.webp", category: "eventos", onHome: false },
-  { src: "/pictures/carousel/toma1.webp", category: "eventos", onHome: false },
-  { src: "/pictures/carousel/guitarra.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/carousel/carousel_5.webp", category: "eventos", onHome: false },
-  { src: "/pictures/carousel/lacabeza.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/evento-aire-libre.webp", category: "eventos", onHome: true },
+  { src: "/pictures/galeria/en-vivo-duo-acustico.webp", category: "en-vivo", onHome: true },
+  { src: "/pictures/galeria/en-vivo-piano-duo.webp", category: "en-vivo", onHome: true },
+  { src: "/pictures/galeria/banda-qnq-pasaje.webp", category: "banda", onHome: true },
+  { src: "/pictures/galeria/calle-corrientes-teclado.webp", category: "calle", onHome: true },
+  { src: "/pictures/galeria/retrato-nocturno.webp", category: "retratos", onHome: true },
+  { src: "/pictures/galeria/evento-cumpleanos.webp", category: "eventos", onHome: false },
+  { src: "/pictures/galeria/en-vivo-moscu.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-escenario-luces.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-piano-intimo.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-duo-cantando.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-percusion.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-perfil-atelier.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/en-vivo-exterior-guitarra.webp", category: "calle", onHome: false },
+  { src: "/pictures/galeria/banda-qnq-retrato.webp", category: "banda", onHome: false },
+  { src: "/pictures/galeria/calle-corrientes-obelisco-atardecer.webp", category: "calle", onHome: false },
+  { src: "/pictures/galeria/retrato-guitarra-estudio.webp", category: "retratos", onHome: false },
+  { src: "/pictures/galeria/retrato-ensayo-acustico.webp", category: "retratos", onHome: false },
+  { src: "/pictures/galeria/retrato-videoclip-te-1.webp", category: "retratos", onHome: false },
+  { src: "/pictures/galeria/retrato-videoclip-te-2.webp", category: "retratos", onHome: false },
 ];
 
 const MEDIA_ASSETS: {
@@ -91,6 +99,16 @@ const MEDIA_ASSETS: {
     platform: "spotify",
     url: SITE_CONFIG.spotifyEmbedUrl,
     category: "solista",
+  },
+  {
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=xMhXdmYQ64U",
+    category: "banda",
+  },
+  {
+    platform: "youtube",
+    url: "https://www.youtube.com/watch?v=759-1RIFkLs",
+    category: "banda",
   },
 ];
 

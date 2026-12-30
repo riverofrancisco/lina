@@ -1,7 +1,6 @@
 "use server";
 
 import { z } from "zod";
-import { Resend } from "resend";
 import {
   DEFAULT_LOCALE,
   getDictionary,
@@ -9,7 +8,7 @@ import {
   type Dictionary,
 } from "@/dictionaries";
 import { createSupabasePublicClient } from "@/lib/supabase/server";
-import { SITE_CONFIG } from "@/lib/data/defaults";
+import { getSiteProfile } from "@/lib/data/queries";
 
 export interface BookingActionState {
   status: "idle" | "success" | "error";
@@ -29,13 +28,42 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+function sanitizeHeaderText(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function getFormString(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value : "";
+}
+
+function isValidIsoDate(value: string): boolean {
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
 function buildSchema(v: Dictionary["booking"]["validation"]) {
   return z.object({
     clientName: z.string().trim().min(2, v.nameMin).max(120),
     clientEmail: z.string().trim().email(v.emailInvalid).max(160),
     clientPhone: z.string().trim().min(6, v.phoneMin).max(40),
     eventType: z.string().trim().min(2, v.eventTypeMin).max(80),
-    eventDate: z.string().trim().max(30).optional().default(""),
+    eventDate: z
+      .string()
+      .trim()
+      .max(30)
+      .refine((val) => val === "" || isValidIsoDate(val), v.dateInvalid)
+      .optional()
+      .default(""),
     location: z.string().trim().min(2, v.locationMin).max(160),
     showFormat: z.string().trim().min(2, v.showFormatMin).max(120),
     message: z.string().trim().min(10, v.messageMin).max(2000),
@@ -74,21 +102,21 @@ export async function submitBookingInquiry(
   _prevState: BookingActionState,
   formData: FormData
 ): Promise<BookingActionState> {
-  const rawLocale = String(formData.get("locale") ?? DEFAULT_LOCALE);
+  const rawLocale = getFormString(formData, "locale") || DEFAULT_LOCALE;
   const locale = isSupportedLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const dict = getDictionary(locale);
   const v = dict.booking.validation;
 
   const raw = {
-    clientName: String(formData.get("clientName") ?? ""),
-    clientEmail: String(formData.get("clientEmail") ?? ""),
-    clientPhone: String(formData.get("clientPhone") ?? ""),
-    eventType: String(formData.get("eventType") ?? ""),
-    eventDate: String(formData.get("eventDate") ?? ""),
-    location: String(formData.get("location") ?? ""),
-    showFormat: String(formData.get("showFormat") ?? ""),
-    message: String(formData.get("message") ?? ""),
-    website: String(formData.get("website") ?? ""),
+    clientName: getFormString(formData, "clientName"),
+    clientEmail: getFormString(formData, "clientEmail"),
+    clientPhone: getFormString(formData, "clientPhone"),
+    eventType: getFormString(formData, "eventType"),
+    eventDate: getFormString(formData, "eventDate"),
+    location: getFormString(formData, "location"),
+    showFormat: getFormString(formData, "showFormat"),
+    message: getFormString(formData, "message"),
+    website: getFormString(formData, "website"),
   };
 
   if (raw.website.trim().length > 0) {
@@ -108,8 +136,9 @@ export async function submitBookingInquiry(
   }
 
   const data = parsed.data;
+  const profile = await getSiteProfile(locale);
   const whatsappUrl = buildWhatsAppSummaryUrl(
-    SITE_CONFIG.whatsappNumber,
+    profile.whatsappNumber,
     dict.booking.whatsappSummary,
     data
   );
@@ -144,19 +173,27 @@ export async function submitBookingInquiry(
   const resendApiKey = process.env.RESEND_API_KEY;
   if (resendApiKey) {
     try {
-      const resend = new Resend(resendApiKey);
       const fromEmail =
         process.env.BOOKING_FROM_EMAIL ||
-        `${dict.defaults.profile.artistName} <onboarding@resend.dev>`;
-      const toEmail = process.env.BOOKING_TO_EMAIL || SITE_CONFIG.email;
+        `${sanitizeHeaderText(profile.artistName)} <onboarding@resend.dev>`;
+      const toEmail = process.env.BOOKING_TO_EMAIL || profile.email;
       const tpl = dict.booking.emailTemplate;
 
-      const { error } = await resend.emails.send({
-        from: fromEmail,
-        to: [toEmail],
-        replyTo: data.clientEmail,
-        subject: `${tpl.subjectPrefix} ${data.eventType} — ${data.clientName}`,
-        html: `
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: data.clientEmail,
+          subject: sanitizeHeaderText(
+            `${tpl.subjectPrefix} ${data.eventType} — ${data.clientName}`
+          ),
+          html: `
           <div style="font-family: system-ui, -apple-system, sans-serif; max-width: 600px; color: #1c1917;">
             <h2 style="color: #8C2332; margin-bottom: 4px;">${escapeHtml(tpl.heading)}</h2>
             <p style="color: #57534e; margin-top: 0;">${escapeHtml(tpl.subheading)}</p>
@@ -175,12 +212,14 @@ export async function submitBookingInquiry(
             </div>
           </div>
         `,
+        }),
       });
 
-      if (!error) {
+      if (response.ok) {
         emailSent = true;
       } else {
-        console.error("Resend email error:", error.message);
+        const errorText = await response.text().catch(() => "");
+        console.error("Resend email error:", response.status, errorText);
       }
     } catch (err) {
       console.error("Resend exception:", err);

@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getEvents,
   getGalleryItems,
@@ -23,6 +25,16 @@ import { BookingSection } from "@/components/booking/BookingSection";
 
 export const revalidate = 300;
 
+export function generateMetadata(): Metadata {
+  const dict = getDictionary(DEFAULT_LOCALE);
+  return buildPageMetadata({
+    path: "/",
+    description: dict.meta.description,
+    ogTitle: dict.meta.ogTitle,
+    ogDescription: dict.meta.ogDescription,
+  });
+}
+
 export default async function HomePage() {
   const locale = DEFAULT_LOCALE;
   const dict = getDictionary(locale);
@@ -40,13 +52,17 @@ export default async function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar artistName={profile.artistName} dict={dict.navbar} />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection profile={profile} dict={dict.hero} />
         <CredentialsStrip
           spotifyUrl={profile.socialLinks.spotifySolo}
           dict={dict.credentials}
         />
-        <ServicesSection services={services} dict={dict.services} />
+        <ServicesSection
+          services={services}
+          dict={dict.services}
+          bookingFormDict={dict.booking.form}
+        />
         <MusicShowcaseSection
           profile={profile}
           mediaEmbeds={mediaEmbeds}
@@ -87,7 +103,10 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <TestimonialsSection testimonials={testimonials} />
+        <TestimonialsSection
+          testimonials={testimonials}
+          ariaLabel={dict.testimonials.sectionAriaLabel}
+        />
         <BookingSection
           profile={profile}
           dict={dict.booking}

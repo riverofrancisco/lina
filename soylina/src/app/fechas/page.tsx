@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import { DEFAULT_LOCALE, getDictionary } from "@/dictionaries";
+import { buildPageMetadata } from "@/lib/seo";
+import { SITE_CONFIG } from "@/lib/data/defaults";
+import { isSafeHttpUrl, serializeJsonLd } from "@/lib/url";
 import {
   getEvents,
   getSiteProfile,
@@ -17,10 +20,11 @@ export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
   const dict = getDictionary(DEFAULT_LOCALE);
-  return {
+  return buildPageMetadata({
+    path: "/fechas",
     title: dict.events.page.metaTitle,
     description: dict.events.page.metaDescription,
-  };
+  });
 }
 
 export default async function FechasPage() {
@@ -31,13 +35,57 @@ export default async function FechasPage() {
   const [profile, { upcoming, past }, trajectoryPlaces] = await Promise.all([
     getSiteProfile(locale),
     getEvents(locale),
-    getTrajectoryPlaces(),
+    getTrajectoryPlaces(locale),
   ]);
+
+  const eventsJsonLd =
+    upcoming.length > 0
+      ? upcoming.map((ev) => ({
+          "@context": "https://schema.org",
+          "@type": "MusicEvent",
+          name: ev.title,
+          startDate: ev.date,
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          eventStatus: "https://schema.org/EventScheduled",
+          location: {
+            "@type": "Place",
+            name: ev.locationName,
+            address: {
+              "@type": "PostalAddress",
+              addressCountry: ev.country || "AR",
+            },
+          },
+          image: ev.picture
+            ? ev.picture.startsWith("http")
+              ? ev.picture
+              : `${SITE_CONFIG.siteUrl}${ev.picture}`
+            : `${SITE_CONFIG.siteUrl}${SITE_CONFIG.ogImage}`,
+          performer: {
+            "@type": "Person",
+            name: profile.artistName,
+            url: SITE_CONFIG.siteUrl,
+          },
+          ...(isSafeHttpUrl(ev.tickets)
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  url: ev.tickets,
+                },
+              }
+            : {}),
+        }))
+      : null;
 
   return (
     <div className="flex min-h-screen flex-col">
+      {eventsJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(eventsJsonLd) }}
+        />
+      )}
       <Navbar artistName={profile.artistName} dict={dict.navbar} />
-      <main className="flex-1 py-16 sm:py-20">
+      <main id="main-content" className="flex-1 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
