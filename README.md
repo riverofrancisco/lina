@@ -1,20 +1,19 @@
-# Lina — Portfolio Website (3 Releases)
+# my-app — First release (Create React App)
 
-This repository contains three releases of the professional portfolio website for a singer. Each release is kept in its own folder so you can inspect, run, and compare the different versions.
+This is the first release of the portfolio site, built with Create React App.
 
-Releases:
+## Quick info
 
-- `my-app` — First release (initial version of the portfolio)
-- `v2` — Second release (updated version)
-- `soylina` — Third release and the current version (active release)
+- Framework: Create React App (React)
+- Local dev: `npm start` (opens at http://localhost:3000)
+- Build: `npm run build` (output to `build/`)
 
-Notes:
+## Deployed URL
 
-- Each project folder may contain its own README and build/run instructions. Check the relevant folder for details.
-- To run a specific version locally, open a terminal in that folder and follow the instructions in that folder's README (typically: install dependencies and start the dev server).
+- https://linarivero-v1.vercel.app/
 
-If you need help running any specific release, tell me which one and I can provide exact steps.
+## Notes
 
----
+- Standard CRA scripts are available in `package.json` (start, build, test, eject).
+- To run locally: `npm install` then `npm start`.
 
-Repository maintained for showcasing the evolution of the singer's portfolio site across three releases.
