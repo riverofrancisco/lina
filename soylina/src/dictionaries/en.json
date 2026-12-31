@@ -398,6 +398,9 @@
     "homeCta": "Back to home",
     "bookingCta": "Book Show"
   },
+  "loading": {
+    "pageAria": "Loading content..."
+  },
   "defaults": {
     "profile": {
       "artistName": "Lina Rivero",

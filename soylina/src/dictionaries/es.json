@@ -399,6 +399,9 @@
     "homeCta": "Volver al inicio",
     "bookingCta": "Contratar Show"
   },
+  "loading": {
+    "pageAria": "Cargando contenido..."
+  },
   "defaults": {
     "profile": {
       "artistName": "Lina Rivero",
