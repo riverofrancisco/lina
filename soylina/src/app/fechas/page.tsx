@@ -129,27 +129,41 @@ export default async function FechasPage() {
                 </div>
               )}
 
-              <div className="flex flex-col items-start justify-between gap-3 border-t border-base-content/10 pt-5 text-sm sm:flex-row sm:items-center">
-                <p className="text-base-content/65">
-                  {dict.events.availabilityInline}
-                </p>
-                <Link
-                  href="/contratar"
-                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
-                >
-                  {dict.events.availabilityCta}
-                  <IconArrowRight size={15} />
-                </Link>
+              <div className="space-y-4 border-t border-base-content/10 pt-5">
+                <div className="rounded-xl border border-secondary/20 bg-base-200/50 px-4 py-3.5 text-sm">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-secondary">
+                    {dict.events.summerSeason.eyebrow}
+                  </p>
+                  <p className="mt-1 text-base-content/80">
+                    {dict.events.summerSeason.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-start justify-between gap-3 text-sm sm:flex-row sm:items-center">
+                  <p className="text-base-content/65">
+                    {dict.events.availabilityInline}
+                  </p>
+                  <Link
+                    href="/contratar"
+                    className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
+                  >
+                    {dict.events.availabilityCta}
+                    <IconArrowRight size={15} />
+                  </Link>
+                </div>
               </div>
             </section>
           ) : (
             <section className="flex flex-col items-start justify-between gap-6 border-y border-base-content/10 py-8 md:flex-row md:items-center">
-              <div className="max-w-xl space-y-1.5">
+              <div className="max-w-2xl space-y-2">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
-                  {pageCopy.emptyEyebrow}
+                  {dict.events.summerSeason.eyebrow}
                 </p>
                 <p className="font-display text-2xl font-medium text-base-content">
-                  {pageCopy.emptyTitle}
+                  {dict.events.summerSeason.title}
+                </p>
+                <p className="text-sm leading-relaxed text-base-content/75">
+                  {dict.events.summerSeason.description}
                 </p>
               </div>
               <Link href="/contratar" className="btn btn-primary px-6">

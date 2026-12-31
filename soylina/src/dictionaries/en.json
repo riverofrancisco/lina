@@ -98,36 +98,52 @@
     "youtubeChannelCta": "View full YouTube channel",
     "spotifyEyebrow": "Spotify",
     "spotifyIframeTitle": "Lina Rivero on Spotify",
-    "spotifyHeading": "Original songs",
-    "spotifyDescription": "Songwriter and producer of her own catalog, available on Spotify alongside her latest releases.",
+    "spotifyHeading": "Listen to Lina",
+    "spotifyQuote": "Music has been my instrument since I arrived in this world, and I believe it will remain so even after I leave it.",
+    "spotifyDescription": "On Spotify you can find everything from live show recordings to her latest releases.",
     "spotifyCta": "Listen on Spotify",
     "bandEyebrow": "Band",
     "bandImageAlt": "Que Nos Queda band",
     "bandHeading": "Que Nos Queda",
-    "bandDescription": "Pianist and vocalist of the band, with original singles and music videos. Also available as a full band for events and stages.",
+    "bandDescription": "Argentine rock band formed in 2005 with more than 5 albums released to date. Lina joined in 2019 as keyboardist and today performs as both vocalist and guitarist depending on the song. In 2027 they will release their new EP titled \"Buscando\".",
     "bandSpotifyCta": "Listen on Spotify",
     "bandVideosCta": "Watch music videos"
   },
   "about": {
     "eyebrow": "About Lina",
-    "title": "Voice, piano, and an authentic path across live stages and television",
-    "imageAlt": "Lina Rivero with acoustic guitar",
+    "title": "I make music for myself and for you",
+    "imageAlt": "Lina Rivero with acoustic guitar on Corrientes Avenue with the Obelisk at dusk",
     "downloadEpk": "Download Press Kit (EPK)",
     "requestEpk": "Request Press Kit / Tech Rider",
     "requestEpkFormatParam": "Press Kit / Production",
     "tvHeading": "Television & milestones",
+    "teachingHeading": "Teaching & theater",
+    "trajectoryPrevAria": "Previous trajectory highlights",
+    "trajectoryNextAria": "More trajectory highlights",
     "tvItems": {
       "cantaConmigo": {
         "title": "Canta Conmigo Ahora",
         "channel": "El Trece",
-        "description": "Live televised performance showcasing her vocal range and stage presence.",
+        "description": "Argentine singing competition produced by LaFlia and broadcast on El Trece, featuring a panel of 100 music experts who review and vote on each performance.",
         "cta": "Watch performance"
       },
       "laVoz": {
         "title": "La Voz Argentina",
         "channel": "Telefe",
-        "description": "Participation in Telefe's music competition, reaching the blind auditions stage.",
+        "description": "Singing talent show broadcast on Telefe. Out of more than 20,000 applicants who auditioned, Lina was among the 200 selected to perform on the televised blind auditions stage.",
         "cta": "Watch clip"
+      }
+    },
+    "teachingItems": {
+      "musicTeacher": {
+        "title": "Music Teacher",
+        "period": "Since 2018",
+        "description": "Teaches students of all ages in vocal, instrument, and ensemble lessons, helping each student understand music and guiding their personal creative process."
+      },
+      "musicalTheater": {
+        "title": "Musical Theater & Staging",
+        "period": "Since 2022",
+        "description": "Works as a Musical Theater teacher for children and teens, creating original stage plays from scratch and producing their live theater performances."
       }
     }
   },
@@ -140,6 +156,11 @@
     "availabilityInline": "Planning a wedding or private event? Open booking for private dates.",
     "availabilityCta": "Check availability",
     "trajectoryLink": "View highlights",
+    "summerSeason": {
+      "eyebrow": "Summer season · Argentine Coast",
+      "title": "Live shows across bars and restaurants on the Argentine Coast.",
+      "description": "Throughout the entire summer season, Lina will be performing at bars and restaurants along the Argentine Atlantic Coast, with open availability for dates and private events."
+    },
     "countdownLabel": "Next show",
     "countdownUnits": {
       "days": "Days",
@@ -377,14 +398,17 @@
     "homeCta": "Back to home",
     "bookingCta": "Book Show"
   },
+  "loading": {
+    "pageAria": "Loading content..."
+  },
   "defaults": {
     "profile": {
       "artistName": "Lina Rivero",
       "tagline": "Music artist",
       "bioShort": "Music artist, songwriter, and producer based in Buenos Aires. Live shows for weddings, restaurants, and private events.",
       "bioFull": [
-        "Music artist, songwriter, and producer based in Buenos Aires. With experience on national television as well as weddings, fine dining venues, New Year's Eve dinners, and corporate events, she tailors every set to the atmosphere of each gathering.",
-        "Alongside private events and live performances on Corrientes Avenue, she releases original songs on Spotify and performs as pianist and vocalist for the band Que Nos Queda."
+        "Argentine music artist born in Buenos Aires. At 27, Lina dedicates her life to creating: writing her own songs and custom musical arrangements for events, teaching music, and writing stage plays are just some of the pursuits that keep her mind constantly generating new ideas.",
+        "Surrounded by a team that helps bring her creative vision to life, Lina grows every year to share her ideas and music with her audience."
       ]
     },
     "services": [
@@ -411,26 +435,18 @@
       }
     ],
     "galleryAlts": [
-      "Lina Rivero singing with acoustic guitar at a daytime outdoor event",
-      "Lina Rivero performing an acoustic duo show under warm string lights",
-      "Lina Rivero on keyboard with guitarist at an intimate acoustic show",
-      "Lina Rivero with the band Que Nos Queda in an urban alley",
-      "Lina Rivero at night on Corrientes Avenue carrying a portable keyboard",
-      "Editorial night portrait of Lina Rivero in Buenos Aires",
-      "Lina Rivero singing live at a private birthday celebration",
       "Lina Rivero singing with classical guitar at Moscú Espacio Cultural",
-      "Lina Rivero performing with guitar on an illuminated stage",
-      "Lina Rivero singing and playing drum at a live show",
-      "Lina Rivero singing with acoustic guitarist on stage",
-      "Lina Rivero performing live with percussion and acoustic accompaniment",
-      "Close-up of Lina Rivero singing live at El Atelier",
-      "Lina Rivero singing with guitar on Corrientes Avenue at dusk",
-      "Portrait of Lina Rivero with her bandmates from Que Nos Queda",
-      "Lina Rivero on Corrientes Avenue with the Obelisk at dusk",
+      "Lina Rivero performing an acoustic duo show under warm string lights",
       "Editorial studio portrait of Lina Rivero holding an acoustic guitar",
-      "Lina Rivero in an intimate acoustic rehearsal with guitarist",
+      "Lina Rivero performing with guitar on an illuminated stage",
+      "Lina Rivero at night on Corrientes Avenue carrying a portable keyboard",
+      "Lina Rivero with the band Que Nos Queda in an urban alley",
+      "Lina Rivero singing with guitar on Corrientes Avenue at dusk",
+      "Editorial night portrait of Lina Rivero in Buenos Aires",
       "Lina Rivero in an artistic music video set",
-      "Lina Rivero performing in an official music video scene"
+      "Lina Rivero singing and playing bombo drum at a live show",
+      "Portrait of Lina Rivero with her bandmates from Que Nos Queda",
+      "Lina Rivero singing live at a private birthday celebration"
     ],
     "mediaEmbeds": [
       {
@@ -609,14 +625,19 @@
         "note": "Atlantic Coast summer season"
       },
       "23": {
-        "name": "Performances in Entre Ríos",
-        "locationLabel": "Entre Ríos Province, Argentina",
-        "note": "Live shows across the province"
+        "name": "Concordia Pedestrian Mall",
+        "locationLabel": "Entre Ríos 601, Concordia, Entre Ríos",
+        "note": "Live street performance on the pedestrian mall"
       },
       "24": {
-        "name": "Performances in Barcelona",
-        "locationLabel": "Barcelona, Spain",
-        "note": "International live music"
+        "name": "New Fizz",
+        "locationLabel": "Carrer de Balmes 83, Eixample, Barcelona",
+        "note": "Live show in Barcelona"
+      },
+      "25": {
+        "name": "Rambla del Poblenou",
+        "locationLabel": "Sant Martí, Barcelona, Spain",
+        "note": "Live street music in Barcelona"
       }
     },
     "fallbackGalleryAlt": "Lina Rivero performing live",

@@ -137,6 +137,9 @@ export function MusicShowcaseSection({
                   <h3 className="font-display text-2xl font-medium text-base-content">
                     {dict.spotifyHeading}
                   </h3>
+                  <blockquote className="border-l-2 border-secondary/50 pl-3 font-display text-sm italic leading-relaxed text-accent/90">
+                    “{dict.spotifyQuote}”
+                  </blockquote>
                   <p className="text-sm leading-relaxed text-base-content/70">
                     {dict.spotifyDescription}
                   </p>

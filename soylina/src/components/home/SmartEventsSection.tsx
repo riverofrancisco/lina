@@ -75,36 +75,50 @@ export function SmartEventsSection({
               </div>
             )}
 
-            {/* Invitación discreta para contrataciones privadas + acceso al mapa de trayectoria */}
-            <div className="flex flex-col items-start justify-between gap-3 border-t border-base-content/10 pt-5 text-sm sm:flex-row sm:items-center">
-              <p className="text-base-content/65">{dict.availabilityInline}</p>
-              <div className="flex flex-wrap items-center gap-5">
-                <Link
-                  href="/fechas#mapa"
-                  className="inline-flex shrink-0 items-center gap-1.5 text-base-content/70 transition-colors hover:text-accent"
-                >
-                  {dict.mapLink}
-                  <IconArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/#contratar"
-                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
-                >
-                  {dict.availabilityCta}
-                  <IconArrowRight size={15} />
-                </Link>
+            {/* Nota editorial de temporada de verano + invitación a contrataciones */}
+            <div className="space-y-4 border-t border-base-content/10 pt-5">
+              <div className="rounded-xl border border-secondary/20 bg-base-100/50 px-4 py-3.5 text-sm">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-secondary">
+                  {dict.summerSeason.eyebrow}
+                </p>
+                <p className="mt-1 text-base-content/80">
+                  {dict.summerSeason.description}
+                </p>
+              </div>
+
+              <div className="flex flex-col items-start justify-between gap-3 text-sm sm:flex-row sm:items-center">
+                <p className="text-base-content/65">{dict.availabilityInline}</p>
+                <div className="flex flex-wrap items-center gap-5">
+                  <Link
+                    href="/fechas#mapa"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-base-content/70 transition-colors hover:text-accent"
+                  >
+                    {dict.mapLink}
+                    <IconArrowRight size={15} />
+                  </Link>
+                  <Link
+                    href="/#contratar"
+                    className="inline-flex shrink-0 items-center gap-1.5 font-medium text-accent transition-colors hover:text-secondary"
+                  >
+                    {dict.availabilityCta}
+                    <IconArrowRight size={15} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         ) : (
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-xl space-y-2">
+            <div className="max-w-2xl space-y-2.5">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-secondary">
-                {dict.availabilityEyebrow}
+                {dict.summerSeason.eyebrow}
               </p>
               <h2 className="font-display text-2xl font-medium text-accent sm:text-3xl">
-                {dict.availabilityTitle}
+                {dict.summerSeason.title}
               </h2>
+              <p className="text-sm leading-relaxed text-base-content/75">
+                {dict.summerSeason.description}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
