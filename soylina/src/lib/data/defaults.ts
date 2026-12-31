@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
   ogImage: "/pictures/og-lina.jpg",
   heroVideo: "/videos/homeToma1.mp4",
   heroVideoPoster: "/videos/homeToma1_poster.webp",
-  aboutImage: "/pictures/Toma1.webp",
+  aboutImage: "/pictures/galeria/calle-corrientes-obelisco-atardecer.webp",
   bandImage: "/pictures/qnq.webp",
   logoLight: "/pictures/logolight.png",
   linksVideo: "/videos/lina_portada.mp4",
@@ -48,9 +48,9 @@ export const SITE_CONFIG = {
 } as const;
 
 const SERVICE_IMAGES = [
-  "/pictures/galeria/evento-aire-libre.webp",
   "/pictures/galeria/en-vivo-duo-acustico.webp",
-  "/pictures/galeria/en-vivo-piano-intimo.webp",
+  "/pictures/servicios/recepcion-2-acustico.webp",
+  "/pictures/galeria/en-vivo-escenario-luces.webp",
 ];
 
 const GALLERY_ASSETS: {
@@ -58,26 +58,18 @@ const GALLERY_ASSETS: {
   category: GalleryCategory;
   onHome: boolean;
 }[] = [
-  { src: "/pictures/galeria/evento-aire-libre.webp", category: "eventos", onHome: true },
+  { src: "/pictures/galeria/en-vivo-moscu.webp", category: "en-vivo", onHome: true },
   { src: "/pictures/galeria/en-vivo-duo-acustico.webp", category: "en-vivo", onHome: true },
-  { src: "/pictures/galeria/en-vivo-piano-duo.webp", category: "en-vivo", onHome: true },
-  { src: "/pictures/galeria/banda-qnq-pasaje.webp", category: "banda", onHome: true },
+  { src: "/pictures/galeria/retrato-guitarra-estudio.webp", category: "retratos", onHome: true },
+  { src: "/pictures/galeria/en-vivo-escenario-luces.webp", category: "en-vivo", onHome: true },
   { src: "/pictures/galeria/calle-corrientes-teclado.webp", category: "calle", onHome: true },
-  { src: "/pictures/galeria/retrato-nocturno.webp", category: "retratos", onHome: true },
-  { src: "/pictures/galeria/evento-cumpleanos.webp", category: "eventos", onHome: false },
-  { src: "/pictures/galeria/en-vivo-moscu.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/galeria/en-vivo-escenario-luces.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/galeria/en-vivo-piano-intimo.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/galeria/en-vivo-duo-cantando.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/galeria/en-vivo-percusion.webp", category: "en-vivo", onHome: false },
-  { src: "/pictures/galeria/en-vivo-perfil-atelier.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/banda-qnq-pasaje.webp", category: "banda", onHome: true },
   { src: "/pictures/galeria/en-vivo-exterior-guitarra.webp", category: "calle", onHome: false },
-  { src: "/pictures/galeria/banda-qnq-retrato.webp", category: "banda", onHome: false },
-  { src: "/pictures/galeria/calle-corrientes-obelisco-atardecer.webp", category: "calle", onHome: false },
-  { src: "/pictures/galeria/retrato-guitarra-estudio.webp", category: "retratos", onHome: false },
-  { src: "/pictures/galeria/retrato-ensayo-acustico.webp", category: "retratos", onHome: false },
+  { src: "/pictures/galeria/retrato-nocturno.webp", category: "retratos", onHome: false },
   { src: "/pictures/galeria/retrato-videoclip-te-1.webp", category: "retratos", onHome: false },
-  { src: "/pictures/galeria/retrato-videoclip-te-2.webp", category: "retratos", onHome: false },
+  { src: "/pictures/galeria/en-vivo-bombo.webp", category: "en-vivo", onHome: false },
+  { src: "/pictures/galeria/banda-qnq-retrato.webp", category: "banda", onHome: false },
+  { src: "/pictures/galeria/evento-cumpleanos.webp", category: "eventos", onHome: false },
 ];
 
 const MEDIA_ASSETS: {
@@ -121,7 +113,7 @@ const UPCOMING_EVENT_ASSETS = [
 
 const PAST_HIGHLIGHT_ASSETS = [
   { date: "2025-12-31T21:30:00-03:00", picture: "/pictures/carousel/carousel_1b.webp" },
-  { date: "2024-08-15T21:00:00-03:00", picture: "/pictures/carousel/holaguido.webp" },
+  { date: "2024-08-15T21:00:00-03:00", picture: "/pictures/galeria/en-vivo-duo-acustico.webp" },
   { date: "2025-10-18T21:30:00-03:00", picture: "/pictures/qnq.webp" },
 ];
 

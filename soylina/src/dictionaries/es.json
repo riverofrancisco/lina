@@ -99,36 +99,52 @@
     "youtubeChannelCta": "Ver canal completo en YouTube",
     "spotifyEyebrow": "Spotify",
     "spotifyIframeTitle": "Spotify de Lina Rivero",
-    "spotifyHeading": "Canciones originales",
-    "spotifyDescription": "Compositora y productora de su propio repertorio, disponible en Spotify junto a sus lanzamientos más recientes.",
+    "spotifyHeading": "Escuchar a Lina",
+    "spotifyQuote": "La música es mi herramienta desde que llegué a este mundo y creo que lo será incluso cuando ya no esté en él.",
+    "spotifyDescription": "En Spotify podés encontrar desde grabaciones de sus shows en vivo hasta sus últimos lanzamientos.",
     "spotifyCta": "Escuchar en Spotify",
     "bandEyebrow": "Banda",
     "bandImageAlt": "Banda Que Nos Queda",
     "bandHeading": "Que Nos Queda",
-    "bandDescription": "Pianista y vocalista de la banda, con canciones y videoclips publicados. Disponible también en formato banda completa para eventos y escenarios.",
+    "bandDescription": "Banda de rock nacional creada en 2005, con más de 5 discos publicados al día de la fecha. Lina ingresó en 2019 como tecladista y hoy participa como cantante y guitarrista según las canciones. Este 2027 lanzarán su nuevo EP titulado «Buscando».",
     "bandSpotifyCta": "Escuchar en Spotify",
     "bandVideosCta": "Ver videoclips"
   },
   "about": {
     "eyebrow": "Sobre Lina",
-    "title": "Voz, piano y un recorrido auténtico en escenarios y televisión",
-    "imageAlt": "Lina Rivero con guitarra acústica",
+    "title": "Hago música para mí y para ustedes",
+    "imageAlt": "Lina Rivero con guitarra en Avenida Corrientes frente al Obelisco al atardecer",
     "downloadEpk": "Descargar Press Kit (EPK)",
     "requestEpk": "Solicitar Press Kit / Rider técnico",
     "requestEpkFormatParam": "Press Kit / Productora",
     "tvHeading": "Televisión y trayectoria",
+    "teachingHeading": "Docencia y teatro",
+    "trajectoryPrevAria": "Ver trayectoria anterior",
+    "trajectoryNextAria": "Ver más sobre trayectoria",
     "tvItems": {
       "cantaConmigo": {
         "title": "Canta Conmigo Ahora",
         "channel": "El Trece",
-        "description": "Presentación televisiva en vivo donde interpretó parte de su repertorio vocal.",
+        "description": "Concurso de canto argentino producido por LaFlia y emitido por El Trece, frente a un panel de 100 jurados expertos en música que opinan y votan cada participación.",
         "cta": "Ver presentación"
       },
       "laVoz": {
         "title": "La Voz Argentina",
         "channel": "Telefe",
-        "description": "Participación en el certamen musical de Telefe, en la instancia de audiciones a ciegas.",
+        "description": "Concurso de talentos de canto emitido por Telefe. De más de 20.000 personas que se presentan al casting, Lina fue una de las 200 elegidas para cantar en la etapa televisiva de las audiciones a ciegas.",
         "cta": "Ver participación"
+      }
+    },
+    "teachingItems": {
+      "musicTeacher": {
+        "title": "Profesora de música",
+        "period": "Desde 2018",
+        "description": "Tiene alumnos de todas las edades en clases de canto, instrumento y ensamble. Su objetivo es ayudarlos a entender la música y acompañar el proceso de cada uno."
+      },
+      "musicalTheater": {
+        "title": "Comedia Musical y Montaje",
+        "period": "Desde 2022",
+        "description": "Trabaja como profesora de Comedia Musical con niños y adolescentes, creando obras teatrales originales desde cero y realizando su montaje en teatro."
       }
     }
   },
@@ -141,6 +157,11 @@
     "availabilityInline": "¿Organizás un casamiento o evento privado? Agenda abierta para contrataciones.",
     "availabilityCta": "Consultar fecha",
     "trajectoryLink": "Ver trayectoria",
+    "summerSeason": {
+      "eyebrow": "Temporada de verano · Costa Argentina",
+      "title": "Shows en bares y restaurantes de la Costa Argentina.",
+      "description": "Durante toda la temporada de verano, Lina se presentará en diferentes bares y restaurantes de la Costa Argentina, con disponibilidad abierta para fechas y eventos privados."
+    },
     "countdownLabel": "Próxima fecha",
     "countdownUnits": {
       "days": "Días",
@@ -384,8 +405,8 @@
       "tagline": "Artista musical",
       "bioShort": "Artista musical, autora y productora en Buenos Aires. Shows en vivo para casamientos, restaurantes y eventos privados.",
       "bioFull": [
-        "Artista musical, autora y productora radicada en Buenos Aires. Con experiencia en televisión nacional y presentaciones en casamientos, restaurantes, cenas de Año Nuevo y eventos corporativos, adapta cada show al clima y la identidad de cada encuentro.",
-        "Además de sus presentaciones privadas y su música en vivo en Avenida Corrientes, publica canciones propias en Spotify y es pianista y vocalista de la banda Que Nos Queda."
+        "Artista musical argentina, nacida en Buenos Aires. Lina tiene 27 años y se puede decir que se dedica a crear: autora de sus propias canciones y de arreglos musicales para eventos, profesora de música y escritora de obras teatrales son algunas de las actividades que hacen que su mente esté constantemente creando y generando ideas.",
+        "Rodeada de un equipo que la ayuda a poner sus ideas en la realidad, Lina crece cada año más para hacer llegar sus ideas al público."
       ]
     },
     "services": [
@@ -412,26 +433,18 @@
       }
     ],
     "galleryAlts": [
-      "Lina Rivero cantando con guitarra acústica al aire libre en evento de día",
-      "Lina Rivero en show acústico a dúo en bar nocturno con luces cálidas",
-      "Lina Rivero al teclado junto a guitarrista en show acústico íntimo",
-      "Lina Rivero junto a la banda Que Nos Queda en pasaje urbano",
-      "Lina Rivero de noche en Avenida Corrientes con teclado portátil",
-      "Retrato nocturno editorial de Lina Rivero en Buenos Aires",
-      "Lina Rivero cantando en vivo en cumpleaños y celebración privada",
       "Lina Rivero cantando con guitarra criolla en Moscú Espacio Cultural",
-      "Lina Rivero cantando con guitarra en escenario iluminado",
-      "Lina Rivero cantando y tocando el tambor en show en vivo",
-      "Lina Rivero cantando a dúo con guitarrista en vivo",
-      "Lina Rivero en vivo con percusión y acompañamiento acústico",
-      "Primer plano de Lina Rivero cantando en vivo en El Atelier",
-      "Lina Rivero cantando con guitarra en Avenida Corrientes al atardecer",
-      "Retrato de Lina Rivero con los integrantes de Que Nos Queda",
-      "Lina Rivero en Avenida Corrientes con el Obelisco al atardecer",
+      "Lina Rivero en show acústico a dúo en bar nocturno con luces cálidas",
       "Retrato editorial de Lina Rivero con guitarra acústica en estudio",
-      "Lina Rivero en ensayo acústico íntimo junto a guitarrista",
+      "Lina Rivero cantando con guitarra en escenario iluminado",
+      "Lina Rivero de noche en Avenida Corrientes con teclado portátil",
+      "Lina Rivero junto a la banda Que Nos Queda en pasaje urbano",
+      "Lina Rivero cantando con guitarra en Avenida Corrientes al atardecer",
+      "Retrato nocturno editorial de Lina Rivero en Buenos Aires",
       "Lina Rivero en producción audiovisual y dirección de arte",
-      "Lina Rivero en escena artística de videoclip oficial"
+      "Lina Rivero cantando y tocando el bombo en show en vivo",
+      "Retrato de Lina Rivero con los integrantes de Que Nos Queda",
+      "Lina Rivero cantando en vivo en cumpleaños y celebración privada"
     ],
     "mediaEmbeds": [
       {
@@ -610,14 +623,19 @@
         "note": "Temporada Costa Atlántica"
       },
       "23": {
-        "name": "Presentaciones en Entre Ríos",
-        "locationLabel": "Provincia de Entre Ríos, Argentina",
-        "note": "Shows en vivo en la provincia"
+        "name": "Peatonal de Concordia",
+        "locationLabel": "Entre Ríos 601, Concordia, Entre Ríos",
+        "note": "Presentación en vivo en la peatonal"
       },
       "24": {
-        "name": "Presentaciones en Barcelona",
-        "locationLabel": "Barcelona, España",
-        "note": "Música en vivo internacional"
+        "name": "New Fizz",
+        "locationLabel": "Carrer de Balmes 83, Eixample, Barcelona",
+        "note": "Show en vivo en Barcelona"
+      },
+      "25": {
+        "name": "Rambla del Poblenou",
+        "locationLabel": "Sant Martí, Barcelona, España",
+        "note": "Música en vivo en Barcelona"
       }
     },
     "fallbackGalleryAlt": "Lina Rivero en vivo",

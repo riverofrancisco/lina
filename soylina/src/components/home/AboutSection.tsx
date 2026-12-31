@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowRight } from "@tabler/icons-react";
 import type { Dictionary } from "@/dictionaries";
 import type { SiteProfile } from "@/types/content";
 import { SITE_CONFIG } from "@/lib/data/defaults";
 import { isSafeHttpUrl } from "@/lib/url";
+import { TrajectoryShowcase } from "@/components/home/TrajectoryShowcase";
 
 interface AboutSectionProps {
   profile: SiteProfile;
@@ -22,7 +23,7 @@ export function AboutSection({ profile, dict }: AboutSectionProps) {
               alt={dict.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-[56%_center]"
+              className="object-cover object-[center_80%]"
             />
           </div>
         </div>
@@ -45,61 +46,10 @@ export function AboutSection({ profile, dict }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Bloque discreto de Trayectoria en Televisión (separado del portfolio vocal principal) */}
-          <div
-            id="trayectoria-tv"
-            className="scroll-mt-24 space-y-5 border-t border-base-content/10 pt-6"
-          >
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-base-content/55">
-              {dict.tvHeading}
-            </p>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <div className="flex items-baseline gap-2">
-                  <h3 className="font-display text-lg font-medium text-base-content">
-                    {dict.tvItems.cantaConmigo.title}
-                  </h3>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/60">
-                    {dict.tvItems.cantaConmigo.channel}
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed text-base-content/65">
-                  {dict.tvItems.cantaConmigo.description}
-                </p>
-                <Link
-                  href="/#musica"
-                  className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-accent transition-colors hover:text-secondary"
-                >
-                  {dict.tvItems.cantaConmigo.cta}
-                  <IconArrowRight size={13} />
-                </Link>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-baseline gap-2">
-                  <h3 className="font-display text-lg font-medium text-base-content">
-                    {dict.tvItems.laVoz.title}
-                  </h3>
-                  <span className="text-[11px] uppercase tracking-[0.18em] text-base-content/60">
-                    {dict.tvItems.laVoz.channel}
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed text-base-content/65">
-                  {dict.tvItems.laVoz.description}
-                </p>
-                <a
-                  href={SITE_CONFIG.laVozVideoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-base-content/65 transition-colors hover:text-secondary"
-                >
-                  {dict.tvItems.laVoz.cta}
-                  <IconArrowUpRight size={13} />
-                </a>
-              </div>
-            </div>
-          </div>
+          <TrajectoryShowcase
+            dict={dict}
+            laVozVideoUrl={SITE_CONFIG.laVozVideoUrl}
+          />
 
           <div className="border-t border-base-content/10 pt-5">
             {isSafeHttpUrl(profile.epkPdfUrl) ? (
